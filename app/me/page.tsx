@@ -4,7 +4,9 @@ import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/auth";
 import { twoFactorOk } from "@/lib/twofa";
 import { listMyReviews } from "@/lib/reviews";
+import { isDbDegraded } from "@/lib/db-safe";
 import { MyReviewCard } from "@/components/MyReviewCard";
+import { DataUnavailableBanner } from "@/components/DataUnavailableBanner";
 
 export const metadata: Metadata = {
   title: "My reviews",
@@ -16,8 +18,11 @@ export default async function MePage() {
   if (!(await twoFactorOk())) redirect("/verify?next=/me");
 
   const reviews = await listMyReviews(user.id);
+  const degraded = isDbDegraded();
 
   return (
+    <>
+    {degraded && <DataUnavailableBanner />}
     <div className="mx-auto max-w-3xl px-6 py-12">
       <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
         My reviews
@@ -48,5 +53,6 @@ export default async function MePage() {
         )}
       </div>
     </div>
+    </>
   );
 }

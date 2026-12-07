@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { safeRead } from "@/lib/db-safe";
 
 export type Review = {
   id: string;
@@ -25,36 +26,41 @@ export type MyReview = Review & {
 };
 
 export async function listReviewsForCourse(courseId: string): Promise<Review[]> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("reviews")
-    .select(
-      "id, user_id, course_id, liked, useful, difficulty, text, tags, created_at, updated_at",
-    )
-    .eq("course_id", courseId)
-    .order("created_at", { ascending: false });
-  if (error) throw new Error(`listReviewsForCourse: ${error.message}`);
-  return data ?? [];
+  return safeRead("listReviewsForCourse", [], async () => {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("reviews")
+      .select(
+        "id, user_id, course_id, liked, useful, difficulty, text, tags, created_at, updated_at",
+      )
+      .eq("course_id", courseId)
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(`listReviewsForCourse: ${error.message}`);
+    return data ?? [];
+  });
 }
 
 export async function getMyReviewForCourse(
   courseId: string,
   userId: string,
 ): Promise<Review | null> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("reviews")
-    .select(
-      "id, user_id, course_id, liked, useful, difficulty, text, tags, created_at, updated_at",
-    )
-    .eq("course_id", courseId)
-    .eq("user_id", userId)
-    .maybeSingle();
-  if (error) throw new Error(`getMyReviewForCourse: ${error.message}`);
-  return data;
+  return safeRead("getMyReviewForCourse", null, async () => {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("reviews")
+      .select(
+        "id, user_id, course_id, liked, useful, difficulty, text, tags, created_at, updated_at",
+      )
+      .eq("course_id", courseId)
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (error) throw new Error(`getMyReviewForCourse: ${error.message}`);
+    return data;
+  });
 }
 
 export async function listMyReviews(userId: string): Promise<MyReview[]> {
+  return safeRead("listMyReviews", [], async () => {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("reviews")
@@ -84,15 +90,18 @@ export async function listMyReviews(userId: string): Promise<MyReview[]> {
       course: { code: course?.code ?? "", title: course?.title ?? "" },
     };
   });
+  });
 }
 
 export async function countReviews(): Promise<number> {
-  const supabase = await createClient();
-  const { count, error } = await supabase
-    .from("reviews")
-    .select("id", { count: "exact", head: true });
-  if (error) throw new Error(`countReviews: ${error.message}`);
-  return count ?? 0;
+  return safeRead("countReviews", 0, async () => {
+    const supabase = await createClient();
+    const { count, error } = await supabase
+      .from("reviews")
+      .select("id", { count: "exact", head: true });
+    if (error) throw new Error(`countReviews: ${error.message}`);
+    return count ?? 0;
+  });
 }
 
 export type TagCount = { tag: string; count: number };

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCourseByCode } from "@/lib/courses";
+import { isDbDegraded } from "@/lib/db-safe";
+import { DataUnavailableBanner } from "@/components/DataUnavailableBanner";
 import { slugToCode } from "@/lib/slug";
 import { SITE_NAME } from "@/lib/site";
 import { getCurrentUser } from "@/lib/auth";
@@ -51,7 +53,33 @@ export default async function CoursePage({ params }: Props) {
   if (!code) notFound();
 
   const course = await getCourseByCode(code);
-  if (!course) notFound();
+  if (!course) {
+    // Distinguish a genuine 404 from a database outage: if the read failed,
+    // show a "temporarily unavailable" state instead of a misleading 404.
+    if (isDbDegraded()) {
+      return (
+        <>
+          <DataUnavailableBanner />
+          <div className="mx-auto max-w-3xl px-6 py-20 text-center">
+            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+              This course couldn&rsquo;t load right now
+            </h1>
+            <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+              We&rsquo;re having trouble reaching the database. Please try again
+              in a minute.
+            </p>
+            <Link
+              href="/courses"
+              className="mt-6 inline-block text-sm font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+            >
+              ← All courses
+            </Link>
+          </div>
+        </>
+      );
+    }
+    notFound();
+  }
 
   const user = await getCurrentUser();
   const canReview = !!user;
