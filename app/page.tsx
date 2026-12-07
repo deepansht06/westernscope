@@ -116,26 +116,28 @@ function HeroBackdrop() {
 
 function HeroUserPanel({ email }: { email: string | undefined }) {
   return (
-    <div className="w-full max-w-sm rounded-2xl border border-black/5 bg-white p-6 shadow-2xl shadow-black/25 dark:border-white/10 dark:bg-zinc-900">
-      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-western-100 text-lg font-semibold text-western-700 dark:bg-western-950 dark:text-western-300">
+    <div className="w-full rounded-2xl border border-black/5 bg-white p-8 shadow-2xl shadow-black/20 sm:w-96">
+      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-western-600 text-2xl font-bold text-white">
         {(email?.[0] ?? "?").toUpperCase()}
       </div>
-      <p className="mt-4 text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+      <p className="mt-5 text-3xl font-bold tracking-tight text-zinc-900">
         Welcome back 👋
       </p>
-      <p className="mt-1 truncate text-sm text-zinc-500 dark:text-zinc-400">
-        {email}
+      <p className="mt-1.5 truncate text-base text-zinc-500">{email}</p>
+      <p className="mt-5 text-base leading-relaxed text-zinc-600">
+        Took a course this term? Your review helps the next student pick
+        theirs.
       </p>
-      <div className="mt-5 space-y-2">
+      <div className="mt-6 space-y-3">
         <Link
           href="/courses"
-          className="block w-full rounded-lg bg-western-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-western-700"
+          className="block w-full rounded-lg bg-western-600 px-4 py-3 text-center text-base font-semibold text-white shadow-sm transition-colors hover:bg-western-700"
         >
-          Browse courses
+          Find a course to review
         </Link>
         <Link
           href="/me"
-          className="block w-full rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-center text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-800"
+          className="block w-full rounded-lg border-2 border-western-600 bg-white px-4 py-2.5 text-center text-base font-semibold text-western-700 transition-colors hover:bg-western-50"
         >
           My reviews
         </Link>
