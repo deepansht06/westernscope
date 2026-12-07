@@ -31,7 +31,6 @@ const PURPOSE = "login_2fa";
 
 export const TWOFA_OK_COOKIE = "ws_2fa";
 export const TRUSTED_DEVICE_COOKIE = "ws_dev";
-export type RememberDays = 30 | 90;
 
 export type VerifyResult =
   | { ok: true }
@@ -244,35 +243,50 @@ export async function verifyLoginCode(
 // --------------------------------------------------------------------------
 // trusted devices
 // --------------------------------------------------------------------------
-export async function trustThisDevice(
-  userId: string,
-  days: RememberDays,
-): Promise<void> {
+/**
+ * "Remember this device" is effectively permanent: browsers cap cookie
+ * lifetime at 400 days, so trust lasts that long and the clock restarts on
+ * every login from the device (see deviceTrustedFor). Only a year+ of not
+ * logging in, clearing cookies, or deleting the DB row ends it.
+ */
+const TRUST_DAYS = 400;
+
+function trustExpiry(): string {
+  return new Date(Date.now() + TRUST_DAYS * 86_400_000).toISOString();
+}
+
+async function setTrustedDeviceCookie(token: string): Promise<void> {
+  (await cookies()).set(TRUSTED_DEVICE_COOKIE, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: TRUST_DAYS * 86_400,
+  });
+}
+
+export async function trustThisDevice(userId: string): Promise<void> {
   const admin = createAdminClient();
   const token = randomBytes(32).toString("base64url");
-  const expiresAt = new Date(Date.now() + days * 86_400_000).toISOString();
   const ua = (await headers()).get("user-agent");
 
   const { error } = await admin.from("trusted_devices").insert({
     user_id: userId,
     token_hash: sha256(token),
     label: deviceLabel(ua),
-    expires_at: expiresAt,
+    expires_at: trustExpiry(),
   });
   if (error) throw new Error(`trustThisDevice: ${error.message}`);
 
-  (await cookies()).set(TRUSTED_DEVICE_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: days * 86_400,
-  });
+  await setTrustedDeviceCookie(token);
 }
 
-async function isDeviceTrusted(userId: string): Promise<boolean> {
+/** The matching, unexpired trusted-device row for this browser, if any. */
+async function findTrustedDevice(
+  userId: string,
+): Promise<{ id: string; token: string } | null> {
   const token = (await cookies()).get(TRUSTED_DEVICE_COOKIE)?.value;
-  if (!token) return false;
+  if (!token) return null;
 
   const admin = createAdminClient();
   const { data: rows } = await admin
@@ -283,18 +297,31 @@ async function isDeviceTrusted(userId: string): Promise<boolean> {
     .limit(1);
 
   const row = rows?.[0];
-  if (!row || new Date(row.expires_at).getTime() < Date.now()) return false;
-
-  await admin
-    .from("trusted_devices")
-    .update({ last_used_at: new Date().toISOString() })
-    .eq("id", row.id);
-  return true;
+  if (!row || new Date(row.expires_at).getTime() < Date.now()) return null;
+  return { id: row.id, token };
 }
 
-/** True if this login is trusted so we can skip emailing a code. */
+/** Read-only check, safe to call while rendering a page. */
+async function isDeviceTrusted(userId: string): Promise<boolean> {
+  return (await findTrustedDevice(userId)) !== null;
+}
+
+/**
+ * Login-time check (runs in a server action, so it may set cookies): if this
+ * browser is trusted, skip the emailed code and push the expiry another
+ * TRUST_DAYS out, in both the database and the cookie.
+ */
 export async function deviceTrustedFor(userId: string): Promise<boolean> {
-  return isDeviceTrusted(userId);
+  const device = await findTrustedDevice(userId);
+  if (!device) return false;
+
+  const admin = createAdminClient();
+  await admin
+    .from("trusted_devices")
+    .update({ last_used_at: new Date().toISOString(), expires_at: trustExpiry() })
+    .eq("id", device.id);
+  await setTrustedDeviceCookie(device.token);
+  return true;
 }
 
 // --------------------------------------------------------------------------

@@ -3,7 +3,6 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { resendTwoFactorCode, verifyTwoFactor } from "@/lib/actions/auth";
-import type { RememberDays } from "@/lib/twofa";
 import { CodeInput, ResendButton } from "@/components/CodeInput";
 import { RESEND_COOLDOWN_S, useCooldown } from "@/components/useCooldown";
 
@@ -11,7 +10,6 @@ export function VerifyForm({ next }: { next: string }) {
   const router = useRouter();
   const [code, setCode] = useState("");
   const [remember, setRemember] = useState(true);
-  const [days, setDays] = useState<RememberDays>(30);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -23,7 +21,7 @@ export function VerifyForm({ next }: { next: string }) {
     setError(null);
     setNotice(null);
     startTransition(async () => {
-      const res = await verifyTwoFactor(value, remember, days);
+      const res = await verifyTwoFactor(value, remember);
       if (res.error) {
         setError(res.error);
         setCode("");
@@ -72,35 +70,23 @@ export function VerifyForm({ next }: { next: string }) {
           />
         </div>
 
-        <div className="rounded-lg border border-zinc-200 p-3">
-          <label className="flex items-center gap-2 text-sm text-zinc-700">
-            <input
-              type="checkbox"
-              checked={remember}
-              onChange={(e) => setRemember(e.target.checked)}
-              className="h-4 w-4 rounded border-zinc-300 accent-western-600"
-            />
-            Remember this device
-          </label>
-          {remember && (
-            <div className="mt-2 flex gap-1">
-              {([30, 90] as const).map((d) => (
-                <button
-                  key={d}
-                  type="button"
-                  onClick={() => setDays(d)}
-                  className={
-                    days === d
-                      ? "rounded-md bg-western-600 px-2.5 py-1 text-xs font-medium text-white"
-                      : "rounded-md border border-zinc-300 px-2.5 py-1 text-xs font-medium text-zinc-600 hover:border-zinc-400"
-                  }
-                >
-                  {d} days
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-zinc-200 p-3">
+          <input
+            type="checkbox"
+            checked={remember}
+            onChange={(e) => setRemember(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-western-600"
+          />
+          <span>
+            <span className="block text-sm font-medium text-zinc-800">
+              Remember this device
+            </span>
+            <span className="block text-xs text-zinc-500">
+              Skip codes on this browser from now on. Leave unchecked on a
+              shared computer.
+            </span>
+          </span>
+        </label>
 
         <button
           type="submit"

@@ -14,7 +14,6 @@ import {
   setTwoFactorPassed,
   clearTwoFactorPassed,
   sessionIdFromAccessToken,
-  type RememberDays,
 } from "@/lib/twofa";
 
 export type AuthResult = {
@@ -198,7 +197,6 @@ export async function signInWithPassword(
 export async function verifyTwoFactor(
   code: string,
   remember: boolean,
-  rememberDays: RememberDays,
 ): Promise<AuthResult> {
   const clean = code.replace(/\D/g, "");
   if (clean.length !== 6) return { error: "Enter the 6-digit code." };
@@ -225,7 +223,7 @@ export async function verifyTwoFactor(
   } = await supabase.auth.getSession();
   const sessionId = sessionIdFromAccessToken(session?.access_token);
   if (sessionId) await setTwoFactorPassed(user.id, sessionId);
-  if (remember) await trustThisDevice(user.id, rememberDays);
+  if (remember) await trustThisDevice(user.id);
 
   return { ok: true };
 }
