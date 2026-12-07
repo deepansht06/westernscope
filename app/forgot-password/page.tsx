@@ -12,7 +12,7 @@ export default function ForgotPasswordPage() {
         Reset your password
       </h1>
       <p className="mt-2 text-center text-sm text-zinc-600 dark:text-zinc-400">
-        Enter your email and we&apos;ll send you a link to set a new one.
+        Enter your email and we&apos;ll send you a code to set a new one.
       </p>
       <div className="mt-6 w-full">
         <ForgotPasswordForm />

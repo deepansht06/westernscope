@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { SITE_URL } from "@/lib/site";
+import { passwordProblem } from "@/lib/password";
 import {
   issueLoginCode,
   verifyLoginCode,
@@ -21,10 +22,11 @@ export type AuthResult = {
   error?: string;
   needsVerification?: boolean;
   needs2fa?: boolean;
+  /** Seconds until another code may be sent. */
+  retryInS?: number;
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MIN_PASSWORD = 8;
 
 /** Best-effort origin of the current request, for email redirect links. */
 async function siteOrigin(): Promise<string> {
@@ -42,9 +44,8 @@ export async function signUpWithPassword(
 ): Promise<AuthResult> {
   const e = email.trim().toLowerCase();
   if (!EMAIL_RE.test(e)) return { error: "Enter a valid email address." };
-  if (password.length < MIN_PASSWORD) {
-    return { error: `Password must be at least ${MIN_PASSWORD} characters.` };
-  }
+  const problem = passwordProblem(password);
+  if (problem) return { error: problem };
 
   const supabase = await createClient();
   const origin = await siteOrigin();
@@ -77,6 +78,10 @@ export async function requestPasswordReset(email: string): Promise<AuthResult> {
 
   const supabase = await createClient();
   const origin = await siteOrigin();
+  // The "Reset Password" email template shows a one-time code ({{ .Token }}),
+  // which the user types into /forgot-password. A code still works when the
+  // email lands in spam (Gmail disables links there) or is opened on another
+  // device. redirectTo is kept so any older link-style emails still work.
   await supabase.auth.resetPasswordForEmail(e, {
     redirectTo: `${origin}/auth/callback?next=/reset-password`,
   });
@@ -84,19 +89,58 @@ export async function requestPasswordReset(email: string): Promise<AuthResult> {
   return { ok: true };
 }
 
-export async function updatePassword(newPassword: string): Promise<AuthResult> {
-  if (newPassword.length < MIN_PASSWORD) {
-    return { error: `Password must be at least ${MIN_PASSWORD} characters.` };
+/**
+ * Step 2 of a reset: check the emailed code. A correct code signs the user in
+ * (a recovery session), after which updatePassword() sets the new password.
+ * Kept separate so a rejected password never burns the one-time code.
+ */
+export async function verifyResetCode(
+  email: string,
+  code: string,
+): Promise<AuthResult> {
+  const e = email.trim().toLowerCase();
+  const token = code.replace(/\D/g, "");
+  if (!EMAIL_RE.test(e)) return { error: "Enter a valid email address." };
+  if (token.length < 6 || token.length > 10) {
+    return { error: "Enter the code from the email." };
   }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.verifyOtp({
+    email: e,
+    token,
+    type: "recovery",
+  });
+  if (error || !data.session) {
+    return {
+      error: "That code is wrong or has expired. Check it or send a new one.",
+    };
+  }
+
+  // Typing the emailed code proves control of the inbox, same as the 2FA step.
+  const sid = sessionIdFromAccessToken(data.session.access_token);
+  if (data.user && sid) await setTwoFactorPassed(data.user.id, sid);
+  return { ok: true };
+}
+
+export async function updatePassword(newPassword: string): Promise<AuthResult> {
+  const problem = passwordProblem(newPassword);
+  if (problem) return { error: problem };
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { error: "This reset link has expired - request a new one." };
+    return { error: "Your reset session expired - request a new code." };
   }
   const { error } = await supabase.auth.updateUser({ password: newPassword });
-  if (error) return { error: error.message };
+  if (error) {
+    if (error.message.toLowerCase().includes("different from the old")) {
+      return { error: "Pick a different password from your old one." };
+    }
+    return { error: error.message };
+  }
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -140,6 +184,8 @@ export async function signInWithPassword(
   }
 
   try {
+    // If a code went out under a minute ago this sends nothing; that earlier
+    // code is still valid, so the user just enters it.
     await issueLoginCode(user.id, user.email ?? e);
   } catch {
     return {
@@ -192,7 +238,13 @@ export async function resendTwoFactorCode(): Promise<AuthResult> {
   if (!user) return { error: "Your session expired - please log in again." };
 
   try {
-    await issueLoginCode(user.id, user.email ?? "");
+    const res = await issueLoginCode(user.id, user.email ?? "");
+    if (!res.sent) {
+      return {
+        error: `Please wait ${res.retryInS}s before asking for another code.`,
+        retryInS: res.retryInS,
+      };
+    }
   } catch {
     return { error: "Couldn't resend the code - try again shortly." };
   }

@@ -151,11 +151,39 @@ async function sendCodeEmail(email: string, code: string): Promise<void> {
 // --------------------------------------------------------------------------
 // OTP lifecycle
 // --------------------------------------------------------------------------
+/** Minimum gap between two emailed codes for the same user. */
+export const RESEND_COOLDOWN_S = 60;
+
+export type IssueResult = { sent: true } | { sent: false; retryInS: number };
+
+/**
+ * Email a fresh login code, unless one went out in the last
+ * RESEND_COOLDOWN_S seconds (then the earlier code is still valid and the
+ * caller gets how long to wait). Enforced here so it can't be skipped by
+ * refreshing the page.
+ */
 export async function issueLoginCode(
   userId: string,
   email: string,
-): Promise<void> {
+): Promise<IssueResult> {
   const admin = createAdminClient();
+
+  const { data: recent } = await admin
+    .from("email_otp")
+    .select("created_at")
+    .eq("user_id", userId)
+    .eq("purpose", PURPOSE)
+    .is("consumed_at", null)
+    .order("created_at", { ascending: false })
+    .limit(1);
+  const last = recent?.[0];
+  if (last) {
+    const ageS = (Date.now() - new Date(last.created_at).getTime()) / 1000;
+    if (ageS < RESEND_COOLDOWN_S) {
+      return { sent: false, retryInS: Math.ceil(RESEND_COOLDOWN_S - ageS) };
+    }
+  }
+
   const code = generateCode();
   const expiresAt = new Date(Date.now() + CODE_TTL_MIN * 60_000).toISOString();
 
@@ -176,6 +204,7 @@ export async function issueLoginCode(
   if (error) throw new Error(`issueLoginCode: ${error.message}`);
 
   await sendCodeEmail(email, code);
+  return { sent: true };
 }
 
 export async function verifyLoginCode(

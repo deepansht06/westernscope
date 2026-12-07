@@ -4,6 +4,8 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { signInWithPassword, signUpWithPassword } from "@/lib/actions/auth";
 import { createClient } from "@/lib/supabase/client";
+import { passwordProblem } from "@/lib/password";
+import { PasswordRules } from "@/components/PasswordRules";
 
 /**
  * Login / signup card (landing hero + /sign-in).
@@ -60,9 +62,16 @@ export function AuthCard({ next = "/" }: { next?: string }) {
     setError(null);
     setNotice(null);
 
-    if (isSignup && password !== confirm) {
-      setError("Passwords don't match.");
-      return;
+    if (isSignup) {
+      const problem = passwordProblem(password);
+      if (problem) {
+        setError(problem);
+        return;
+      }
+      if (password !== confirm) {
+        setError("Passwords don't match.");
+        return;
+      }
     }
 
     startTransition(async () => {
@@ -177,7 +186,7 @@ export function AuthCard({ next = "/" }: { next?: string }) {
               autoComplete={isSignup ? "new-password" : "current-password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={isSignup ? "At least 8 characters" : "Your password"}
+              placeholder={isSignup ? "Create a password" : "Your password"}
               className={`${inputClass} pr-14`}
             />
             <button
@@ -188,6 +197,7 @@ export function AuthCard({ next = "/" }: { next?: string }) {
               {showPassword ? "Hide" : "Show"}
             </button>
           </div>
+          {isSignup && <PasswordRules password={password} />}
         </div>
 
         {isSignup && (
@@ -254,7 +264,7 @@ export function AuthCard({ next = "/" }: { next?: string }) {
           onClick={() => switchMode(isSignup ? "login" : "signup")}
           className="font-semibold text-western-600 hover:underline dark:text-western-300"
         >
-          {isSignup ? "Log in" : "Create one"}
+          {isSignup ? "Log in" : "Create account"}
         </button>
       </p>
     </div>
