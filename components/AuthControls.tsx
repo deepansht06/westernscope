@@ -14,7 +14,7 @@ export async function AuthControls() {
     <div className="flex items-center gap-3">
       <Link
         href="/me"
-        className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
+        className="text-base font-medium text-zinc-600 hover:text-zinc-900"
       >
         My reviews
       </Link>

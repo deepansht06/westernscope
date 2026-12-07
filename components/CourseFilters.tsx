@@ -6,10 +6,10 @@ import type { CourseSort, YearLevel } from "@/lib/courses";
 
 const YEAR_OPTIONS: { value: "" | YearLevel; label: string }[] = [
   { value: "", label: "All" },
-  { value: "1", label: "1xxx" },
-  { value: "2", label: "2xxx" },
-  { value: "3", label: "3xxx" },
-  { value: "4", label: "4xxx" },
+  { value: "1", label: "1" },
+  { value: "2", label: "2" },
+  { value: "3", label: "3" },
+  { value: "4", label: "4" },
 ];
 
 const SORT_OPTIONS: { value: CourseSort; label: string }[] = [
@@ -38,12 +38,12 @@ export function CourseFilters() {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-      <div className="flex items-center gap-2">
-        <span className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+    <div className="flex flex-wrap items-center gap-x-8 gap-y-4 text-base">
+      <div className="flex items-center gap-3">
+        <span className="text-sm font-semibold uppercase tracking-wide text-zinc-500">
           Year
         </span>
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-1.5">
           {YEAR_OPTIONS.map((opt) => {
             const active = currentYear === opt.value;
             return (
@@ -53,8 +53,8 @@ export function CourseFilters() {
                 onClick={() => update("year", opt.value || null)}
                 className={
                   active
-                    ? "rounded-md bg-[#4F2683] px-2.5 py-1 text-xs font-medium text-white dark:bg-[#A78BFA] dark:text-zinc-950"
-                    : "rounded-md border border-zinc-300 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600"
+                    ? "min-w-11 rounded-lg border border-western-600 bg-western-600 px-3.5 py-2 text-sm font-semibold text-white"
+                    : "min-w-11 rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm font-medium text-zinc-700 hover:border-western-600 hover:text-western-700"
                 }
               >
                 {opt.label}
@@ -64,14 +64,14 @@ export function CourseFilters() {
         </div>
       </div>
 
-      <label className="flex items-center gap-2">
-        <span className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+      <label className="flex items-center gap-3">
+        <span className="text-sm font-semibold uppercase tracking-wide text-zinc-500">
           Sort
         </span>
         <select
           value={currentSort}
           onChange={(e) => update("sort", e.target.value === "code" ? null : e.target.value)}
-          className="rounded-md border border-zinc-300 bg-white px-2 py-1 text-sm text-zinc-900 focus:border-[#4F2683] focus:outline-none focus:ring-1 focus:ring-[#4F2683] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+          className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-base text-zinc-900 focus:border-western-600 focus:outline-none focus:ring-2 focus:ring-western-600/20"
         >
           {SORT_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -81,18 +81,18 @@ export function CourseFilters() {
         </select>
       </label>
 
-      <label className="flex items-center gap-2">
+      <label className="flex cursor-pointer items-center gap-2.5">
         <input
           type="checkbox"
           checked={hasReviews}
           onChange={(e) => update("reviewed", e.target.checked ? "1" : null)}
-          className="h-4 w-4 rounded border-zinc-300 text-[#4F2683] focus:ring-[#4F2683] dark:border-zinc-700 dark:bg-zinc-900"
+          className="h-5 w-5 cursor-pointer rounded border-zinc-300 accent-western-600"
         />
-        <span className="text-zinc-700 dark:text-zinc-300">Has reviews</span>
+        <span className="text-zinc-700">Has reviews</span>
       </label>
 
       {isPending && (
-        <span className="text-xs text-zinc-400">updating…</span>
+        <span className="text-sm text-zinc-400">Updating…</span>
       )}
     </div>
   );

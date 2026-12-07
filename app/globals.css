@@ -20,20 +20,34 @@
   --color-western-900: #2b1747;
   --color-western-950: #1b0e2e;
 
+  /* Page background: a soft, faintly lavender off-white. Pure white was too
+     bright; white cards and inputs sit on top of this for contrast. */
+  --color-canvas: #f3f2f7;
+
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/* ---------------------------------------------------------------------------
+   Light theme only (for now).
+   `dark:` utilities are switched from the OS preference to an explicit `.dark`
+   class. Nothing sets that class, so the site always renders light, and the
+   existing dark styles stay in place in case a theme toggle is added later.
+--------------------------------------------------------------------------- */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
+  --background: #f3f2f7;
   --foreground: #171717;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Hide the browser's built-in "x" clear button on search inputs. */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }
 
 /* ---------------------------------------------------------------------------

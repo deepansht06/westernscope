@@ -1,87 +1,116 @@
 import Link from "next/link";
 import { SearchInput } from "@/components/SearchInput";
-import { CourseCard } from "@/components/CourseCard";
-import { HeroBackground } from "@/components/HeroBackground";
 import { AuthCard } from "@/components/AuthCard";
-import { listCourses, countCourses } from "@/lib/courses";
+import { countCourses } from "@/lib/courses";
 import { countReviews } from "@/lib/reviews";
 import { getCurrentUser } from "@/lib/auth";
+import { isDbDegraded } from "@/lib/db-safe";
+import { DataUnavailableBanner } from "@/components/DataUnavailableBanner";
 
 export default async function Home() {
-  const [featured, total, totalReviews, user] = await Promise.all([
-    listCourses({ sort: "popular", limit: 6 }),
+  const [total, totalReviews, user] = await Promise.all([
     countCourses(),
     countReviews(),
     getCurrentUser(),
   ]);
 
+  const degraded = isDbDegraded();
+
   return (
     <>
+      {degraded && <DataUnavailableBanner />}
       {/* ---------------------------------------------------------------- Hero */}
-      <section className="relative isolate overflow-hidden">
-        <HeroBackground />
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 sm:py-28 lg:grid-cols-[1.15fr_minmax(0,24rem)]">
-          <div className="animate-fade-up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur">
-              <span aria-hidden>★</span> Course reviews by Western students
-            </span>
-
-            <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl">
-              Pick your next course
-              <br />
-              with <span className="text-western-300">confidence</span>.
-            </h1>
-
-            <p className="mt-5 max-w-xl text-lg text-white/70">
-              Honest reviews from students who actually took the class. Browse{" "}
-              {total.toLocaleString()} Western courses
-              {totalReviews > 0 ? (
-                <> and {totalReviews.toLocaleString()} {totalReviews === 1 ? "review" : "reviews"}</>
-              ) : (
-                ""
-              )}
-              , see what&rsquo;s worth it, and share your own take.
+      {/* The hero fills the first screen. It pulls itself up by the header's
+          height (h-20) so its background also sits behind the homepage's
+          transparent header; the stats stay visible and the footer appears on
+          scroll. If the "data unavailable" banner is showing, it stays put
+          below the header instead. */}
+      <section
+        className={`relative isolate flex min-h-svh items-center ${
+          degraded ? "" : "-mt-20 pt-20"
+        }`}
+      >
+        <HeroBackdrop />
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-10 lg:grid-cols-[1.1fr_minmax(0,24rem)]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-western-600 dark:text-western-300">
+              Course reviews for Western University
             </p>
 
-            <div className="mt-8 max-w-xl">
-              <SearchInput placeholder="Search “COMPSCI 1027A/B” or “data structures”…" />
+            <h1 className="mt-6 text-5xl font-bold leading-[1.03] tracking-tight text-zinc-900 sm:text-6xl dark:text-zinc-50">
+              Pick your next course
+              <br />
+              with{" "}
+              <span className="text-western-600 dark:text-western-300">confidence</span>.
+            </h1>
+
+            <p className="mt-5 max-w-xl text-lg leading-8 text-zinc-600 dark:text-zinc-300">
+              Honest reviews written by students who actually took the class.
+              Search the full catalogue, see what&rsquo;s worth your time, and
+              add your own take.
+            </p>
+
+            <div className="mt-7 max-w-xl">
+              <SearchInput
+                variant="hero"
+                placeholder="Search “COMPSCI 1027A/B” or “data structures”"
+              />
+              <Link
+                href="/courses"
+                className="mt-4 inline-flex items-center gap-2 rounded-lg border-2 border-western-600 px-4 py-2 text-sm font-semibold text-western-700 transition-colors hover:bg-western-600 hover:text-white"
+              >
+                Browse all courses <span aria-hidden>→</span>
+              </Link>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/60">
-              <Link href="/courses" className="font-medium text-white/90 hover:text-white">
-                Browse all courses →
-              </Link>
-              <span aria-hidden>·</span>
-              <span>Free, and open to everyone</span>
-            </div>
+            {/* Stat strip — vertical dividers, no middots */}
+            <dl className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+              <div>
+                <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                  Courses
+                </dt>
+                <dd className="mt-1 text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50">
+                  {total.toLocaleString()}
+                </dd>
+              </div>
+              {totalReviews > 0 && (
+                <div className="border-l border-zinc-200 pl-10 dark:border-zinc-800">
+                  <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                    Reviews
+                  </dt>
+                  <dd className="mt-1 text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50">
+                    {totalReviews.toLocaleString()}
+                  </dd>
+                </div>
+              )}
+              <div className="self-center border-l border-zinc-200 pl-10 dark:border-zinc-800">
+                <dd className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
+                  Free, open to everyone
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          <div className="animate-fade-up-delay lg:justify-self-end">
+          <div className="lg:justify-self-end">
             {user ? <HeroUserPanel email={user.email} /> : <AuthCard />}
           </div>
         </div>
       </section>
-
-      {/* ------------------------------------------------------- Most reviewed */}
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
-            {totalReviews > 0 ? "Most reviewed" : "Featured courses"}
-          </h2>
-          <Link
-            href="/courses"
-            className="text-sm font-medium text-western-600 hover:underline dark:text-western-300"
-          >
-            Browse all →
-          </Link>
-        </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((course) => (
-            <CourseCard key={course.id} course={course} />
-          ))}
-        </div>
-      </section>
     </>
+  );
+}
+
+/**
+ * Simple, static backdrop shared by the homepage header and hero: a soft
+ * lavender wash plus a faint dot grid, both fading into the page background
+ * toward the bottom. Purely decorative.
+ */
+function HeroBackdrop() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,#e6dff3_0%,#efecf6_45%,var(--color-canvas)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(rgb(79_38_131/0.16)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_90%)]" />
+    </div>
   );
 }
 
