@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { unstable_rethrow } from "next/navigation";
 
 /**
  * Request-scoped flag that is flipped on when any read query fails to reach the
@@ -35,6 +36,9 @@ export async function safeRead<T>(
   try {
     return await run();
   } catch (err) {
+    // Let Next's own control-flow errors (dynamic rendering, redirect,
+    // notFound) through; only real failures get the fallback.
+    unstable_rethrow(err);
     console.error(`[db] ${label} failed; serving fallback:`, err);
     markDbDegraded();
     return fallback;
