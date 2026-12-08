@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signInWithPassword, signUpWithPassword } from "@/lib/actions/auth";
 import { createClient } from "@/lib/supabase/client";
@@ -245,6 +246,19 @@ export function AuthCard({ next = "/" }: { next?: string }) {
         <GoogleIcon />
         Continue with Google
       </button>
+
+      {isSignup && (
+        <p className="mt-3 text-center text-xs text-zinc-500 dark:text-zinc-400">
+          By creating an account you agree to our{" "}
+          <Link
+            href="/privacy"
+            className="font-medium text-western-600 hover:underline dark:text-western-300"
+          >
+            Privacy Policy
+          </Link>
+          .
+        </p>
+      )}
 
       {error && (
         <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-center text-xs text-red-700 dark:bg-red-950/60 dark:text-red-300">
