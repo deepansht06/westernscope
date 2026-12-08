@@ -9,23 +9,28 @@ import { HeaderShell } from "./HeaderShell";
  * with the page and has no search (the hero has its own); everywhere else it's
  * fixed to the top. See HeaderShell.
  *
- * The inner row is h-20 (80px). The homepage hero pulls itself up by exactly
- * that much to sit behind the header, so update both together.
+ * On phones the search drops to its own row under the title, so the title and
+ * sign in keep the top row to themselves. From sm up it's one row.
+ *
+ * The top row is h-16 on phones and h-20 (80px) from sm up. The homepage hero
+ * pulls itself up by exactly that much to sit behind the header, so update
+ * both together.
  */
 export function Header() {
   return (
     <HeaderShell>
-      <div className="mx-auto flex h-20 max-w-6xl items-center gap-4 px-6 sm:gap-8">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 px-4 sm:h-20 sm:flex-nowrap sm:gap-x-8 sm:px-6">
         <Link
           href="/"
-          className="shrink-0 rounded-md text-2xl font-bold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-western-600 focus-visible:ring-offset-4"
+          className="flex h-16 shrink-0 items-center rounded-md text-xl font-bold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-western-600 focus-visible:ring-offset-4 sm:h-auto sm:text-2xl"
           aria-label="WesternScope home"
         >
           <span className="text-western-600">Western</span>
           <span className="text-zinc-900">Scope</span>
         </Link>
 
-        <div className="min-w-0 max-w-2xl flex-1">
+        {/* Empty on the homepage, so the phone layout stays one row there. */}
+        <div className="order-last w-full min-w-0 empty:hidden max-sm:pb-3 sm:order-none sm:w-auto sm:max-w-2xl sm:flex-1">
           <HeaderSearchSlot />
         </div>
 

@@ -17,7 +17,8 @@ export function HeaderSearchSlot() {
     // useSearchParams (inside SearchInput) needs a Suspense boundary in the
     // root layout.
     <Suspense fallback={<div className="h-12 rounded-lg bg-zinc-100" />}>
-      <SearchInput variant="header" />
+      {/* Short placeholder so it isn't cut off on phones. */}
+      <SearchInput variant="header" placeholder="Course code or title" />
     </Suspense>
   );
 }

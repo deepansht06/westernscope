@@ -21,13 +21,13 @@ export default async function Home() {
       {degraded && <DataUnavailableBanner />}
       {/* ---------------------------------------------------------------- Hero */}
       {/* The hero fills the first screen. It pulls itself up by the header's
-          height (h-20) so its background also sits behind the homepage's
+          height (h-16 on phones, h-20 from sm) so its background also sits behind the homepage's
           transparent header; the stats stay visible and the footer appears on
           scroll. If the "data unavailable" banner is showing, it stays put
           below the header instead. */}
       <section
         className={`relative isolate flex min-h-svh items-center ${
-          degraded ? "" : "-mt-20 pt-20"
+          degraded ? "" : "-mt-16 pt-16 sm:-mt-20 sm:pt-20"
         }`}
       >
         <HeroBackdrop />
@@ -53,7 +53,7 @@ export default async function Home() {
             <div className="mt-7 max-w-xl">
               <SearchInput
                 variant="hero"
-                placeholder="Search “COMPSCI 1027A/B” or “data structures”"
+                placeholder="Course code or title"
               />
               <Link
                 href="/courses"
