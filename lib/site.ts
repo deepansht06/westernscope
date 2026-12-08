@@ -1,5 +1,5 @@
 // Central place for site-wide constants used in metadata, sitemap, and robots.
-export const SITE_URL = "https://westernscope.vercel.app";
+export const SITE_URL = "https://westernscope.com";
 
 export const SITE_NAME = "WesternScope";
 
