@@ -130,7 +130,8 @@ async function sendCodeEmail(email: string, code: string): Promise<void> {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "WesternScope <onboarding@resend.dev>",
+      // westernscope.com is verified in Resend (DNS in Cloudflare).
+      from: "WesternScope <noreply@westernscope.com>",
       to: [email],
       subject: `${code} is your WesternScope verification code`,
       html: `
