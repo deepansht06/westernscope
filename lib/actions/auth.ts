@@ -7,6 +7,13 @@ import { createClient } from "@/lib/supabase/server";
 import { SITE_URL } from "@/lib/site";
 import { passwordProblem } from "@/lib/password";
 import {
+  clientIp,
+  rateLimit,
+  recordHit,
+  tooManyAttempts,
+  type Limit,
+} from "@/lib/rate-limit";
+import {
   issueLoginCode,
   verifyLoginCode,
   deviceTrustedFor,
@@ -53,6 +60,12 @@ export async function signUpWithPassword(
   const problem = passwordProblem(password);
   if (problem) return { error: problem };
 
+  // Each signup can send an email, so cap them per visitor.
+  const wait = await rateLimit([
+    { name: "signup-ip", id: await clientIp(), max: 5, windowS: 3600 },
+  ]);
+  if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
+
   const supabase = await createClient();
   const origin = await siteOrigin();
   const { data, error } = await supabase.auth.signUp({
@@ -82,6 +95,14 @@ export async function requestPasswordReset(email: string): Promise<AuthResult> {
   const e = email.trim().toLowerCase();
   if (!EMAIL_RE.test(e)) return { error: "Enter a valid email address." };
 
+  // Same limits whether or not the address has an account, so this reveals
+  // nothing about who's registered.
+  const wait = await rateLimit([
+    { name: "reset-ip", id: await clientIp(), max: 5, windowS: 3600 },
+    { name: "reset-email", id: e, max: 3, windowS: 3600 },
+  ]);
+  if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
+
   const supabase = await createClient();
   const origin = await siteOrigin();
   // The "Reset Password" email template shows a one-time code ({{ .Token }}),
@@ -110,6 +131,13 @@ export async function verifyResetCode(
   if (token.length < 6 || token.length > 10) {
     return { error: "Enter the code from the email." };
   }
+
+  // Stops guessing reset codes.
+  const wait = await rateLimit([
+    { name: "resetcode-ip", id: await clientIp(), max: 20, windowS: 900 },
+    { name: "resetcode-email", id: e, max: 10, windowS: 900 },
+  ]);
+  if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.verifyOtp({
@@ -175,6 +203,21 @@ export async function signInWithPassword(
     return { error: "Enter your email and password." };
   }
 
+  // Every attempt counts per visitor; only FAILED attempts count per account
+  // (checked here, recorded below), so a correct password always gets in
+  // unless the account is under attack.
+  const failedForEmail: Limit = {
+    name: "login-fail-email",
+    id: e,
+    max: 10,
+    windowS: 900,
+  };
+  const wait = await rateLimit([
+    { name: "login-ip", id: await clientIp(), max: 30, windowS: 900 },
+    { ...failedForEmail, peek: true },
+  ]);
+  if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
+
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({
     email: e,
@@ -182,6 +225,7 @@ export async function signInWithPassword(
   });
   if (error) {
     const msg = error.message.toLowerCase();
+    if (msg.includes("invalid login")) await recordHit(failedForEmail);
     if (msg.includes("not confirmed")) {
       return {
         error: "Verify your email first - check your inbox for the link.",
@@ -223,6 +267,13 @@ export async function verifyTwoFactor(
 ): Promise<AuthResult> {
   const clean = code.replace(/\D/g, "");
   if (clean.length !== 6) return { error: "Enter the 6-digit code." };
+
+  // Each code also locks after 5 wrong tries (lib/twofa.ts); this caps
+  // guessing across codes and accounts from one visitor.
+  const wait = await rateLimit([
+    { name: "2fa-ip", id: await clientIp(), max: 30, windowS: 900 },
+  ]);
+  if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
 
   const supabase = await createClient();
   const {

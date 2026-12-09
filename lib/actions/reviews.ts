@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { twoFactorOk } from "@/lib/twofa";
 import { isReviewTag } from "@/lib/tags";
+import { rateLimit, tooManyAttempts } from "@/lib/rate-limit";
 
 /*
  * Review writes go ONLY through these server actions. The database gives the
@@ -53,6 +54,10 @@ export async function submitReview(
   if (!(await twoFactorOk())) {
     return { error: "Finish verifying your login before posting a review." };
   }
+  const wait = await rateLimit([
+    { name: "review-user", id: user.id, max: 30, windowS: 3600 },
+  ]);
+  if (wait) return { error: tooManyAttempts(wait) };
 
   const rawText = formData.get("text");
   const text = (typeof rawText === "string" ? rawText : "").trim();
