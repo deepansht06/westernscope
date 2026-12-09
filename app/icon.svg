@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="13" fill="#ffffff"/>
-  <text x="31" y="45" text-anchor="middle" fill="#4f2683"
-        font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="900"
-        font-style="italic" letter-spacing="-2.5"
-        transform="skewX(-6) translate(3.2 0)">WS</text>
+  <rect width="64" height="64" rx="14" fill="#4f2683"/>
+  <circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-width="5"/>
+  <g stroke="#fff" stroke-width="5" stroke-linecap="round">
+    <line x1="32" y1="8" x2="32" y2="19"/>
+    <line x1="32" y1="45" x2="32" y2="56"/>
+    <line x1="8" y1="32" x2="19" y2="32"/>
+    <line x1="45" y1="32" x2="56" y2="32"/>
+  </g>
+  <circle cx="32" cy="32" r="4.5" fill="#fff"/>
 </svg>

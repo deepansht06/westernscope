@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AuthControls } from "./AuthControls";
 import { HeaderSearchSlot } from "./HeaderSearchSlot";
 import { HeaderShell } from "./HeaderShell";
+import { LogoMark } from "./LogoMark";
 
 /**
  * Site header (UW Flow-style): site title on the left, global search in the
@@ -22,11 +23,14 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 px-4 sm:h-20 sm:flex-nowrap sm:gap-x-8 sm:px-6">
         <Link
           href="/"
-          className="flex h-16 shrink-0 items-center rounded-md text-xl font-bold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-western-600 focus-visible:ring-offset-4 sm:h-auto sm:text-2xl"
+          className="flex h-16 shrink-0 items-center gap-2 rounded-md text-xl font-bold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-western-600 focus-visible:ring-offset-4 sm:h-auto sm:text-2xl"
           aria-label="WesternScope home"
         >
-          <span className="text-western-600">Western</span>
-          <span className="text-zinc-900">Scope</span>
+          <LogoMark className="h-7 w-7 sm:h-8 sm:w-8" />
+          <span>
+            <span className="text-western-600">Western</span>
+            <span className="text-zinc-900">Scope</span>
+          </span>
         </Link>
 
         {/* Empty on the homepage, so the phone layout stays one row there. */}
