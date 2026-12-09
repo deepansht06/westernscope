@@ -168,7 +168,7 @@ export default async function CoursePage({ params }: Props) {
           Reviews
         </h2>
         <div className="mt-3">
-          <ReviewList courseId={course.id} excludeUserId={user?.id} />
+          <ReviewList courseId={course.id} excludeReviewId={myReview?.id} />
         </div>
       </section>
 

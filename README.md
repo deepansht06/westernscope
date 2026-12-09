@@ -5,29 +5,30 @@ A course review and information site for Western University, inspired by [uwflow
 
 ## What it does (v1 goals)
 
-- Browse Western courses by code or name
-- View course descriptions and prerequisites
-- Sign in with a Western (`@uwo.ca`) email
-- Leave a rating and review on courses you've taken
-- See a professor's page with the courses they teach
+- Browse ~6,700 Western courses by code or name
+- View course descriptions, prerequisites and antirequisites
+- Create a free account (email + password with an emailed code, or Google)
+- Leave anonymous ratings and a review on courses you've taken
 
 ## Tech stack
 
 - **Framework:** Next.js 16 (App Router) + React 19 + TypeScript
 - **Styling:** Tailwind CSS v4
-- **UI components:** shadcn/ui (planned)
 - **Database:** Postgres (via Supabase)
-- **Auth:** Supabase Auth (Google OAuth, restricted to `@uwo.ca`)
+- **Auth:** Supabase Auth (email + password, Google OAuth) with emailed 2FA
+- **Email:** Resend
 - **Hosting:** Vercel
-- **Course data:** Python scraper of Western's academic calendar
+- **Course data:** Western Academic Calendar export, imported with the Python
+  scripts in `scraper/`
 
 ## Status
 
-Early development. See [issues](../../issues) and [milestones](../../milestones) for the roadmap.
+Early development. See [issues](../../issues) for planned work.
 
 ## Local development
 
-Requires Node.js 20+.
+Requires Node.js 20+. Copy `.env.local.example` to `.env.local` and fill in
+your own Supabase and Resend keys, then:
 
 ```bash
 npm install

@@ -14,6 +14,8 @@ import {
   setTwoFactorPassed,
   clearTwoFactorPassed,
   sessionIdFromAccessToken,
+  twoFactorOk,
+  forgetAllDevices,
 } from "@/lib/twofa";
 
 export type AuthResult = {
@@ -27,13 +29,18 @@ export type AuthResult = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Best-effort origin of the current request, for email redirect links. */
+/**
+ * Origin for links in emails. Production always uses the real domain: request
+ * headers (Origin / Host) can be spoofed, so they're only trusted in dev,
+ * where the site runs on localhost.
+ */
 async function siteOrigin(): Promise<string> {
+  if (process.env.NODE_ENV === "production") return SITE_URL;
   const h = await headers();
   const origin = h.get("origin");
   if (origin) return origin;
   const host = h.get("host");
-  if (host) return `${h.get("x-forwarded-proto") ?? "https"}://${host}`;
+  if (host) return `http://${host}`;
   return SITE_URL;
 }
 
@@ -132,6 +139,12 @@ export async function updatePassword(newPassword: string): Promise<AuthResult> {
   if (!user) {
     return { error: "Your reset session expired - request a new code." };
   }
+  // A password alone must never be enough to change the password: the session
+  // has to have passed an emailed code (the reset code counts, see
+  // verifyResetCode) or come from a trusted device.
+  if (!(await twoFactorOk())) {
+    return { error: "Verify with the emailed code first, then try again." };
+  }
   const { error } = await supabase.auth.updateUser({ password: newPassword });
   if (error) {
     if (error.message.toLowerCase().includes("different from the old")) {
@@ -139,6 +152,16 @@ export async function updatePassword(newPassword: string): Promise<AuthResult> {
     }
     return { error: error.message };
   }
+
+  // Lock out anyone else who had access: end every other session and forget
+  // all remembered devices. This browser stays signed in.
+  await supabase.auth.signOut({ scope: "others" });
+  try {
+    await forgetAllDevices(user.id);
+  } catch (err) {
+    console.error("[auth] forgetAllDevices failed after password change:", err);
+  }
+
   revalidatePath("/", "layout");
   return { ok: true };
 }

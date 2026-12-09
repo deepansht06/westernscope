@@ -7,6 +7,7 @@ import { signInWithPassword, signUpWithPassword } from "@/lib/actions/auth";
 import { createClient } from "@/lib/supabase/client";
 import { passwordProblem } from "@/lib/password";
 import { PasswordRules } from "@/components/PasswordRules";
+import { safePath } from "@/lib/safe-path";
 
 /**
  * Login / signup card (landing hero + /sign-in).
@@ -40,7 +41,7 @@ export function AuthCard({ next = "/" }: { next?: string }) {
     setNotice(null);
   }
 
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  const safeNext = safePath(next);
 
   function handleGoogle() {
     setError(null);
@@ -88,7 +89,7 @@ export function AuthCard({ next = "/" }: { next?: string }) {
         setVerifySentTo(email.trim());
         return;
       }
-      const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/";
+      const safeNext = safePath(next);
       if (res.needs2fa) {
         // Untrusted device - go enter the emailed code.
         router.push(`/verify?next=${encodeURIComponent(safeNext)}`);

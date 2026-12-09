@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { resendTwoFactorCode, verifyTwoFactor } from "@/lib/actions/auth";
 import { CodeInput, ResendButton } from "@/components/CodeInput";
 import { RESEND_COOLDOWN_S, useCooldown } from "@/components/useCooldown";
+import { safePath } from "@/lib/safe-path";
 
 export function VerifyForm({ next }: { next: string }) {
   const router = useRouter();
@@ -27,7 +28,7 @@ export function VerifyForm({ next }: { next: string }) {
         setCode("");
         return;
       }
-      router.push(next.startsWith("/") ? next : "/");
+      router.push(safePath(next));
       router.refresh();
     });
   }

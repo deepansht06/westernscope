@@ -282,6 +282,21 @@ export async function trustThisDevice(userId: string): Promise<void> {
   await setTrustedDeviceCookie(token);
 }
 
+/**
+ * Forget every remembered device for this user (all browsers, including this
+ * one) so each needs an emailed code on its next login. Used after a password
+ * change, so a reset actually locks out whoever had access before.
+ */
+export async function forgetAllDevices(userId: string): Promise<void> {
+  const admin = createAdminClient();
+  const { error } = await admin
+    .from("trusted_devices")
+    .delete()
+    .eq("user_id", userId);
+  if (error) throw new Error(`forgetAllDevices: ${error.message}`);
+  (await cookies()).delete(TRUSTED_DEVICE_COOKIE);
+}
+
 /** The matching, unexpired trusted-device row for this browser, if any. */
 async function findTrustedDevice(
   userId: string,

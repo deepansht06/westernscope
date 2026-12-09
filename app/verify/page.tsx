@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { safePath } from "@/lib/safe-path";
 import { getCurrentUser } from "@/lib/auth";
 import { twoFactorOk } from "@/lib/twofa";
 import { VerifyForm } from "@/components/VerifyForm";
@@ -9,10 +10,6 @@ export const metadata: Metadata = {
 };
 
 type Props = { searchParams: Promise<{ next?: string }> };
-
-function safePath(next: string | undefined): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
-}
 
 export default async function VerifyPage({ searchParams }: Props) {
   const { next } = await searchParams;

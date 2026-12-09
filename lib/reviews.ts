@@ -1,9 +1,20 @@
+import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { safeRead } from "@/lib/db-safe";
+
+/**
+ * Who wrote a review is private. The public (anon/authenticated) database
+ * roles can't read `reviews.user_id` at all (migration 0007), so public reads
+ * never select it, and "my reviews" lookups go through the service-role client
+ * with the user id the server got from the verified session. Never pass a user
+ * id that came from the browser into these functions.
+ */
+const PUBLIC_COLUMNS =
+  "id, course_id, liked, useful, difficulty, text, tags, created_at, updated_at";
 
 export type Review = {
   id: string;
-  user_id: string;
   course_id: string;
   liked: number | null; // 1-5, 5 = loved it
   useful: number | null; // 1-5, 5 = very useful
@@ -30,9 +41,7 @@ export async function listReviewsForCourse(courseId: string): Promise<Review[]> 
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("reviews")
-      .select(
-        "id, user_id, course_id, liked, useful, difficulty, text, tags, created_at, updated_at",
-      )
+      .select(PUBLIC_COLUMNS)
       .eq("course_id", courseId)
       .order("created_at", { ascending: false });
     if (error) throw new Error(`listReviewsForCourse: ${error.message}`);
@@ -45,12 +54,10 @@ export async function getMyReviewForCourse(
   userId: string,
 ): Promise<Review | null> {
   return safeRead("getMyReviewForCourse", null, async () => {
-    const supabase = await createClient();
-    const { data, error } = await supabase
+    const admin = createAdminClient();
+    const { data, error } = await admin
       .from("reviews")
-      .select(
-        "id, user_id, course_id, liked, useful, difficulty, text, tags, created_at, updated_at",
-      )
+      .select(PUBLIC_COLUMNS)
       .eq("course_id", courseId)
       .eq("user_id", userId)
       .maybeSingle();
@@ -61,12 +68,10 @@ export async function getMyReviewForCourse(
 
 export async function listMyReviews(userId: string): Promise<MyReview[]> {
   return safeRead("listMyReviews", [], async () => {
-  const supabase = await createClient();
-  const { data, error } = await supabase
+  const admin = createAdminClient();
+  const { data, error } = await admin
     .from("reviews")
-    .select(
-      "id, user_id, course_id, liked, useful, difficulty, text, tags, created_at, updated_at, courses(code, title)",
-    )
+    .select(`${PUBLIC_COLUMNS}, courses(code, title)`)
     .eq("user_id", userId)
     .order("created_at", { ascending: false });
   if (error) throw new Error(`listMyReviews: ${error.message}`);
@@ -78,7 +83,6 @@ export async function listMyReviews(userId: string): Promise<MyReview[]> {
     const course = Array.isArray(courseRel) ? courseRel[0] : courseRel;
     return {
       id: r.id,
-      user_id: r.user_id,
       course_id: r.course_id,
       liked: r.liked,
       useful: r.useful,

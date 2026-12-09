@@ -8,10 +8,11 @@ import { ReviewRatings } from "@/components/ReviewRatings";
 
 export async function ReviewList({
   courseId,
-  excludeUserId,
+  excludeReviewId,
 }: {
   courseId: string;
-  excludeUserId?: string;
+  /** The viewer's own review, shown separately with edit controls. */
+  excludeReviewId?: string;
 }) {
   const reviews = await listReviewsForCourse(courseId);
 
@@ -27,8 +28,8 @@ export async function ReviewList({
 
   const summary = summarizeReviews(reviews);
   const tagCounts = summarizeTags(reviews);
-  const visible = excludeUserId
-    ? reviews.filter((r) => r.user_id !== excludeUserId)
+  const visible = excludeReviewId
+    ? reviews.filter((r) => r.id !== excludeReviewId)
     : reviews;
 
   return (

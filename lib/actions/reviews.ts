@@ -2,8 +2,22 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { twoFactorOk } from "@/lib/twofa";
 import { isReviewTag } from "@/lib/tags";
+
+/*
+ * Review writes go ONLY through these server actions. The database gives the
+ * public roles no insert/update/delete on `reviews` (migration 0007), so a
+ * stolen password alone can't post or delete through Supabase's API: every
+ * write here first checks the session AND the emailed 2FA step, then writes
+ * with the service-role client, always using the user id from the verified
+ * session (never one from the form).
+ */
+
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const SLUG_RE = /^[A-Za-z0-9_-]{1,60}$/; // see lib/slug.ts
 
 export type ReviewFormState = {
   ok?: boolean;
@@ -22,7 +36,12 @@ export async function submitReview(
 ): Promise<ReviewFormState> {
   const courseId = formData.get("course_id");
   const courseSlug = formData.get("course_slug");
-  if (typeof courseId !== "string" || typeof courseSlug !== "string") {
+  if (
+    typeof courseId !== "string" ||
+    !UUID_RE.test(courseId) ||
+    typeof courseSlug !== "string" ||
+    !SLUG_RE.test(courseSlug)
+  ) {
     return { error: "Missing course." };
   }
 
@@ -35,7 +54,8 @@ export async function submitReview(
     return { error: "Finish verifying your login before posting a review." };
   }
 
-  const text = ((formData.get("text") as string | null) ?? "").trim();
+  const rawText = formData.get("text");
+  const text = (typeof rawText === "string" ? rawText : "").trim();
   const liked = parseRating(formData.get("liked"));
   const useful = parseRating(formData.get("useful"));
   const difficulty = parseRating(formData.get("difficulty"));
@@ -61,7 +81,7 @@ export async function submitReview(
     return { error: "Review is too long (max 2000 characters)." };
   }
 
-  const { error } = await supabase.from("reviews").upsert(
+  const { error } = await createAdminClient().from("reviews").upsert(
     {
       user_id: user.id,
       course_id: courseId,
@@ -74,15 +94,19 @@ export async function submitReview(
     { onConflict: "user_id,course_id" },
   );
 
-  if (error) return { error: error.message };
+  if (error) {
+    console.error("[reviews] submitReview failed:", error.message);
+    return { error: "Couldn't save your review. Try again." };
+  }
 
   revalidatePath(`/courses/${courseSlug}`);
+  revalidatePath("/me");
   return { ok: true };
 }
 
 export async function deleteReview(formData: FormData): Promise<void> {
   const courseId = formData.get("course_id");
-  if (typeof courseId !== "string") return;
+  if (typeof courseId !== "string" || !UUID_RE.test(courseId)) return;
 
   const supabase = await createClient();
   const {
@@ -91,7 +115,7 @@ export async function deleteReview(formData: FormData): Promise<void> {
   if (!user) return;
   if (!(await twoFactorOk())) return;
 
-  const { error } = await supabase
+  const { error } = await createAdminClient()
     .from("reviews")
     .delete()
     .eq("user_id", user.id)
@@ -100,7 +124,7 @@ export async function deleteReview(formData: FormData): Promise<void> {
 
   revalidatePath("/me");
   const courseSlug = formData.get("course_slug");
-  if (typeof courseSlug === "string") {
+  if (typeof courseSlug === "string" && SLUG_RE.test(courseSlug)) {
     revalidatePath(`/courses/${courseSlug}`);
   }
 }
