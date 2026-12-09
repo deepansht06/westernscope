@@ -58,3 +58,7 @@ scraper/*.html
 
 # private notes, roadmap and brand files: local only, never on GitHub
 /docs/
+
+# written by `next dev` for AI coding tools; keep it out of the repo
+/AGENTS.md
+/CLAUDE.md
