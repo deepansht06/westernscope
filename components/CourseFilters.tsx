@@ -40,7 +40,7 @@ export function CourseFilters() {
   return (
     <div className="flex flex-wrap items-center gap-x-8 gap-y-4 text-base">
       <div className="flex items-center gap-3">
-        <span className="text-sm font-semibold uppercase tracking-wide text-zinc-500">
+        <span className="text-sm font-medium text-zinc-600">
           Year
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -65,7 +65,7 @@ export function CourseFilters() {
       </div>
 
       <label className="flex items-center gap-3">
-        <span className="text-sm font-semibold uppercase tracking-wide text-zinc-500">
+        <span className="text-sm font-medium text-zinc-600">
           Sort
         </span>
         <select

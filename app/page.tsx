@@ -33,7 +33,7 @@ export default async function Home() {
         <HeroBackdrop />
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-10 lg:grid-cols-[1.1fr_minmax(0,24rem)]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-western-600 dark:text-western-300">
+            <p className="text-sm font-semibold text-western-600 dark:text-western-300">
               Course reviews for Western University
             </p>
 
@@ -59,14 +59,14 @@ export default async function Home() {
                 href="/courses"
                 className="mt-4 inline-flex items-center gap-2 rounded-lg border-2 border-western-600 px-4 py-2 text-sm font-semibold text-western-700 transition-colors hover:bg-western-600 hover:text-white"
               >
-                Browse all courses <span aria-hidden>→</span>
+                Browse all courses
               </Link>
             </div>
 
-            {/* Stat strip — vertical dividers, no middots */}
+            {/* Stat strip with vertical dividers */}
             <dl className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-zinc-200 pt-6 dark:border-zinc-800">
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                <dt className="text-sm text-zinc-500 dark:text-zinc-400">
                   Courses
                 </dt>
                 <dd className="mt-1 text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50">
@@ -75,7 +75,7 @@ export default async function Home() {
               </div>
               {totalReviews > 0 && (
                 <div className="border-l border-zinc-200 pl-10 dark:border-zinc-800">
-                  <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                  <dt className="text-sm text-zinc-500 dark:text-zinc-400">
                     Reviews
                   </dt>
                   <dd className="mt-1 text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50">

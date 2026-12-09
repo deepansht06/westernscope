@@ -39,14 +39,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: "article",
       siteName: SITE_NAME,
-      title: `${title} · ${SITE_NAME}`,
+      title: `${title} | ${SITE_NAME}`,
       description,
       url,
       locale: "en_CA",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} · ${SITE_NAME}`,
+      title: `${title} | ${SITE_NAME}`,
       description,
     },
   };
@@ -76,9 +76,10 @@ export default async function CoursePage({ params, searchParams }: Props) {
             </p>
             <Link
               href="/courses"
-              className="mt-6 inline-block text-sm font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+              className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-western-600 hover:underline dark:text-western-300"
             >
-              ← All courses
+              <svg aria-hidden viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4"><path fillRule="evenodd" d="M12.8 4.2a.75.75 0 0 1 0 1.06L8.06 10l4.74 4.74a.75.75 0 1 1-1.06 1.06l-5.27-5.27a.75.75 0 0 1 0-1.06l5.27-5.27a.75.75 0 0 1 1.06 0Z" clipRule="evenodd" /></svg>
+              All courses
             </Link>
           </div>
         </>
@@ -98,13 +99,14 @@ export default async function CoursePage({ params, searchParams }: Props) {
     <div className="mx-auto max-w-3xl px-6 py-12">
       <Link
         href="/courses"
-        className="text-sm font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+        className="inline-flex items-center gap-1 text-sm font-medium text-western-600 hover:underline dark:text-western-300"
       >
-        ← All courses
+        <svg aria-hidden viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4"><path fillRule="evenodd" d="M12.8 4.2a.75.75 0 0 1 0 1.06L8.06 10l4.74 4.74a.75.75 0 1 1-1.06 1.06l-5.27-5.27a.75.75 0 0 1 0-1.06l5.27-5.27a.75.75 0 0 1 1.06 0Z" clipRule="evenodd" /></svg>
+        All courses
       </Link>
 
       <header className="mt-4">
-        <p className="font-mono text-sm font-semibold text-[#4F2683] dark:text-[#A78BFA]">
+        <p className="font-mono text-sm font-semibold text-western-600 dark:text-western-300">
           {course.code}
         </p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
@@ -119,16 +121,23 @@ export default async function CoursePage({ params, searchParams }: Props) {
             course.campuses?.length ? course.campuses.join(", ") : null,
           ].filter(Boolean);
           return meta.length > 0 ? (
-            <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-              {meta.join(" · ")}
-            </p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {meta.map((m) => (
+                <li
+                  key={m}
+                  className="rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                >
+                  {m}
+                </li>
+              ))}
+            </ul>
           ) : null;
         })()}
       </header>
 
       {course.description && (
         <section className="mt-8">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             Description
           </h2>
           <p className="mt-2 whitespace-pre-line text-base leading-7 text-zinc-800 dark:text-zinc-200">
@@ -139,7 +148,7 @@ export default async function CoursePage({ params, searchParams }: Props) {
 
       {course.prereqs && (
         <section className="mt-8">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             Prerequisites
           </h2>
           <p className="mt-2 text-base leading-7 text-zinc-800 dark:text-zinc-200">
@@ -150,7 +159,7 @@ export default async function CoursePage({ params, searchParams }: Props) {
 
       {course.antireqs && (
         <section className="mt-8">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             Antirequisites
           </h2>
           <p className="mt-2 text-base leading-7 text-zinc-800 dark:text-zinc-200">
@@ -161,7 +170,7 @@ export default async function CoursePage({ params, searchParams }: Props) {
 
       {course.extra_info && (
         <section className="mt-8">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             Extra information
           </h2>
           <p className="mt-2 text-base leading-7 text-zinc-800 dark:text-zinc-200">
@@ -171,7 +180,7 @@ export default async function CoursePage({ params, searchParams }: Props) {
       )}
 
       <section className="mt-12">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+        <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
           Reviews
         </h2>
         <div className="mt-3">
@@ -195,19 +204,19 @@ export default async function CoursePage({ params, searchParams }: Props) {
 
       {!myReview && (
         <section className="mt-10">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             Write a review
           </h2>
           <div className="mt-3">
             {!user && (
-              <div className="rounded-lg border border-zinc-200 p-6 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+              <div className="rounded-lg border border-zinc-200 bg-white p-6 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
                 <Link
                   href={`/sign-in?next=/courses/${slug}`}
                   className="font-medium text-western-600 hover:underline dark:text-western-300"
                 >
                   Sign in
                 </Link>{" "}
-                to post a review - it&apos;s free and takes a second.
+                to post a review. It&apos;s free and takes a second.
               </div>
             )}
             {canReview && (

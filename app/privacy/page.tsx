@@ -14,9 +14,9 @@ const UPDATED = "December 9, 2026";
 const CONTACT_EMAIL = "dthakur5@uwo.ca";
 
 const link =
-  "font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]";
+  "font-medium text-western-600 hover:underline dark:text-western-300";
 const heading =
-  "text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400";
+  "text-base font-semibold text-zinc-900 dark:text-zinc-50";
 
 export default function PrivacyPage() {
   return (
@@ -115,20 +115,20 @@ export default function PrivacyPage() {
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-6">
             <li>
-              <strong>Supabase</strong> - database and accounts.
+              <strong>Supabase</strong>: database and accounts.
             </li>
             <li>
-              <strong>Vercel</strong> - hosts the website.
+              <strong>Vercel</strong>: hosts the website.
             </li>
             <li>
-              <strong>Resend</strong> - sends our emails.
+              <strong>Resend</strong>: sends our emails.
             </li>
             <li>
-              <strong>Google</strong> - only if you choose to sign in with
+              <strong>Google</strong>: only if you choose to sign in with
               Google.
             </li>
             <li>
-              <strong>Cloudflare</strong> - domain name service.
+              <strong>Cloudflare</strong>: domain name service.
             </li>
           </ul>
           <p className="mt-2">

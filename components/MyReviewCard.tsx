@@ -11,7 +11,7 @@ export function MyReviewCard({ review }: { review: MyReview }) {
     <li className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="font-mono text-xs font-semibold text-[#4F2683] dark:text-[#A78BFA]">
+          <p className="font-mono text-xs font-semibold text-western-600 dark:text-western-300">
             {review.course.code}
           </p>
           <Link

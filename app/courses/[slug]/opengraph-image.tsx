@@ -61,7 +61,7 @@ export default async function Image({ params }: Props) {
             color: "#E5D9F2",
           }}
         >
-          {SITE_NAME} · Course reviews by Mustangs
+          Course reviews by Mustangs on {SITE_NAME}
         </div>
       </div>
     ),

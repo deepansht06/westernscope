@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with WesternScope - report a bug, request a course, or ask for a review to be removed.",
+    "Get in touch with WesternScope to report a bug, request a course, or ask for a review to be removed.",
   alternates: { canonical: "/contact" },
 };
 
@@ -15,7 +15,7 @@ export default function ContactPage() {
         Contact
       </h1>
       <p className="mt-3 text-base leading-7 text-zinc-600 dark:text-zinc-300">
-        Questions, bug reports, course requests, or removals - WesternScope is
+        Questions, bug reports, course requests or removals: WesternScope is
         run by a Western student, and every message is read personally. The
         fastest way to reach us is by email.
       </p>
@@ -24,9 +24,9 @@ export default function ContactPage() {
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         <a
           href="mailto:dthakur5@uwo.ca"
-          className="group rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition-colors hover:border-[#4F2683]/40 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-[#A78BFA]/40"
+          className="group rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-western-600 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-western-300"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#4F2683]/10 text-[#4F2683] dark:bg-[#A78BFA]/10 dark:text-[#A78BFA]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-western-600/10 text-western-600 dark:bg-western-300/10 dark:text-western-300">
             <svg
               width="20"
               height="20"
@@ -48,7 +48,7 @@ export default function ContactPage() {
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             Best for anything personal or time-sensitive.
           </p>
-          <p className="mt-2 text-sm font-medium text-[#4F2683] group-hover:underline dark:text-[#A78BFA]">
+          <p className="mt-2 text-sm font-medium text-western-600 group-hover:underline dark:text-western-300">
             dthakur5@uwo.ca
           </p>
         </a>
@@ -57,9 +57,9 @@ export default function ContactPage() {
           href="https://github.com/deepansht06/westernscope/issues"
           target="_blank"
           rel="noreferrer"
-          className="group rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition-colors hover:border-[#4F2683]/40 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-[#A78BFA]/40"
+          className="group rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-western-600 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-western-300"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#4F2683]/10 text-[#4F2683] dark:bg-[#A78BFA]/10 dark:text-[#A78BFA]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-western-600/10 text-western-600 dark:bg-western-300/10 dark:text-western-300">
             <svg
               width="20"
               height="20"
@@ -82,7 +82,7 @@ export default function ContactPage() {
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             Best for bugs and feature ideas you want tracked in the open.
           </p>
-          <p className="mt-2 text-sm font-medium text-[#4F2683] group-hover:underline dark:text-[#A78BFA]">
+          <p className="mt-2 text-sm font-medium text-western-600 group-hover:underline dark:text-western-300">
             Open an issue
           </p>
         </a>
@@ -91,7 +91,7 @@ export default function ContactPage() {
       {/* ----------------------------------------------------------- Details */}
       <div className="mt-10 space-y-8 text-base leading-7 text-zinc-800 dark:text-zinc-200">
         <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             What to reach out about
           </h2>
           <ul className="mt-2 list-disc space-y-1 pl-6">
@@ -107,7 +107,7 @@ export default function ContactPage() {
         </section>
 
         <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             Removals and privacy
           </h2>
           <p className="mt-2">
@@ -115,7 +115,7 @@ export default function ContactPage() {
             own reviews anytime from your{" "}
             <Link
               href="/me"
-              className="font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+              className="font-medium text-western-600 hover:underline dark:text-western-300"
             >
               My reviews
             </Link>{" "}
@@ -125,12 +125,12 @@ export default function ContactPage() {
         </section>
 
         <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             Response time
           </h2>
           <p className="mt-2">
             This is a student-run project, so replies usually land within a few
-            days. Thanks for your patience - and for helping make WesternScope
+            days. Thanks for your patience, and for helping make WesternScope
             better for everyone.
           </p>
         </section>
@@ -140,7 +140,7 @@ export default function ContactPage() {
         Looking for more background?{" "}
         <Link
           href="/about"
-          className="font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+          className="font-medium text-western-600 hover:underline dark:text-western-300"
         >
           Read about WesternScope
         </Link>

@@ -46,7 +46,7 @@ export async function ReviewList({
         </div>
         {tagCounts.length > 0 && (
           <div className="mt-4 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-            <div className="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+            <div className="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Reviewers say
             </div>
             <div className="flex flex-wrap gap-1.5 text-xs">
@@ -56,8 +56,8 @@ export async function ReviewList({
                   className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                 >
                   <span>{tagLabel(tc.tag)}</span>
-                  <span className="text-zinc-500 dark:text-zinc-400">
-                    · {tc.count}
+                  <span className="font-semibold tabular-nums text-zinc-500 dark:text-zinc-400">
+                    {tc.count}
                   </span>
                 </span>
               ))}

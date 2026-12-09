@@ -13,7 +13,7 @@ export function DataUnavailableBanner() {
         <span aria-hidden>⚠</span>
         <span>
           Some data couldn&rsquo;t be loaded right now. This is usually
-          temporary — please refresh in a minute.
+          temporary, so please refresh in a minute.
         </span>
       </div>
     </div>

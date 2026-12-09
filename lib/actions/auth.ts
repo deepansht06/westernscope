@@ -81,7 +81,7 @@ export async function signUpWithPassword(
   // user-requested tradeoff over strict anti-enumeration).
   if (data.user && (data.user.identities?.length ?? 0) === 0) {
     return {
-      error: "An account with this email already exists - log in instead.",
+      error: "An account with this email already exists. Log in instead.",
     };
   }
 
@@ -236,7 +236,7 @@ export async function updatePassword(newPassword: string): Promise<AuthResult> {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { error: "Your reset session expired - request a new code." };
+    return { error: "Your reset session expired. Request a new code." };
   }
   // A password alone must never be enough to change the password: the session
   // has to have passed an emailed code (the reset code counts, see
@@ -326,7 +326,7 @@ export async function signInWithPassword(
     await issueLoginCode(user.id, user.email ?? e);
   } catch {
     return {
-      error: "Couldn't send your verification code - please try again.",
+      error: "Couldn't send your verification code. Please try again.",
     };
   }
   return { needs2fa: true };
@@ -350,15 +350,15 @@ export async function verifyTwoFactor(
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Your session expired - please log in again." };
+  if (!user) return { error: "Your session expired. Please log in again." };
 
   const result = await verifyLoginCode(user.id, clean);
   if (!result.ok) {
     const messages: Record<typeof result.reason, string> = {
       invalid: "That code isn't right. Try again.",
-      expired: "That code expired - request a new one.",
-      locked: "Too many attempts - request a new code.",
-      none: "No active code - request a new one.",
+      expired: "That code expired. Request a new one.",
+      locked: "Too many attempts. Request a new code.",
+      none: "No active code. Request a new one.",
     };
     return { error: messages[result.reason] };
   }
@@ -378,7 +378,7 @@ export async function resendTwoFactorCode(): Promise<AuthResult> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Your session expired - please log in again." };
+  if (!user) return { error: "Your session expired. Please log in again." };
 
   try {
     const res = await issueLoginCode(user.id, user.email ?? "");
@@ -389,7 +389,7 @@ export async function resendTwoFactorCode(): Promise<AuthResult> {
       };
     }
   } catch {
-    return { error: "Couldn't resend the code - try again shortly." };
+    return { error: "Couldn't resend the code. Try again shortly." };
   }
   return { ok: true };
 }

@@ -17,13 +17,13 @@ export default function AboutPage() {
 
       <div className="mt-8 space-y-8 text-base leading-7 text-zinc-800 dark:text-zinc-200">
         <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             What this is
           </h2>
           <p className="mt-2">
             WesternScope is a course review site for Western University. It
             exists so Mustangs can read honest, anonymous notes from other
-            students before they enrol in a class - what the workload was
+            students before they enrol in a class: what the workload was
             actually like, whether the prof made it click, how much the final
             mattered. It is built and maintained by a Western student in their
             spare time.
@@ -31,7 +31,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             How reviews work
           </h2>
           <ul className="mt-2 list-disc space-y-1 pl-6">
@@ -48,7 +48,7 @@ export default function AboutPage() {
               iNaturalist and Wikimedia Commons (
               <Link
                 href="/credits"
-                className="font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+                className="font-medium text-western-600 hover:underline dark:text-western-300"
               >
                 photo credits
               </Link>
@@ -58,7 +58,7 @@ export default function AboutPage() {
               You can edit or delete your reviews at any time from your{" "}
               <Link
                 href="/me"
-                className="font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+                className="font-medium text-western-600 hover:underline dark:text-western-300"
               >
                 My reviews
               </Link>{" "}
@@ -69,7 +69,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             Where the course data comes from
           </h2>
           <p className="mt-2">
@@ -84,7 +84,7 @@ export default function AboutPage() {
             date or missing, let us know on the{" "}
             <Link
               href="/contact"
-              className="font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+              className="font-medium text-western-600 hover:underline dark:text-western-300"
             >
               contact page
             </Link>{" "}
@@ -93,7 +93,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             Independent project
           </h2>
           <p className="mt-2">
@@ -104,7 +104,7 @@ export default function AboutPage() {
               href="https://github.com/deepansht06/westernscope"
               target="_blank"
               rel="noreferrer"
-              className="font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+              className="font-medium text-western-600 hover:underline dark:text-western-300"
             >
               GitHub
             </a>
@@ -113,7 +113,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             Contact
           </h2>
           <p className="mt-2">
@@ -121,14 +121,14 @@ export default function AboutPage() {
             the{" "}
             <Link
               href="/contact"
-              className="font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+              className="font-medium text-western-600 hover:underline dark:text-western-300"
             >
               contact page
             </Link>{" "}
             or email{" "}
             <a
               href="mailto:dthakur5@uwo.ca"
-              className="font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+              className="font-medium text-western-600 hover:underline dark:text-western-300"
             >
               dthakur5@uwo.ca
             </a>

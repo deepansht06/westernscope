@@ -6,10 +6,10 @@ export function CourseCard({ course }: { course: CourseWithStats }) {
   return (
     <Link
       href={`/courses/${codeToSlug(course.code)}`}
-      className="block rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:border-[#4F2683] hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-[#A78BFA] dark:hover:bg-zinc-900"
+      className="block rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:border-western-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-western-300 dark:hover:bg-zinc-900"
     >
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-mono text-sm font-semibold text-[#4F2683] dark:text-[#A78BFA]">
+        <span className="font-mono text-sm font-semibold text-western-600 dark:text-western-300">
           {course.code}
         </span>
         {course.credit_weight !== null && (

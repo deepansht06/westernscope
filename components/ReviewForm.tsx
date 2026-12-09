@@ -83,7 +83,7 @@ export function ReviewForm({ courseId, courseSlug, existing, onSaved }: Props) {
           maxLength={2000}
           defaultValue={existing?.text ?? ""}
           placeholder="What did you think? Workload, profs, what helped you do well…"
-          className="block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-western-600 focus:outline-none focus:ring-1 focus:ring-western-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500"
+          className="block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-western-600 focus:outline-none focus:ring-1 focus:ring-western-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500"
         />
         <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
           Reviews are shown anonymously. Your name and email are never displayed.
@@ -94,7 +94,7 @@ export function ReviewForm({ courseId, courseSlug, existing, onSaved }: Props) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center rounded-md bg-western-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-western-700 disabled:opacity-50"
+          className="inline-flex items-center rounded-lg bg-western-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-western-700 disabled:opacity-50"
         >
           {pending ? "Saving…" : existing ? "Update review" : "Post review"}
         </button>

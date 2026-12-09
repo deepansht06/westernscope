@@ -34,7 +34,7 @@ export default async function MePage() {
     {degraded && <DataUnavailableBanner />}
     <div className="mx-auto max-w-3xl px-6 py-12">
       {!me && !degraded && (
-        <section className="mb-10 flex flex-col gap-4 rounded-2xl border border-dashed border-zinc-300 p-6 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-700">
+        <section className="mb-10 flex flex-col gap-4 rounded-lg border border-dashed border-zinc-300 p-6 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-700">
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
             You don&apos;t have a username yet. Get your random one (and a
             matching animal picture) to show on your reviews.
@@ -44,11 +44,11 @@ export default async function MePage() {
       )}
 
       {me && (
-        <section className="mb-10 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950">
+        <section className="mb-10 rounded-lg border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950">
           <div className="flex min-w-0 items-center gap-5">
             <Avatar avatar={me.avatar} size={88} />
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wide text-western-600 dark:text-western-300">
+              <p className="text-sm font-medium text-western-600 dark:text-western-300">
                 Your name on WesternScope
               </p>
               <p className="mt-1 truncate text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
@@ -78,9 +78,9 @@ export default async function MePage() {
             </p>
             <Link
               href="/courses"
-              className="mt-3 inline-block text-sm font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+              className="mt-3 inline-block text-sm font-medium text-western-600 hover:underline dark:text-western-300"
             >
-              Browse courses →
+              Browse courses
             </Link>
           </div>
         ) : (
@@ -95,7 +95,7 @@ export default async function MePage() {
       {!degraded && (
         <section className="mt-16 flex flex-col gap-4 border-t border-zinc-200 pt-8 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-red-700 dark:text-red-400">
+            <h2 className="text-base font-semibold text-red-700 dark:text-red-400">
               Delete account
             </h2>
             <p className="mt-1 max-w-md text-sm text-zinc-600 dark:text-zinc-400">

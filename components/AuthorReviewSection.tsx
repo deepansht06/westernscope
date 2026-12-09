@@ -33,9 +33,9 @@ export function AuthorReviewSection({
 
   if (editing) {
     return (
-      <div className="rounded-lg border border-[#4F2683]/40 bg-[#4F2683]/5 p-4 dark:border-[#A78BFA]/40 dark:bg-[#A78BFA]/5">
+      <div className="rounded-lg border border-western-600/40 bg-western-600/5 p-4 dark:border-western-300/40 dark:bg-western-300/5">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+          <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             Edit your review
           </h3>
           <button
@@ -57,12 +57,12 @@ export function AuthorReviewSection({
   }
 
   return (
-    <div className="rounded-lg border border-[#4F2683]/40 bg-[#4F2683]/5 p-4 dark:border-[#A78BFA]/40 dark:bg-[#A78BFA]/5">
+    <div className="rounded-lg border border-western-600/40 bg-western-600/5 p-4 dark:border-western-300/40 dark:bg-western-300/5">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           {identity}
           <div className="min-w-0">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-[#4F2683] dark:text-[#A78BFA]">
+            <h3 className="text-base font-semibold text-western-600 dark:text-western-300">
               Your review
             </h3>
             {postedAs && (
