@@ -142,8 +142,9 @@ export default function PrivacyPage() {
           <h2 className={heading}>How long we keep it</h2>
           <p className="mt-2">
             We keep your account and reviews until you delete them or delete
-            your account. Sign-in codes stop working once used or
-            expired. Remembered devices expire if unused for about a year.
+            your account. Sign-in codes stop working once used or after 10
+            minutes, and remembered devices expire if unused for about a
+            year; used and expired ones are deleted automatically every night.
             Deleting your account removes all of it.
           </p>
         </section>
