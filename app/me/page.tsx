@@ -8,6 +8,7 @@ import { getMyIdentity } from "@/lib/profile";
 import { avatarFor } from "@/lib/avatars";
 import { Avatar } from "@/components/Avatar";
 import { ClaimNameButton } from "@/components/ClaimNameButton";
+import { DeleteAccountButton } from "@/components/DeleteAccountButton";
 import { isDbDegraded } from "@/lib/db-safe";
 import { MyReviewCard } from "@/components/MyReviewCard";
 import { DataUnavailableBanner } from "@/components/DataUnavailableBanner";
@@ -90,6 +91,24 @@ export default async function MePage() {
           </ul>
         )}
       </div>
+
+      {!degraded && (
+        <section className="mt-16 flex flex-col gap-4 border-t border-zinc-200 pt-8 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800">
+          <div>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-red-700 dark:text-red-400">
+              Delete account
+            </h2>
+            <p className="mt-1 max-w-md text-sm text-zinc-600 dark:text-zinc-400">
+              Permanently delete your account, username and reviews. This
+              can&apos;t be undone.
+            </p>
+          </div>
+          <DeleteAccountButton
+            confirmWord={me?.username ?? "DELETE"}
+            reviewCount={reviews.length}
+          />
+        </section>
+      )}
     </div>
     </>
   );

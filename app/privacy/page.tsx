@@ -141,8 +141,8 @@ export default function PrivacyPage() {
         <section>
           <h2 className={heading}>How long we keep it</h2>
           <p className="mt-2">
-            We keep your account and reviews until you delete them or ask us to
-            delete your account. Sign-in codes stop working once used or
+            We keep your account and reviews until you delete them or delete
+            your account. Sign-in codes stop working once used or
             expired. Remembered devices expire if unused for about a year.
             Deleting your account removes all of it.
           </p>
@@ -159,8 +159,16 @@ export default function PrivacyPage() {
               .
             </li>
             <li>
-              Ask for a copy of your data, a correction, or to have your
-              account and everything linked to it deleted, by emailing{" "}
+              Delete your account and everything linked to it (your username
+              and all your reviews) yourself, at the bottom of{" "}
+              <Link href="/me" className={link}>
+                My reviews
+              </Link>
+              . It happens right away and can&rsquo;t be undone.
+            </li>
+            <li>
+              Ask for a copy of your data or a correction, or have us delete
+              your account for you, by emailing{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className={link}>
                 {CONTACT_EMAIL}
               </a>
