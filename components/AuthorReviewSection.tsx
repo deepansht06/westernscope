@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { deleteReview } from "@/lib/actions/reviews";
 import { ReviewForm } from "./ReviewForm";
+import { ReviewActionsMenu } from "./ReviewActionsMenu";
 import { ReviewRatings } from "./ReviewRatings";
 import { tagLabel } from "@/lib/tags";
 import type { Review } from "@/lib/reviews";
@@ -11,10 +11,19 @@ type Props = {
   review: Review;
   courseId: string;
   courseSlug: string;
+  courseCode: string;
+  /** Open straight into edit mode (from "Edit" on My reviews). */
+  startEditing?: boolean;
 };
 
-export function AuthorReviewSection({ review, courseId, courseSlug }: Props) {
-  const [editing, setEditing] = useState(false);
+export function AuthorReviewSection({
+  review,
+  courseId,
+  courseSlug,
+  courseCode,
+  startEditing = false,
+}: Props) {
+  const [editing, setEditing] = useState(startEditing);
 
   if (editing) {
     return (
@@ -47,12 +56,20 @@ export function AuthorReviewSection({ review, courseId, courseSlug }: Props) {
         <h3 className="text-sm font-semibold uppercase tracking-wide text-[#4F2683] dark:text-[#A78BFA]">
           Your review
         </h3>
-        <time
-          className="text-xs text-zinc-500 dark:text-zinc-400"
-          dateTime={review.updated_at}
-        >
-          {new Date(review.updated_at).toLocaleDateString("en-CA")}
-        </time>
+        <div className="flex items-center gap-1">
+          <time
+            className="text-xs text-zinc-500 dark:text-zinc-400"
+            dateTime={review.updated_at}
+          >
+            {new Date(review.updated_at).toLocaleDateString("en-CA")}
+          </time>
+          <ReviewActionsMenu
+            courseId={courseId}
+            courseSlug={courseSlug}
+            courseCode={courseCode}
+            onEdit={() => setEditing(true)}
+          />
+        </div>
       </div>
 
       <div className="mt-3">
@@ -81,26 +98,6 @@ export function AuthorReviewSection({ review, courseId, courseSlug }: Props) {
           ))}
         </div>
       )}
-
-      <div className="mt-4 flex items-center gap-4 border-t border-[#4F2683]/20 pt-3 text-sm dark:border-[#A78BFA]/20">
-        <button
-          type="button"
-          onClick={() => setEditing(true)}
-          className="font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
-        >
-          Edit
-        </button>
-        <form action={deleteReview}>
-          <input type="hidden" name="course_id" value={courseId} />
-          <input type="hidden" name="course_slug" value={courseSlug} />
-          <button
-            type="submit"
-            className="font-medium text-red-600 hover:underline dark:text-red-400"
-          >
-            Delete
-          </button>
-        </form>
-      </div>
     </div>
   );
 }

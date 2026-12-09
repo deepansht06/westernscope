@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { codeToSlug } from "@/lib/slug";
-import { deleteReview } from "@/lib/actions/reviews";
 import type { MyReview } from "@/lib/reviews";
 import { tagLabel } from "@/lib/tags";
 import { ReviewRatings } from "@/components/ReviewRatings";
+import { ReviewActionsMenu } from "@/components/ReviewActionsMenu";
 
 export function MyReviewCard({ review }: { review: MyReview }) {
   const slug = codeToSlug(review.course.code);
@@ -21,12 +21,20 @@ export function MyReviewCard({ review }: { review: MyReview }) {
             {review.course.title}
           </Link>
         </div>
-        <time
-          className="shrink-0 text-xs text-zinc-500 dark:text-zinc-400"
-          dateTime={review.created_at}
-        >
-          {new Date(review.created_at).toLocaleDateString("en-CA")}
-        </time>
+        <div className="flex shrink-0 items-center gap-1">
+          <time
+            className="text-xs text-zinc-500 dark:text-zinc-400"
+            dateTime={review.created_at}
+          >
+            {new Date(review.created_at).toLocaleDateString("en-CA")}
+          </time>
+          <ReviewActionsMenu
+            courseId={review.course_id}
+            courseSlug={slug}
+            courseCode={review.course.code}
+            editHref={`/courses/${slug}?edit=1#your-review`}
+          />
+        </div>
       </div>
 
       <div className="mt-2">
@@ -55,25 +63,6 @@ export function MyReviewCard({ review }: { review: MyReview }) {
           ))}
         </div>
       )}
-
-      <div className="mt-3 flex items-center gap-4 text-sm">
-        <Link
-          href={`/courses/${slug}`}
-          className="font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
-        >
-          Edit
-        </Link>
-        <form action={deleteReview}>
-          <input type="hidden" name="course_id" value={review.course_id} />
-          <input type="hidden" name="course_slug" value={slug} />
-          <button
-            type="submit"
-            className="font-medium text-red-600 hover:underline dark:text-red-400"
-          >
-            Delete
-          </button>
-        </form>
-      </div>
     </li>
   );
 }

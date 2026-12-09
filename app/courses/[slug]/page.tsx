@@ -12,7 +12,10 @@ import { ReviewList } from "@/components/ReviewList";
 import { ReviewForm } from "@/components/ReviewForm";
 import { AuthorReviewSection } from "@/components/AuthorReviewSection";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ edit?: string }>;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -47,8 +50,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function CoursePage({ params }: Props) {
+export default async function CoursePage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const { edit } = await searchParams;
   const code = slugToCode(slug);
   if (!code) notFound();
 
@@ -173,11 +177,13 @@ export default async function CoursePage({ params }: Props) {
       </section>
 
       {myReview && (
-        <section className="mt-8">
+        <section id="your-review" className="mt-8 scroll-mt-24">
           <AuthorReviewSection
             review={myReview}
             courseId={course.id}
             courseSlug={slug}
+            courseCode={course.code}
+            startEditing={edit === "1"}
           />
         </section>
       )}
