@@ -1,0 +1,3107 @@
+[
+ {
+  "key": "treefrog",
+  "word": "RedEyedFrog",
+  "species": "Red-eyed tree frog",
+  "author": "Geoff Gallice (edit by B kimmel)",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Red-eyed_Tree_Frog_(Agalychnis_callidryas)_1.png"
+ },
+ {
+  "key": "axolotl",
+  "word": "Axolotl",
+  "species": "Axolotl",
+  "author": "Mutantrainbow",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:AxolotlClif.jpg"
+ },
+ {
+  "key": "gecko",
+  "word": "CrestedGecko",
+  "species": "Crested gecko",
+  "author": "Lennart Hudel",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Crested_gecko_-_1.jpg"
+ },
+ {
+  "key": "tomatofrog",
+  "word": "TomatoFrog",
+  "species": "Tomato frog",
+  "author": "Rob Foster",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tomato_Frog,_Maroantsetra,_Madagascar_imported_from_iNaturalist_photo_455535654.jpg"
+ },
+ {
+  "key": "treeboa",
+  "word": "EmeraldBoa",
+  "species": "Emerald tree boa",
+  "author": "Edeag3",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Emerald_Tree_Boa_Head.jpg"
+ },
+ {
+  "key": "mantella",
+  "word": "GoldenMantella",
+  "species": "Golden mantella",
+  "author": "Robert Lawton",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Golden_mantella.JPG"
+ },
+ {
+  "key": "poisonfrog",
+  "word": "GoldenFrog",
+  "species": "Golden poison frog",
+  "author": "Wilfried Berns",
+  "license": "CC BY-SA 2.0 DE",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Schrecklicherpfeilgiftfrosch-01.jpg"
+ },
+ {
+  "key": "python",
+  "word": "GreenPython",
+  "species": "Green tree python",
+  "author": "TarnishedPath",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:M._viridis.jpg"
+ },
+ {
+  "key": "chameleon",
+  "word": "PantherChameleon",
+  "species": "Panther chameleon",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg"
+ },
+ {
+  "key": "tokay",
+  "word": "TokayGecko",
+  "species": "Tokay gecko",
+  "author": "Gerard Chartier",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gekko_gecko_192144834.jpg"
+ },
+ {
+  "key": "leaftail",
+  "word": "LeafTailGecko",
+  "species": "Satanic leaf-tailed gecko",
+  "author": "Julien Renoult",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Uroplatus_phantasticus_12893423.jpg"
+ },
+ {
+  "key": "flyingfrog",
+  "word": "FlyingFrog",
+  "species": "Wallace's flying frog",
+  "author": "Rushenb",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rhacophorus_nigropalmatus.jpg"
+ },
+ {
+  "key": "hornedfrog",
+  "word": "HornedFrog",
+  "species": "Ornate horned frog",
+  "author": "Melanie Mae Bryan",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mr_Wiggles_7-20-07_(870844637).jpg"
+ },
+ {
+  "key": "dartfrog",
+  "word": "DartFrog",
+  "species": "Dyeing dart frog",
+  "author": "H. Zell",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dendrobates_tinctorius_-_Karlsruhe_Zoo_05.jpg"
+ },
+ {
+  "key": "leogecko",
+  "word": "LeopardGecko",
+  "species": "Leopard gecko",
+  "author": "George Chernilevsky",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Eublepharis_macularius_2009_G6.jpg"
+ },
+ {
+  "key": "milkfrog",
+  "word": "MilkFrog",
+  "species": "Amazon milk frog",
+  "author": "Crusier",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Phrynohyas_resinifictrix_Warsaw_Zoo_02.jpg"
+ },
+ {
+  "key": "berryfrog",
+  "word": "StrawberryFrog",
+  "species": "Strawberry poison frog",
+  "author": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Strawberry_poison_dart_frog_(70539).jpg"
+ },
+ {
+  "key": "skink",
+  "word": "BlueTongue",
+  "species": "Blue-tongued skink",
+  "author": "JJ Harrison",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tiliqua_scincoides_scincoides.jpg"
+ },
+ {
+  "key": "dragon",
+  "word": "BeardedDragon",
+  "species": "Bearded dragon",
+  "author": "Frank C. Müller",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Bartagame_(fcm).jpg"
+ },
+ {
+  "key": "tortoise",
+  "word": "GiantTortoise",
+  "species": "Galápagos tortoise",
+  "author": "Matthew Field",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Galapagos_giant_tortoise_Geochelone_elephantopus.jpg"
+ },
+ {
+  "key": "gharial",
+  "word": "Gharial",
+  "species": "Gharial",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gharial_(Gavialis_gangeticus)_male.jpg"
+ },
+ {
+  "key": "komodo",
+  "word": "KomodoDragon",
+  "species": "Komodo dragon",
+  "author": "James Jolokia",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:202306_Varanus_komodoensis.jpg"
+ },
+ {
+  "key": "iguana",
+  "word": "MarineIguana",
+  "species": "Marine iguana",
+  "author": "RAF-YYC",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Amblyrhynchus_cristatus_(3838137696).jpg"
+ },
+ {
+  "key": "basilisk",
+  "word": "PlumedBasilisk",
+  "species": "Plumed basilisk",
+  "author": "Connor Long",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_Basilisk,_Alajuela,_Costa_Rica.jpg"
+ },
+ {
+  "key": "frillneck",
+  "word": "Frillneck",
+  "species": "Frill-necked lizard",
+  "author": "Matt from Melbourne",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Frill-necked_Lizard_(Chlamydosaurus_kingii)_(8692622586).jpg"
+ },
+ {
+  "key": "north-american-green-frog",
+  "word": "GreenFrog",
+  "species": "North American Green Frog",
+  "author": "Douglas Goldman",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/50274676"
+ },
+ {
+  "key": "american-bullfrog",
+  "word": "Bullfrog",
+  "species": "American Bullfrog",
+  "author": "Kelsey Low",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2900500"
+ },
+ {
+  "key": "european-common-frog",
+  "word": "Frog",
+  "species": "European Common Frog",
+  "author": "Jörg Hempel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/171173"
+ },
+ {
+  "key": "pacific-chorus-frog",
+  "word": "ChorusFrog",
+  "species": "Pacific chorus frog",
+  "author": "Justin Paulin",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/367097850"
+ },
+ {
+  "key": "wood-frog",
+  "word": "WoodFrog",
+  "species": "Wood Frog",
+  "author": "Douglas Goldman",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/56311067"
+ },
+ {
+  "key": "northern-leopard-frog",
+  "word": "LeopardFrog",
+  "species": "Northern Leopard Frog",
+  "author": "Liz Smith",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/24834804"
+ },
+ {
+  "key": "spring-peeper",
+  "word": "SpringPeeper",
+  "species": "Spring Peeper",
+  "author": "Fredlyfish4",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/6139168"
+ },
+ {
+  "key": "gulf-coast-toad",
+  "word": "Toad",
+  "species": "Gulf Coast Toad",
+  "author": "Jeromi Hefner",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/487180"
+ },
+ {
+  "key": "pickerel-frog",
+  "word": "PickerelFrog",
+  "species": "Pickerel Frog",
+  "author": "Michael J. Papay",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/383140282"
+ },
+ {
+  "key": "blanchard-s-cricket-frog",
+  "word": "CricketFrog",
+  "species": "Blanchard's Cricket Frog",
+  "author": "Sam Kieschnick",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/4445862"
+ },
+ {
+  "key": "southern-leopard-frog",
+  "word": "LeopardFrog",
+  "species": "Southern Leopard Frog",
+  "author": "Matt Muir",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/3715797"
+ },
+ {
+  "key": "cane-toad",
+  "word": "CaneToad",
+  "species": "Cane Toad",
+  "author": "Connor Margetts",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/314305758"
+ },
+ {
+  "key": "marsh-frog",
+  "word": "MarshFrog",
+  "species": "Marsh Frog",
+  "author": "Petra & Wilfried",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/11208"
+ },
+ {
+  "key": "cuban-tree-frog",
+  "word": "TreeFrog",
+  "species": "Cuban Tree Frog",
+  "author": "Kevin Judge",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/98561313"
+ },
+ {
+  "key": "squirrel-tree-frog",
+  "word": "SquirrelFrog",
+  "species": "Squirrel Tree Frog",
+  "author": "kent ozment",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/25537427"
+ },
+ {
+  "key": "giant-toad",
+  "word": "GiantToad",
+  "species": "Giant Toad",
+  "author": "Brian Gratwicke",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/113204"
+ },
+ {
+  "key": "green-toad",
+  "word": "GreenToad",
+  "species": "Green Toad",
+  "author": "Christoph Moning",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/134251438"
+ },
+ {
+  "key": "spiny-toad",
+  "word": "SpinyToad",
+  "species": "Spiny Toad",
+  "author": "Borja Fierro-Leva",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/485481069"
+ },
+ {
+  "key": "agile-frog",
+  "word": "AgileFrog",
+  "species": "Agile Frog",
+  "author": "Laurent Lebois",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/42846"
+ },
+ {
+  "key": "natterjack-toad",
+  "word": "NatterjackToad",
+  "species": "Natterjack Toad",
+  "author": "Gilles San Martin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/380303258"
+ },
+ {
+  "key": "boreal-chorus-frog",
+  "word": "BorealFrog",
+  "species": "Boreal Chorus Frog",
+  "author": "Dan MacNeal",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/65657410"
+ },
+ {
+  "key": "northern-red-legged-frog",
+  "word": "RedLeggedFrog",
+  "species": "Northern Red-legged Frog",
+  "author": "born1945",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/13807209"
+ },
+ {
+  "key": "western-leopard-toad",
+  "word": "LeopardToad",
+  "species": "Western Leopard Toad",
+  "author": "Serban Proches",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/1095791"
+ },
+ {
+  "key": "rio-grande-leopard-frog",
+  "word": "LeopardFrog",
+  "species": "Rio Grande Leopard Frog",
+  "author": "Ken-ichi Ueda",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2639364"
+ },
+ {
+  "key": "moor-frog",
+  "word": "MoorFrog",
+  "species": "Moor Frog",
+  "author": "Dr. Sven Gippner",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/487622645"
+ },
+ {
+  "key": "canyon-tree-frog",
+  "word": "CanyonFrog",
+  "species": "Canyon Tree Frog",
+  "author": "Juan Cruzado Cortés",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/433485"
+ },
+ {
+  "key": "mexican-treefrog",
+  "word": "TreeFrog",
+  "species": "Mexican Treefrog",
+  "author": "Sebastián de Jesús Herrera Buenfil",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/422500297"
+ },
+ {
+  "key": "striped-marsh-frog",
+  "word": "StripedFrog",
+  "species": "Striped Marsh Frog",
+  "author": "Jean-Marc Hero",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/1359051"
+ },
+ {
+  "key": "couch-s-spadefoot",
+  "word": "Spadefoot",
+  "species": "Couch's Spadefoot",
+  "author": "Nick Tobler (Cowturtle)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/220065511"
+ },
+ {
+  "key": "latouche-s-frog",
+  "word": "Frog",
+  "species": "LaTouche's Frog",
+  "author": "Austin 0201",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/11055937"
+ },
+ {
+  "key": "green-and-black-poison-dart-frog",
+  "word": "PoisonFrog",
+  "species": "Green-and-black Poison Dart Frog",
+  "author": "Matt Felperin",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/614761791"
+ },
+ {
+  "key": "painted-reed-frog",
+  "word": "PaintedFrog",
+  "species": "Painted Reed Frog",
+  "author": "Wynand Uys",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/15704383"
+ },
+ {
+  "key": "central-american-gulf-coast-toad",
+  "word": "Toad",
+  "species": "Central American Gulf Coast Toad",
+  "author": "Jorge Armín Escalante-Pasos",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2168504"
+ },
+ {
+  "key": "cururu-toad",
+  "word": "CururuToad",
+  "species": "Cururu Toad",
+  "author": "Hugo Hulsberg",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/103513195"
+ },
+ {
+  "key": "black-spotted-frog",
+  "word": "BlackSpottedFrog",
+  "species": "Black-spotted Frog",
+  "author": "Kim, Hyun-tae",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2786814"
+ },
+ {
+  "key": "eastern-spadefoot",
+  "word": "Spadefoot",
+  "species": "Eastern Spadefoot",
+  "author": "evangrimes",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/120444280"
+ },
+ {
+  "key": "cape-river-frog",
+  "word": "RiverFrog",
+  "species": "Cape River Frog",
+  "author": "Tony Rebelo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/11996272"
+ },
+ {
+  "key": "guenther-s-frog",
+  "word": "Frog",
+  "species": "Guenther's Frog",
+  "author": "尹若宇",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/225260625"
+ },
+ {
+  "key": "eastern-banjo-frog",
+  "word": "BanjoFrog",
+  "species": "Eastern Banjo Frog",
+  "author": "Connor Margetts",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/587374942"
+ },
+ {
+  "key": "edible-frog",
+  "word": "EdibleFrog",
+  "species": "Edible Frog",
+  "author": "Luciano 95",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/1958664"
+ },
+ {
+  "key": "common-midwife-toad",
+  "word": "MidwifeToad",
+  "species": "Common Midwife Toad",
+  "author": "Diego González Dopico",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/446140408"
+ },
+ {
+  "key": "foothill-yellow-legged-frog",
+  "word": "FoothillFrog",
+  "species": "Foothill Yellow-legged Frog",
+  "author": "dloarie",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/52532"
+ },
+ {
+  "key": "raucous-toad",
+  "word": "RaucousToad",
+  "species": "Raucous Toad",
+  "author": "Nicola van Berkel",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/111739550"
+ },
+ {
+  "key": "japanese-tree-frog",
+  "word": "TreeFrog",
+  "species": "Japanese Tree Frog",
+  "author": "Kim, Hyun-tae",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2734201"
+ },
+ {
+  "key": "masked-tree-frog",
+  "word": "MaskedFrog",
+  "species": "Masked Tree Frog",
+  "author": "Kurt lindhult",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/266793829"
+ },
+ {
+  "key": "california-red-legged-frog",
+  "word": "RedLeggedFrog",
+  "species": "California Red-legged Frog",
+  "author": "Greg Schechter",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/30749"
+ },
+ {
+  "key": "spotted-marsh-frog",
+  "word": "SpottedFrog",
+  "species": "Spotted Marsh Frog",
+  "author": "Ian Sutton",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/1359117"
+ },
+ {
+  "key": "sonoran-desert-toad",
+  "word": "DesertToad",
+  "species": "Sonoran Desert Toad",
+  "author": "Joey Santore",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/47216590"
+ },
+ {
+  "key": "pine-woods-tree-frog",
+  "word": "PineFrog",
+  "species": "Pine Woods Tree Frog",
+  "author": "Judy Gallagher",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/13261963"
+ },
+ {
+  "key": "columbia-spotted-frog",
+  "word": "SpottedFrog",
+  "species": "Columbia Spotted Frog",
+  "author": "Braden J. Judson",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/232024139"
+ },
+ {
+  "key": "clicking-stream-frog",
+  "word": "ClickingFrog",
+  "species": "Clicking Stream Frog",
+  "author": "JonRichfield",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/1102180"
+ },
+ {
+  "key": "fitzinger-s-robber-frog",
+  "word": "RobberFrog",
+  "species": "Fitzinger's Robber Frog",
+  "author": "Brian Gratwicke",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/28311"
+ },
+ {
+  "key": "upland-chorus-frog",
+  "word": "ChorusFrog",
+  "species": "Upland Chorus Frog",
+  "author": "skitterbug",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/50552399"
+ },
+ {
+  "key": "mountain-tree-frog",
+  "word": "MountainFrog",
+  "species": "Mountain Tree Frog",
+  "author": "Coconino National Forest",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/70425"
+ },
+ {
+  "key": "pool-frog",
+  "word": "PoolFrog",
+  "species": "Pool Frog",
+  "author": "Dmitry Kulakov",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/53523328"
+ },
+ {
+  "key": "south-american-common-toad",
+  "word": "Toad",
+  "species": "South American Common Toad",
+  "author": "Toby Rowland",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2432648"
+ },
+ {
+  "key": "rio-grande-chirping-frog",
+  "word": "ChirpingFrog",
+  "species": "Rio Grande Chirping Frog",
+  "author": "Juan Cruzado Cortés",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/627488"
+ },
+ {
+  "key": "chunam-tree-frog",
+  "word": "TreeFrog",
+  "species": "Chunam Tree Frog",
+  "author": "Brian Gratwicke",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/35968"
+ },
+ {
+  "key": "texas-toad",
+  "word": "Toad",
+  "species": "Texas Toad",
+  "author": "Clifton Ladd, C.W.B.",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/3912658"
+ },
+ {
+  "key": "plains-leopard-frog",
+  "word": "LeopardFrog",
+  "species": "Plains Leopard Frog",
+  "author": "John G. Phillips",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/27700784"
+ },
+ {
+  "key": "mexican-spadefoot",
+  "word": "Spadefoot",
+  "species": "Mexican Spadefoot",
+  "author": "Matt Muir",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/10418363"
+ },
+ {
+  "key": "moltrecht-s-green-tree-frog",
+  "word": "GreenFrog",
+  "species": "Moltrecht's Green Tree Frog",
+  "author": "尹若宇",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/73719811"
+ },
+ {
+  "key": "argentine-toad",
+  "word": "Toad",
+  "species": "Argentine Toad",
+  "author": "Tomás Carranza Perales",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/330157714"
+ },
+ {
+  "key": "red-snouted-tree-frog",
+  "word": "SnoutedFrog",
+  "species": "Red Snouted Tree Frog",
+  "author": "Kristof & Yulia",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/11713961"
+ },
+ {
+  "key": "leaf-litter-toad",
+  "word": "LeafToad",
+  "species": "Leaf Litter Toad",
+  "author": "Brian Gratwicke",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/34802"
+ },
+ {
+  "key": "cascades-frog",
+  "word": "Frog",
+  "species": "Cascades Frog",
+  "author": "John G. Phillips",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/88490378"
+ },
+ {
+  "key": "african-red-toad",
+  "word": "Toad",
+  "species": "African Red Toad",
+  "author": "an iNaturalist user",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/25615"
+ },
+ {
+  "key": "european-fire-bellied-toad",
+  "word": "FireBelliedToad",
+  "species": "European Fire-Bellied Toad",
+  "author": "Liubov Ilminska",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/194948225"
+ },
+ {
+  "key": "italian-stream-frog",
+  "word": "StreamFrog",
+  "species": "Italian Stream Frog",
+  "author": "Wouter Beukema",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/415325729"
+ },
+ {
+  "key": "grey-foam-nest-tree-frog",
+  "word": "GreyFrog",
+  "species": "Grey Foam-nest Tree Frog",
+  "author": "Ryan van Huyssteen",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/15336745"
+ },
+ {
+  "key": "pig-frog",
+  "word": "PigFrog",
+  "species": "Pig Frog",
+  "author": "Anthony Batista",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/450205741"
+ },
+ {
+  "key": "white-lipped-tree-frog",
+  "word": "WhiteLippedFrog",
+  "species": "White-lipped Tree Frog",
+  "author": "Edward Bell",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/57392408"
+ },
+ {
+  "key": "forest-toad",
+  "word": "ForestToad",
+  "species": "Forest Toad",
+  "author": "John G. Phillips",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/26756250"
+ },
+ {
+  "key": "fuscous-blotched-snouted-tree-frog",
+  "word": "SnoutedFrog",
+  "species": "Fuscous-blotched Snouted Tree Frog",
+  "author": "Nicolas Olejnik",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/1448279"
+ },
+ {
+  "key": "brilliant-forest-frog",
+  "word": "BrilliantFrog",
+  "species": "Brilliant Forest Frog",
+  "author": "Rstanton13",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/355748603"
+ },
+ {
+  "key": "rosenberg-s-gladiator-frog",
+  "word": "GladiatorFrog",
+  "species": "Rosenberg's Gladiator Frog",
+  "author": "Don Loarie",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/32222841"
+ },
+ {
+  "key": "rice-field-frog",
+  "word": "RiceFrog",
+  "species": "Rice field frog",
+  "author": "Norio Nomura",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/21577266"
+ },
+ {
+  "key": "schlegel-s-frog",
+  "word": "Frog",
+  "species": "Schlegel's Frog",
+  "author": "Abu Hamas",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/89711102"
+ },
+ {
+  "key": "montevideo-tree-frog",
+  "word": "TreeFrog",
+  "species": "Montevideo Tree Frog",
+  "author": "Francisco Liguori",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/85453829"
+ },
+ {
+  "key": "motorbike-frog",
+  "word": "MotorbikeFrog",
+  "species": "Motorbike Frog",
+  "author": "Chid Akash",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/69983"
+ },
+ {
+  "key": "iberian-painted-frog",
+  "word": "PaintedFrog",
+  "species": "Iberian Painted Frog",
+  "author": "Diego González Dopico",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/555316693"
+ },
+ {
+  "key": "blacksmith-tree-frog",
+  "word": "BlacksmithFrog",
+  "species": "Blacksmith Tree Frog",
+  "author": "Igor Viana Gusmao",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/353462256"
+ },
+ {
+  "key": "yellow-treefrog",
+  "word": "TreeFrog",
+  "species": "Yellow Treefrog",
+  "author": "Nick Block",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/9184120"
+ },
+ {
+  "key": "oriental-fire-bellied-toad",
+  "word": "FireBelliedToad",
+  "species": "Oriental Fire-bellied Toad",
+  "author": "Kim, Hyun-tae",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2584636"
+ },
+ {
+  "key": "emerald-glass-frog",
+  "word": "EmeraldFrog",
+  "species": "Emerald Glass Frog",
+  "author": "J Straka",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/49463327"
+ },
+ {
+  "key": "southern-bell-frog",
+  "word": "BellFrog",
+  "species": "Southern Bell Frog",
+  "author": "Connor Margetts",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/543348717"
+ },
+ {
+  "key": "east-china-music-frog",
+  "word": "MusicFrog",
+  "species": "East China Music Frog",
+  "author": "Licheng Shih",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/20988113"
+ },
+ {
+  "key": "banana-tree-dwelling-frog",
+  "word": "BananaFrog",
+  "species": "Banana Tree Dwelling Frog",
+  "author": "Obed Palagot Echavarria",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/178193355"
+ },
+ {
+  "key": "plains-spadefoot",
+  "word": "Spadefoot",
+  "species": "Plains Spadefoot",
+  "author": "Dustin Snider",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/210737773"
+ },
+ {
+  "key": "great-basin-spadefoot",
+  "word": "Spadefoot",
+  "species": "Great Basin Spadefoot",
+  "author": "andrewnydam",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/277334647"
+ },
+ {
+  "key": "waynad-bush-frog",
+  "word": "BushFrog",
+  "species": "Waynad bush frog",
+  "author": "Ahirbudhnyan M",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/278114039"
+ },
+ {
+  "key": "tink-frog",
+  "word": "TinkFrog",
+  "species": "Tink Frog",
+  "author": "John G. Phillips",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/26260810"
+ },
+ {
+  "key": "galician-common-frog",
+  "word": "Frog",
+  "species": "Galician Common Frog",
+  "author": "Diego González Dopico",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/556213214"
+ },
+ {
+  "key": "pygmy-rain-frog",
+  "word": "RainFrog",
+  "species": "Pygmy Rain Frog",
+  "author": "Roger Rittmaster",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/51403249"
+ },
+ {
+  "key": "lesser-tree-frog",
+  "word": "TreeFrog",
+  "species": "Lesser Tree Frog",
+  "author": "Vincent A. Vos",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/12280753"
+ },
+ {
+  "key": "sahara-frog",
+  "word": "Frog",
+  "species": "Sahara Frog",
+  "author": "Frank Vassen",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/73329437"
+ },
+ {
+  "key": "vaillant-s-frog",
+  "word": "Frog",
+  "species": "Vaillant's Frog",
+  "author": "Pavel Kirillov",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/5055239"
+ },
+ {
+  "key": "chaco-tree-frog",
+  "word": "TreeFrog",
+  "species": "Chaco Tree Frog",
+  "author": "Lucas Mantelo Cruz",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/263681659"
+ },
+ {
+  "key": "crab-eating-frog",
+  "word": "CrabEatingFrog",
+  "species": "Crab-eating Frog",
+  "author": "Yung-Lun Lin",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/214273816"
+ },
+ {
+  "key": "warty-toad",
+  "word": "WartyToad",
+  "species": "Warty Toad",
+  "author": "an iNaturalist user",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/652545"
+ },
+ {
+  "key": "iberian-tree-frog",
+  "word": "TreeFrog",
+  "species": "Iberian Tree Frog",
+  "author": "David Perez",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/1390173"
+ },
+ {
+  "key": "stauffer-s-tree-frog",
+  "word": "TreeFrog",
+  "species": "Stauffer's Tree Frog",
+  "author": "Daniel Ariano-Sánchez",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/11827730"
+ },
+ {
+  "key": "desert-tree-frog",
+  "word": "DesertFrog",
+  "species": "Desert Tree Frog",
+  "author": "Steve Doyle",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/24641833"
+ },
+ {
+  "key": "green-dotted-tree-frog",
+  "word": "GreenFrog",
+  "species": "Green Dotted Tree Frog",
+  "author": "Mauricio Rivera Correa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/277629"
+ },
+ {
+  "key": "venezuela-snouted-tree-frog",
+  "word": "SnoutedFrog",
+  "species": "Venezuela Snouted Tree Frog",
+  "author": "Diogo Luiz",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/46381258"
+ },
+ {
+  "key": "eiffinger-s-tree-frog",
+  "word": "TreeFrog",
+  "species": "Eiffinger's Tree Frog",
+  "author": "Saryu Mae 前 朝琉",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/661889817"
+ },
+ {
+  "key": "rusty-tree-frog",
+  "word": "RustyFrog",
+  "species": "Rusty Tree Frog",
+  "author": "Cullen Hanks",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/108675298"
+ },
+ {
+  "key": "polka-dot-tree-frog",
+  "word": "PolkaDotFrog",
+  "species": "Polka-dot Tree Frog",
+  "author": "Carlos Taboada, Andrés E. Brunetti, Federico N. Pedron, Fausto Carnevale Neto, Darío A. Estrin, Sara E. Bari, Lucía B. Chemes, Norberto Peporine Lopes, María G. Lagorio, and Julián Faivovich",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/606399912"
+ },
+ {
+  "key": "slim-fingered-rain-frog",
+  "word": "SlimFingeredFrog",
+  "species": "Slim-fingered Rain Frog",
+  "author": "Brian Gratwicke",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/45395"
+ },
+ {
+  "key": "sinaloa-toad",
+  "word": "Toad",
+  "species": "Sinaloa toad",
+  "author": "Juan Cruzado Cortés",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/326347"
+ },
+ {
+  "key": "white-edged-tree-frog",
+  "word": "WhiteEdgedFrog",
+  "species": "White-edged Tree Frog",
+  "author": "Carrie Seltzer",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/11774196"
+ },
+ {
+  "key": "chiricahua-leopard-frog",
+  "word": "LeopardFrog",
+  "species": "Chiricahua Leopard Frog",
+  "author": "USFWS Endangered Species",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/150475"
+ },
+ {
+  "key": "three-striped-poison-frog",
+  "word": "ThreeStripedFrog",
+  "species": "Three-striped Poison Frog",
+  "author": "Rafael Bernhard",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/58425171"
+ },
+ {
+  "key": "blyth-s-river-frog",
+  "word": "RiverFrog",
+  "species": "Blyth's River Frog",
+  "author": "Marius Burger",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/191228123"
+ },
+ {
+  "key": "red-webbed-tree-frog",
+  "word": "RedWebbedFrog",
+  "species": "Red-webbed Tree Frog",
+  "author": "dhfischer",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/97213340"
+ },
+ {
+  "key": "marbled-toad",
+  "word": "MarbledToad",
+  "species": "Marbled Toad",
+  "author": "Jorge Armín Escalante-Pasos",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2149385"
+ },
+ {
+  "key": "cocha-chirping-frog",
+  "word": "ChirpingFrog",
+  "species": "Cocha Chirping Frog",
+  "author": "Diogo B. Provete",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/664141"
+ },
+ {
+  "key": "arizona-toad",
+  "word": "Toad",
+  "species": "Arizona Toad",
+  "author": "Thomas Koffel",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/5046846"
+ },
+ {
+  "key": "chaco-granulated-toad",
+  "word": "GranulatedToad",
+  "species": "Chaco Granulated Toad",
+  "author": "Vincent A. Vos",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/158444004"
+ },
+ {
+  "key": "harlequin-tree-frog",
+  "word": "HarlequinFrog",
+  "species": "Harlequin Tree Frog",
+  "author": "Taxon Expeditions",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/30017865"
+ },
+ {
+  "key": "basin-tree-frog",
+  "word": "TreeFrog",
+  "species": "Basin Tree Frog",
+  "author": "Vincent A. Vos",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/12282188"
+ },
+ {
+  "key": "garman-s-toad",
+  "word": "Toad",
+  "species": "Garman's Toad",
+  "author": "Marius Burger",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/86645642"
+ },
+ {
+  "key": "slender-tree-frog",
+  "word": "SlenderFrog",
+  "species": "Slender Tree Frog",
+  "author": "Connor Margetts",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/513978198"
+ },
+ {
+  "key": "eastern-golden-frog",
+  "word": "GoldenFrog",
+  "species": "Eastern Golden Frog",
+  "author": "Pierre Fidenci",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/919697"
+ },
+ {
+  "key": "forrer-s-grass-frog",
+  "word": "GrassFrog",
+  "species": "Forrer's Grass Frog",
+  "author": "Ben Keen",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/63212880"
+ },
+ {
+  "key": "bird-voiced-treefrog",
+  "word": "TreeFrog",
+  "species": "Bird-voiced Treefrog",
+  "author": "Greg Schechter",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/41000"
+ },
+ {
+  "key": "eastern-newt",
+  "word": "Newt",
+  "species": "Eastern Newt",
+  "author": "Matt Felperin",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/460700742"
+ },
+ {
+  "key": "fire-salamander",
+  "word": "FireSalamander",
+  "species": "Fire Salamander",
+  "author": "Frank Vassen",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/159805189"
+ },
+ {
+  "key": "california-slender-salamander",
+  "word": "Salamander",
+  "species": "California Slender Salamander",
+  "author": "Scott Loarie",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/3021456"
+ },
+ {
+  "key": "ensatina",
+  "word": "Ensatina",
+  "species": "Ensatina",
+  "author": "Ken-ichi Ueda",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/979"
+ },
+ {
+  "key": "northern-two-lined-salamander",
+  "word": "Salamander",
+  "species": "Northern Two-lined Salamander",
+  "author": "Brian Gratwicke",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/62192"
+ },
+ {
+  "key": "blue-spotted-salamander",
+  "word": "Salamander",
+  "species": "Blue-spotted Salamander",
+  "author": "Peter Paplanus",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/78166202"
+ },
+ {
+  "key": "marbled-salamander",
+  "word": "Salamander",
+  "species": "Marbled Salamander",
+  "author": "evangrimes",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/109323727"
+ },
+ {
+  "key": "arboreal-salamander",
+  "word": "Salamander",
+  "species": "Arboreal Salamander",
+  "author": "Adam J. Searcy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/10391177"
+ },
+ {
+  "key": "northern-dusky-salamander",
+  "word": "DuskySalamander",
+  "species": "Northern Dusky Salamander",
+  "author": "Ken-ichi Ueda",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2142"
+ },
+ {
+  "key": "allegheny-mountain-dusky-salamander",
+  "word": "DuskySalamander",
+  "species": "Allegheny Mountain Dusky Salamander",
+  "author": "116916927065934112165",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/35062"
+ },
+ {
+  "key": "northwestern-salamander",
+  "word": "Salamander",
+  "species": "Northwestern Salamander",
+  "author": "andrewnydam",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/183623689"
+ },
+ {
+  "key": "long-tailed-salamander",
+  "word": "Salamander",
+  "species": "Long-tailed Salamander",
+  "author": "Matt Muir",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/8372521"
+ },
+ {
+  "key": "seal-salamander",
+  "word": "SealSalamander",
+  "species": "Seal Salamander",
+  "author": "Peter Paplanus",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/357615475"
+ },
+ {
+  "key": "pacific-giant-salamander",
+  "word": "GiantSalamander",
+  "species": "Pacific Giant Salamander",
+  "author": "Chris Brown",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/40288399"
+ },
+ {
+  "key": "four-toed-salamander",
+  "word": "Salamander",
+  "species": "Four-toed Salamander",
+  "author": "Brian Gratwicke",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/55523640"
+ },
+ {
+  "key": "marbled-newt",
+  "word": "MarbledNewt",
+  "species": "Marbled Newt",
+  "author": "Samuel GUIRAUDOU",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/455693506"
+ },
+ {
+  "key": "spring-salamander",
+  "word": "SpringSalamander",
+  "species": "Spring Salamander",
+  "author": "Ken-ichi Ueda",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/1375"
+ },
+ {
+  "key": "white-spotted-slimy-salamander",
+  "word": "SlimySalamander",
+  "species": "White-spotted Slimy Salamander",
+  "author": "Ron M",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/31494722"
+ },
+ {
+  "key": "alpine-salamander",
+  "word": "AlpineSalamander",
+  "species": "Alpine Salamander",
+  "author": "Aah-Yeah",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/1610336"
+ },
+ {
+  "key": "small-mouthed-salamander",
+  "word": "Salamander",
+  "species": "Small-mouthed Salamander",
+  "author": "Marlo Perdicas",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/5635387"
+ },
+ {
+  "key": "eastern-tiger-salamander",
+  "word": "TigerSalamander",
+  "species": "Eastern Tiger Salamander",
+  "author": "Peter Paplanus",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/7796623"
+ },
+ {
+  "key": "spotted-dusky-salamander",
+  "word": "DuskySalamander",
+  "species": "Spotted Dusky Salamander",
+  "author": "evangrimes",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/106688633"
+ },
+ {
+  "key": "jefferson-salamander",
+  "word": "Salamander",
+  "species": "Jefferson Salamander",
+  "author": "Alex Novarro",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/19356301"
+ },
+ {
+  "key": "sierra-newt",
+  "word": "Newt",
+  "species": "Sierra Newt",
+  "author": "Derek Wolfgram",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/24534"
+ },
+ {
+  "key": "iberian-ribbed-newt",
+  "word": "RibbedNewt",
+  "species": "Iberian Ribbed Newt",
+  "author": "franciscodocampo",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/38262398"
+ },
+ {
+  "key": "gensan-salamander",
+  "word": "Salamander",
+  "species": "Gensan Salamander",
+  "author": "Kim, Hyun-tae",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2813160"
+ },
+ {
+  "key": "southern-blackbelly-salamander",
+  "word": "Salamander",
+  "species": "Southern Blackbelly Salamander",
+  "author": "Michael J. Papay",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/231258862"
+ },
+ {
+  "key": "common-mudpuppy",
+  "word": "Mudpuppy",
+  "species": "Common Mudpuppy",
+  "author": "Brian Gratwicke",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/147397"
+ },
+ {
+  "key": "pygmy-marbled-newt",
+  "word": "MarbledNewt",
+  "species": "Pygmy Marbled Newt",
+  "author": "Bart",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/359718191"
+ },
+ {
+  "key": "california-tiger-salamander",
+  "word": "TigerSalamander",
+  "species": "California Tiger Salamander",
+  "author": "Ken-ichi Ueda",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/213170"
+ },
+ {
+  "key": "ocoee-salamander",
+  "word": "Salamander",
+  "species": "Ocoee Salamander",
+  "author": "John G. Phillips",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/27436983"
+ },
+ {
+  "key": "ozark-zigzag-salamander",
+  "word": "ZigzagSalamander",
+  "species": "Ozark Zigzag Salamander",
+  "author": "Marshal Hedin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/13212972"
+ },
+ {
+  "key": "ravine-salamander",
+  "word": "RavineSalamander",
+  "species": "Ravine Salamander",
+  "author": "Brian Gratwicke",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/13213049"
+ },
+ {
+  "key": "japanese-fire-bellied-newt",
+  "word": "FireBelliedNewt",
+  "species": "Japanese Fire-bellied Newt",
+  "author": "an iNaturalist user",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/263497962"
+ },
+ {
+  "key": "southern-torrent-salamander",
+  "word": "Salamander",
+  "species": "Southern Torrent Salamander",
+  "author": "Ken-ichi Ueda",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/208952"
+ },
+ {
+  "key": "clouded-salamander",
+  "word": "Salamander",
+  "species": "Clouded Salamander",
+  "author": "Matt D'Agrosa",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/30734778"
+ },
+ {
+  "key": "pyrenean-brook-salamander",
+  "word": "BrookSalamander",
+  "species": "Pyrenean Brook Salamander",
+  "author": "Robin Schmidt",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/390536914"
+ },
+ {
+  "key": "dark-sided-salamander",
+  "word": "Salamander",
+  "species": "Dark-sided salamander",
+  "author": "Chrissy McClarren and Andy Reago",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/168277294"
+ },
+ {
+  "key": "common-garter-snake",
+  "word": "GarterSnake",
+  "species": "Common Garter Snake",
+  "author": "Tom Kennedy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/172567155"
+ },
+ {
+  "key": "green-iguana",
+  "word": "GreenIguana",
+  "species": "Green Iguana",
+  "author": "Judy Gallagher",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/12255959"
+ },
+ {
+  "key": "gopher-snake",
+  "word": "GopherSnake",
+  "species": "Gopher Snake",
+  "author": "Adrianh M. Orozco",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/244456541"
+ },
+ {
+  "key": "dekay-s-brownsnake",
+  "word": "Brownsnake",
+  "species": "DeKay's Brownsnake",
+  "author": "Mila C.",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/206193969"
+ },
+ {
+  "key": "southern-alligator-lizard",
+  "word": "AlligatorLizard",
+  "species": "Southern Alligator Lizard",
+  "author": "Alex Abair",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/6926027"
+ },
+ {
+  "key": "sand-lizard",
+  "word": "SandLizard",
+  "species": "Sand Lizard",
+  "author": "Lennart Hudel",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/45400681"
+ },
+ {
+  "key": "indian-garden-lizard",
+  "word": "GardenLizard",
+  "species": "Indian Garden Lizard",
+  "author": "Devika M B",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/164183277"
+ },
+ {
+  "key": "viviparous-lizard",
+  "word": "ViviparousLizard",
+  "species": "Viviparous Lizard",
+  "author": "nearwildhelen",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/48751935"
+ },
+ {
+  "key": "grass-snake",
+  "word": "GrassSnake",
+  "species": "Grass snake",
+  "author": "Andreas Eichler",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/349334990"
+ },
+ {
+  "key": "western-terrestrial-garter-snake",
+  "word": "TerrestrialSnake",
+  "species": "Western Terrestrial Garter Snake",
+  "author": "an iNaturalist user",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/48379"
+ },
+ {
+  "key": "eastern-fence-lizard",
+  "word": "FenceLizard",
+  "species": "Eastern Fence Lizard",
+  "author": "Judy Gallagher",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/56086429"
+ },
+ {
+  "key": "italian-wall-lizard",
+  "word": "WallLizard",
+  "species": "Italian Wall Lizard",
+  "author": "Petar Milošević",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/158501584"
+ },
+ {
+  "key": "eastern-milksnake",
+  "word": "Milksnake",
+  "species": "Eastern Milksnake",
+  "author": "Carrie Seltzer",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/1055208"
+ },
+ {
+  "key": "western-whiptail",
+  "word": "Whiptail",
+  "species": "Western Whiptail",
+  "author": "Franco Folini",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/10054"
+ },
+ {
+  "key": "western-green-lizard",
+  "word": "GreenLizard",
+  "species": "Western Green Lizard",
+  "author": "Diego González Dopico",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/366106943"
+ },
+ {
+  "key": "little-brown-skink",
+  "word": "LittleSkink",
+  "species": "Little Brown Skink",
+  "author": "Patrick Coin",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/13135592"
+ },
+ {
+  "key": "northern-curly-tailed-lizard",
+  "word": "Lizard",
+  "species": "Northern Curly-tailed Lizard",
+  "author": "Dani E Pérez",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/71160702"
+ },
+ {
+  "key": "crested-anole",
+  "word": "CrestedAnole",
+  "species": "Crested Anole",
+  "author": "Thibaud Aronson",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/507616086"
+ },
+ {
+  "key": "broad-headed-skink",
+  "word": "BroadHeadedSkink",
+  "species": "Broad-headed Skink",
+  "author": "Elin Pierce",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/48857"
+ },
+ {
+  "key": "california-king-snake",
+  "word": "KingSnake",
+  "species": "California King Snake",
+  "author": "Connor Long",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/171220855"
+ },
+ {
+  "key": "common-sun-skink",
+  "word": "SunSkink",
+  "species": "Common Sun Skink",
+  "author": "an iNaturalist user",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/490763"
+ },
+ {
+  "key": "large-psammodromus",
+  "word": "Psammodromus",
+  "species": "Large Psammodromus",
+  "author": "hhhalberto",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/1591790"
+ },
+ {
+  "key": "taiwan-japalure",
+  "word": "Japalure",
+  "species": "Taiwan Japalure",
+  "author": "葉子",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/90188083"
+ },
+ {
+  "key": "argentine-black-and-white-tegu",
+  "word": "Tegu",
+  "species": "Argentine Black-and-white Tegu",
+  "author": "Bruno Henrique Aranda",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/108613356"
+ },
+ {
+  "key": "eastern-hognose-snake",
+  "word": "HognoseSnake",
+  "species": "Eastern Hognose Snake",
+  "author": "evangrimes",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/198456500"
+ },
+ {
+  "key": "gold-dust-day-gecko",
+  "word": "GoldGecko",
+  "species": "Gold Dust Day Gecko",
+  "author": "cello caruso-turiello",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/353429350"
+ },
+ {
+  "key": "shingleback",
+  "word": "Shingleback",
+  "species": "Shingleback",
+  "author": "dhfischer",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/87498141"
+ },
+ {
+  "key": "smooth-snake",
+  "word": "SmoothSnake",
+  "species": "Smooth Snake",
+  "author": "Johannes S.",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/606844480"
+ },
+ {
+  "key": "red-cornsnake",
+  "word": "Cornsnake",
+  "species": "Red Cornsnake",
+  "author": "evangrimes",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/64866146"
+ },
+ {
+  "key": "greater-short-horned-lizard",
+  "word": "Lizard",
+  "species": "Greater Short-horned Lizard",
+  "author": "brettaugust",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/46335311"
+ },
+ {
+  "key": "common-sagebrush-lizard",
+  "word": "SagebrushLizard",
+  "species": "Common Sagebrush Lizard",
+  "author": "Franco Folini",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/10042"
+ },
+ {
+  "key": "southern-rock-agama",
+  "word": "RockAgama",
+  "species": "Southern Rock Agama",
+  "author": "Tony Rebelo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/15289767"
+ },
+ {
+  "key": "eastern-collared-lizard",
+  "word": "CollaredLizard",
+  "species": "Eastern Collared Lizard",
+  "author": "Kaden Slone",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/216347831"
+ },
+ {
+  "key": "aesculapian-snake",
+  "word": "AesculapianSnake",
+  "species": "Aesculapian Snake",
+  "author": "Легкий Сергій Валерійович",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/8062656"
+ },
+ {
+  "key": "western-skink",
+  "word": "Skink",
+  "species": "Western Skink",
+  "author": "Cricket Raspet",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/172460179"
+ },
+ {
+  "key": "common-dwarf-gecko",
+  "word": "Gecko",
+  "species": "Common Dwarf Gecko",
+  "author": "Wynand Uys",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/22552026"
+ },
+ {
+  "key": "crevice-swift",
+  "word": "CreviceSwift",
+  "species": "Crevice Swift",
+  "author": "Juan Cruzado Cortés",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/399595"
+ },
+ {
+  "key": "ocellated-lizard",
+  "word": "OcellatedLizard",
+  "species": "Ocellated Lizard",
+  "author": "franciscodocampo",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/258288747"
+ },
+ {
+  "key": "eastern-bearded-dragon",
+  "word": "BeardedDragon",
+  "species": "Eastern Bearded Dragon",
+  "author": "tobyyy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/98066927"
+ },
+ {
+  "key": "dark-flecked-garden-sunskink",
+  "word": "GardenSunskink",
+  "species": "Dark-flecked Garden Sunskink",
+  "author": "Saryu Mae 前 朝琉",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/387159640"
+ },
+ {
+  "key": "desert-iguana",
+  "word": "DesertIguana",
+  "species": "Desert Iguana",
+  "author": "Diana",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/146502531"
+ },
+ {
+  "key": "flap-necked-chameleon",
+  "word": "Chameleon",
+  "species": "Flap-necked Chameleon",
+  "author": "Christoph Moning",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/59887749"
+ },
+ {
+  "key": "eastern-slowworm",
+  "word": "Slowworm",
+  "species": "Eastern Slowworm",
+  "author": "Omid Mozaffari",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/573731"
+ },
+ {
+  "key": "tenerife-lizard",
+  "word": "Lizard",
+  "species": "Tenerife Lizard",
+  "author": "Jan Ebr &amp; Ivana Ebrová",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/84926950"
+ },
+ {
+  "key": "catalonian-wall-lizard",
+  "word": "WallLizard",
+  "species": "Catalonian Wall Lizard",
+  "author": "Wouter Beukema",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/415364300"
+ },
+ {
+  "key": "clark-s-spiny-lizard",
+  "word": "SpinyLizard",
+  "species": "Clark's Spiny Lizard",
+  "author": "Tom Kennedy",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/178217155"
+ },
+ {
+  "key": "border-anole",
+  "word": "BorderAnole",
+  "species": "Border Anole",
+  "author": "Kai Squires",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/244967527"
+ },
+ {
+  "key": "western-banded-gecko",
+  "word": "BandedGecko",
+  "species": "Western Banded Gecko",
+  "author": "marlin harms",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/24945"
+ },
+ {
+  "key": "common-four-clawed-gecko",
+  "word": "FourClawedGecko",
+  "species": "Common Four-clawed Gecko",
+  "author": "portioid",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/10096858"
+ },
+ {
+  "key": "oriental-rat-snake",
+  "word": "RatSnake",
+  "species": "Oriental Rat Snake",
+  "author": "Arun Kumar Thyadi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/323553661"
+ },
+ {
+  "key": "common-tree-snake",
+  "word": "TreeSnake",
+  "species": "Common Tree Snake",
+  "author": "dhfischer",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/90407544"
+ },
+ {
+  "key": "african-striped-skink",
+  "word": "StripedSkink",
+  "species": "African Striped Skink",
+  "author": "Marius Burger",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/86654266"
+ },
+ {
+  "key": "longtail-mabuya",
+  "word": "LongtailMabuya",
+  "species": "Longtail Mabuya",
+  "author": "Roderic Page",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/4024683"
+ },
+ {
+  "key": "brown-watersnake",
+  "word": "Watersnake",
+  "species": "Brown Watersnake",
+  "author": "mfeaver",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/29714312"
+ },
+ {
+  "key": "black-necked-garter-snake",
+  "word": "BlackNeckedSnake",
+  "species": "Black-necked Garter Snake",
+  "author": "Jared Shorma",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/312102096"
+ },
+ {
+  "key": "clouded-anole",
+  "word": "CloudedAnole",
+  "species": "Clouded Anole",
+  "author": "Francisco Farriols Sarabia",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/11961885"
+ },
+ {
+  "key": "chequered-keelback",
+  "word": "Keelback",
+  "species": "Chequered Keelback",
+  "author": "Sunny Joseph",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/77139493"
+ },
+ {
+  "key": "common-sharp-tailed-snake",
+  "word": "SharpTailedSnake",
+  "species": "Common Sharp-tailed Snake",
+  "author": "Bill Bouton",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/102706"
+ },
+ {
+  "key": "blotched-bluetongue",
+  "word": "Bluetongue",
+  "species": "Blotched Bluetongue",
+  "author": "Shane Walker",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/53086766"
+ },
+ {
+  "key": "southern-sagebrush-lizard",
+  "word": "SagebrushLizard",
+  "species": "Southern Sagebrush Lizard",
+  "author": "Jon Sullivan",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/1342822"
+ },
+ {
+  "key": "red-banded-snake",
+  "word": "RedBandedSnake",
+  "species": "Red-banded Snake",
+  "author": "Kim, Hyun-tae",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2584711"
+ },
+ {
+  "key": "rainbow-skink",
+  "word": "RainbowSkink",
+  "species": "Rainbow Skink",
+  "author": "Alan Manson",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/757909036"
+ },
+ {
+  "key": "gila-monster",
+  "word": "GilaMonster",
+  "species": "Gila Monster",
+  "author": "H. van der Ploeg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/86410815"
+ },
+ {
+  "key": "wagler-s-pit-viper",
+  "word": "PitViper",
+  "species": "Wagler's Pit Viper",
+  "author": "diego_cue",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/70494942"
+ },
+ {
+  "key": "helmeted-iguana",
+  "word": "HelmetedIguana",
+  "species": "Helmeted Iguana",
+  "author": "Brian Gratwicke",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/48983"
+ },
+ {
+  "key": "santa-cruz-lava-lizard",
+  "word": "LavaLizard",
+  "species": "Santa Cruz Lava Lizard",
+  "author": "Jason Hollinger",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/11988458"
+ },
+ {
+  "key": "snake-eyed-lizard",
+  "word": "SnakeEyedLizard",
+  "species": "Snake-eyed Lizard",
+  "author": "Kseniia Marianna Prondzynska",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/116786235"
+ },
+ {
+  "key": "andalusian-wall-lizard",
+  "word": "WallLizard",
+  "species": "Andalusian wall lizard",
+  "author": "Mourad Harzallah",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/266287599"
+ },
+ {
+  "key": "emerald-swift",
+  "word": "EmeraldSwift",
+  "species": "Emerald Swift",
+  "author": "Malo Ramírez",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/69496418"
+ },
+ {
+  "key": "rock-dragon",
+  "word": "RockDragon",
+  "species": "Rock Dragon",
+  "author": "Subhadra Devi",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/58043907"
+ },
+ {
+  "key": "chinese-green-snake",
+  "word": "GreenSnake",
+  "species": "Chinese Green Snake",
+  "author": "Thomas Brown",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/377865"
+ },
+ {
+  "key": "sand-monitor",
+  "word": "SandMonitor",
+  "species": "Sand Monitor",
+  "author": "Alan Couch",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/13383881"
+ },
+ {
+  "key": "western-collared-spiny-lizard",
+  "word": "CollaredLizard",
+  "species": "Western Collared Spiny Lizard",
+  "author": "aacocucci",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/226505772"
+ },
+ {
+  "key": "yellow-bellied-water-skink",
+  "word": "WaterSkink",
+  "species": "Yellow-bellied Water Skink",
+  "author": "Lachlan Copeland",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/349808324"
+ },
+ {
+  "key": "ghost-anole",
+  "word": "GhostAnole",
+  "species": "Ghost Anole",
+  "author": "Daniel Pineda Vera",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/33937769"
+ },
+ {
+  "key": "great-plains-skink",
+  "word": "Skink",
+  "species": "Great Plains Skink",
+  "author": "Logan Ediger",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2158806"
+ },
+ {
+  "key": "western-earless-lizard",
+  "word": "EarlessLizard",
+  "species": "Western Earless Lizard",
+  "author": "Rocío Guzmán",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/21540661"
+ },
+ {
+  "key": "yellow-spotted-monitor",
+  "word": "Monitor",
+  "species": "Yellow-spotted Monitor",
+  "author": "desertnaturalist",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/13852141"
+ },
+ {
+  "key": "speckled-rock-skink",
+  "word": "SpeckledSkink",
+  "species": "Speckled Rock Skink",
+  "author": "Simon Tonge",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/19920152"
+ },
+ {
+  "key": "cape-skink",
+  "word": "Skink",
+  "species": "Cape Skink",
+  "author": "Marius Burger",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/84208513"
+ },
+ {
+  "key": "bridled-forest-gecko",
+  "word": "BridledGecko",
+  "species": "Bridled Forest Gecko",
+  "author": "Inacio Oliveira",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/561713935"
+ },
+ {
+  "key": "mole-snake",
+  "word": "MoleSnake",
+  "species": "Mole Snake",
+  "author": "Brian du Preez",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/15843110"
+ },
+ {
+  "key": "scarletsnake",
+  "word": "Scarletsnake",
+  "species": "Scarletsnake",
+  "author": "Peter Paplanus",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/423159145"
+ },
+ {
+  "key": "cloudy-snail-eating-snake",
+  "word": "CloudySnake",
+  "species": "Cloudy Snail-eating Snake",
+  "author": "Daniel Pineda Vera",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/53941957"
+ },
+ {
+  "key": "garden-tree-boa",
+  "word": "GardenBoa",
+  "species": "Garden Tree Boa",
+  "author": "Henrique Nogueira",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/267127371"
+ },
+ {
+  "key": "egyptian-rock-agama",
+  "word": "RockAgama",
+  "species": "Egyptian Rock Agama",
+  "author": "Jan Ebr &amp; Ivana Ebrová",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/84926289"
+ },
+ {
+  "key": "balkan-green-lizard",
+  "word": "GreenLizard",
+  "species": "Balkan Green Lizard",
+  "author": "Petr Kouba",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/92852456"
+ },
+ {
+  "key": "dalmatian-wall-lizard",
+  "word": "WallLizard",
+  "species": "Dalmatian Wall Lizard",
+  "author": "Simon Tonge",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/44700532"
+ },
+ {
+  "key": "cape-house-snake",
+  "word": "HouseSnake",
+  "species": "Cape House Snake",
+  "author": "Wynand Uys",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/28516851"
+ },
+ {
+  "key": "weasel-shadeskink",
+  "word": "WeaselShadeskink",
+  "species": "Weasel Shadeskink",
+  "author": "Kerri-Lee Harris",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/94940961"
+ },
+ {
+  "key": "madagascar-giant-day-gecko",
+  "word": "GiantGecko",
+  "species": "Madagascar Giant Day Gecko",
+  "author": "Marius Burger",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/188297277"
+ },
+ {
+  "key": "steppe-ratsnake",
+  "word": "SteppeRatsnake",
+  "species": "Steppe Ratsnake",
+  "author": "Kim, Hyun-tae",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2870112"
+ },
+ {
+  "key": "western-milksnake",
+  "word": "Milksnake",
+  "species": "Western Milksnake",
+  "author": "evangrimes",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/181102501"
+ },
+ {
+  "key": "red-coffee-snake",
+  "word": "CoffeeSnake",
+  "species": "Red Coffee Snake",
+  "author": "Daniel Pineda Vera",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/1592118"
+ },
+ {
+  "key": "kenyan-rock-agama",
+  "word": "RockAgama",
+  "species": "Kenyan Rock Agama",
+  "author": "Ewout Knoester",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/21326857"
+ },
+ {
+  "key": "eastern-small-eyed-snake",
+  "word": "SmallEyedSnake",
+  "species": "Eastern Small-eyed Snake",
+  "author": "dhfischer",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/153801672"
+ },
+ {
+  "key": "plains-hognose-snake",
+  "word": "HognoseSnake",
+  "species": "Plains Hognose Snake",
+  "author": "Peter Paplanus",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/185211772"
+ },
+ {
+  "key": "rainbow-agama",
+  "word": "RainbowAgama",
+  "species": "Rainbow Agama",
+  "author": "Brian Gratwicke",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/24315"
+ },
+ {
+  "key": "pond-slider",
+  "word": "PondSlider",
+  "species": "Pond Slider",
+  "author": "Glenn Berry",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/120834277"
+ },
+ {
+  "key": "common-snapping-turtle",
+  "word": "SnappingTurtle",
+  "species": "Common Snapping Turtle",
+  "author": "lwolfartist",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/352641070"
+ },
+ {
+  "key": "green-sea-turtle",
+  "word": "GreenTurtle",
+  "species": "Green Sea Turtle",
+  "author": "Paul Asman and Jill Lenoble",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/160686955"
+ },
+ {
+  "key": "northern-map-turtle",
+  "word": "MapTurtle",
+  "species": "Northern Map Turtle",
+  "author": "Peter Paplanus",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/13212543"
+ },
+ {
+  "key": "river-cooter",
+  "word": "RiverCooter",
+  "species": "River Cooter",
+  "author": "Sam Kieschnick",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/6217102"
+ },
+ {
+  "key": "florida-softshell-turtle",
+  "word": "SoftshellTurtle",
+  "species": "Florida Softshell Turtle",
+  "author": "Hans Hillewaert",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/13212475"
+ },
+ {
+  "key": "blanding-s-turtle",
+  "word": "Turtle",
+  "species": "Blanding's Turtle",
+  "author": "Andrew C",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/24897160"
+ },
+ {
+  "key": "diamondback-terrapin",
+  "word": "Terrapin",
+  "species": "Diamondback Terrapin",
+  "author": "Simon Tonge",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/13445379"
+ },
+ {
+  "key": "european-pond-turtle",
+  "word": "PondTurtle",
+  "species": "European Pond Turtle",
+  "author": "Alexander A. Fomichev",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2703492"
+ },
+ {
+  "key": "hermann-s-tortoise",
+  "word": "Tortoise",
+  "species": "Hermann's Tortoise",
+  "author": "Drepanostoma",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/10917334"
+ },
+ {
+  "key": "greek-tortoise",
+  "word": "Tortoise",
+  "species": "Greek Tortoise",
+  "author": "katunchik",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/25412252"
+ },
+ {
+  "key": "leopard-tortoise",
+  "word": "LeopardTortoise",
+  "species": "Leopard Tortoise",
+  "author": "Bernard DUPONT",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/12902301"
+ },
+ {
+  "key": "hawksbill-sea-turtle",
+  "word": "HawksbillTurtle",
+  "species": "Hawksbill Sea Turtle",
+  "author": "B.navez",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/464186508"
+ },
+ {
+  "key": "loggerhead-sea-turtle",
+  "word": "LoggerheadTurtle",
+  "species": "Loggerhead Sea Turtle",
+  "author": "Radu Teodoreanu",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/355273645"
+ },
+ {
+  "key": "northwestern-pond-turtle",
+  "word": "PondTurtle",
+  "species": "Northwestern Pond Turtle",
+  "author": "Megan Ralph",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/101239633"
+ },
+ {
+  "key": "chinese-stripe-necked-turtle",
+  "word": "Turtle",
+  "species": "Chinese Stripe-necked Turtle",
+  "author": "Charlotte Kirchner",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/330780655"
+ },
+ {
+  "key": "olive-ridley-sea-turtle",
+  "word": "OliveTurtle",
+  "species": "Olive Ridley Sea Turtle",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/356024804"
+ },
+ {
+  "key": "eastern-snake-necked-turtle",
+  "word": "Turtle",
+  "species": "Eastern Snake-necked Turtle",
+  "author": "Thomas Jaeger",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/458618130"
+ },
+ {
+  "key": "eastern-mud-turtle",
+  "word": "MudTurtle",
+  "species": "Eastern Mud Turtle",
+  "author": "Judy Gallagher",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/52981879"
+ },
+ {
+  "key": "african-spurred-tortoise",
+  "word": "SpurredTortoise",
+  "species": "African Spurred Tortoise",
+  "author": "Bernard DUPONT",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/286883668"
+ },
+ {
+  "key": "false-map-turtle",
+  "word": "FalseTurtle",
+  "species": "False Map Turtle",
+  "author": "Charlotte Kirchner",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/330780522"
+ },
+ {
+  "key": "mojave-desert-tortoise",
+  "word": "DesertTortoise",
+  "species": "Mojave Desert Tortoise",
+  "author": "Pacific Southwest Region USFWS",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/13256812"
+ },
+ {
+  "key": "striped-mud-turtle",
+  "word": "StripedTurtle",
+  "species": "Striped Mud Turtle",
+  "author": "Matt Muir",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/12923493"
+ },
+ {
+  "key": "mexican-mud-turtle",
+  "word": "MudTurtle",
+  "species": "Mexican Mud Turtle",
+  "author": "Francisco Farriols Sarabia",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2611830"
+ },
+ {
+  "key": "yellow-headed-sideneck",
+  "word": "Sideneck",
+  "species": "Yellow-headed Sideneck",
+  "author": "Paul Prior",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/12434553"
+ },
+ {
+  "key": "eastern-saw-shelled-turtle",
+  "word": "SawShelledTurtle",
+  "species": "Eastern Saw-shelled Turtle",
+  "author": "Julien Renoult",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/28508779"
+ },
+ {
+  "key": "western-caspian-turtle",
+  "word": "Turtle",
+  "species": "Western Caspian Turtle",
+  "author": "Katya",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/12596407"
+ },
+ {
+  "key": "black-bellied-slider",
+  "word": "Slider",
+  "species": "Black-bellied Slider",
+  "author": "ClÃ¡udio Dias Timm",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/3444"
+ },
+ {
+  "key": "mississippi-mud-turtle",
+  "word": "MudTurtle",
+  "species": "Mississippi Mud Turtle",
+  "author": "Blake Bringhurst",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/25963841"
+ },
+ {
+  "key": "indian-black-turtle",
+  "word": "Turtle",
+  "species": "Indian Black Turtle",
+  "author": "Sandeep Gangadharan",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/8411267"
+ },
+ {
+  "key": "serrated-hinged-terrapin",
+  "word": "SerratedTerrapin",
+  "species": "Serrated Hinged Terrapin",
+  "author": "Bernard DUPONT",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/12902672"
+ },
+ {
+  "key": "afghan-tortoise",
+  "word": "Tortoise",
+  "species": "Afghan Tortoise",
+  "author": "Kudaibergen Amirekul",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/37515483"
+ },
+ {
+  "key": "chinese-pond-turtle",
+  "word": "PondTurtle",
+  "species": "Chinese Pond Turtle",
+  "author": "Samuele Papeschi",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/249782015"
+ },
+ {
+  "key": "black-river-turtle",
+  "word": "RiverTurtle",
+  "species": "Black River Turtle",
+  "author": "Stein Arild Hoem",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/5819372"
+ },
+ {
+  "key": "parrot-beaked-tortoise",
+  "word": "Tortoise",
+  "species": "Parrot-beaked Tortoise",
+  "author": "Tony Rebelo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/15720950"
+ },
+ {
+  "key": "coastal-plain-cooter",
+  "word": "Cooter",
+  "species": "Coastal Plain Cooter",
+  "author": "mfeaver",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/28308750"
+ },
+ {
+  "key": "alligator-snapping-turtle",
+  "word": "AlligatorTurtle",
+  "species": "Alligator Snapping Turtle",
+  "author": "Tina Li",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/381196264"
+ },
+ {
+  "key": "ornate-slider",
+  "word": "OrnateSlider",
+  "species": "Ornate Slider",
+  "author": "Francisco Farriols Sarabia",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/31109598"
+ },
+ {
+  "key": "yellow-headed-temple-turtle",
+  "word": "TempleTurtle",
+  "species": "Yellow-headed Temple Turtle",
+  "author": "Bernard DUPONT",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/3304428"
+ },
+ {
+  "key": "helmeted-turtle",
+  "word": "HelmetedTurtle",
+  "species": "Helmeted Turtle",
+  "author": "Charlotte Kirchner",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/27265694"
+ },
+ {
+  "key": "radiated-tortoise",
+  "word": "RadiatedTortoise",
+  "species": "Radiated Tortoise",
+  "author": "Josip Skejo",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/71756380"
+ },
+ {
+  "key": "indian-star-tortoise",
+  "word": "StarTortoise",
+  "species": "Indian Star Tortoise",
+  "author": "kuribo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/1800706"
+ },
+ {
+  "key": "red-cheeked-mud-turtle",
+  "word": "RedCheekedTurtle",
+  "species": "Red-cheeked Mud Turtle",
+  "author": "Jorge Armín Escalante-Pasos",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/2168394"
+ },
+ {
+  "key": "american-alligator",
+  "word": "Alligator",
+  "species": "American Alligator",
+  "author": "Vijay Barve",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/32333837"
+ },
+ {
+  "key": "american-crocodile",
+  "word": "Crocodile",
+  "species": "American Crocodile",
+  "author": "Dr. Alexey Yakovlev",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/177136481"
+ },
+ {
+  "key": "spectacled-caiman",
+  "word": "SpectacledCaiman",
+  "species": "Spectacled Caiman",
+  "author": "gailhampshire",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/71773676"
+ },
+ {
+  "key": "nile-crocodile",
+  "word": "Crocodile",
+  "species": "Nile Crocodile",
+  "author": "Stephen Temple",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/288027350"
+ },
+ {
+  "key": "broad-snouted-caiman",
+  "word": "Caiman",
+  "species": "Broad-snouted Caiman",
+  "author": "Leonel Roget",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/7428764"
+ },
+ {
+  "key": "freshwater-crocodile",
+  "word": "Crocodile",
+  "species": "Freshwater Crocodile",
+  "author": "Benchill",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/71116095"
+ },
+ {
+  "key": "siamese-crocodile",
+  "word": "Crocodile",
+  "species": "Siamese Crocodile",
+  "author": "Steven Smethurst",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://www.inaturalist.org/photos/109860868"
+ },
+ {
+  "key": "cuvier-s-dwarf-caiman",
+  "word": "Caiman",
+  "species": "Cuvier's Dwarf Caiman",
+  "author": "Vincent A. Vos",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/18607447"
+ },
+ {
+  "key": "dwarf-crocodile",
+  "word": "Crocodile",
+  "species": "Dwarf Crocodile",
+  "author": "Eric de Redelijkheid",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/96019732"
+ },
+ {
+  "key": "false-gharial",
+  "word": "FalseGharial",
+  "species": "False Gharial",
+  "author": "Bernard DUPONT",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/87018886"
+ },
+ {
+  "key": "cuban-crocodile",
+  "word": "Crocodile",
+  "species": "Cuban Crocodile",
+  "author": "Lukas Plewnia",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/71115969"
+ },
+ {
+  "key": "orinoco-crocodile",
+  "word": "Crocodile",
+  "species": "Orinoco Crocodile",
+  "author": "anonymous",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/207170"
+ },
+ {
+  "key": "philippine-crocodile",
+  "word": "Crocodile",
+  "species": "Philippine Crocodile",
+  "author": "Gregg Yan",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/71115407"
+ },
+ {
+  "key": "northern-new-guinea-crocodile",
+  "word": "Crocodile",
+  "species": "Northern New Guinea Crocodile",
+  "author": "Wilfried Berns",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://www.inaturalist.org/photos/207168"
+ },
+ {
+  "key": "tuatara",
+  "word": "Tuatara",
+  "species": "Tuatara",
+  "author": "A. Sparrow",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://www.inaturalist.org/photos/3666369"
+ }
+]

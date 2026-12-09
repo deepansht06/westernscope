@@ -13,7 +13,7 @@ export function Footer() {
             Independent student project. Not affiliated with Western University.
           </p>
         </div>
-        <nav className="flex items-center gap-6 text-base font-medium text-western-100">
+        <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-base font-medium text-western-100">
           <Link href="/about" className="hover:text-white hover:underline underline-offset-4">
             About
           </Link>
@@ -22,6 +22,9 @@ export function Footer() {
           </Link>
           <Link href="/privacy" className="hover:text-white hover:underline underline-offset-4">
             Privacy
+          </Link>
+          <Link href="/credits" className="hover:text-white hover:underline underline-offset-4">
+            Credits
           </Link>
           <a
             href="https://github.com/deepansht06/westernscope"

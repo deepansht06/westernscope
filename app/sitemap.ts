@@ -27,6 +27,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: `${BASE_URL}/credits`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.2,
+    },
     ...courses.map((c) => ({
       url: `${BASE_URL}/courses/${codeToSlug(c.code)}`,
       lastModified: now,

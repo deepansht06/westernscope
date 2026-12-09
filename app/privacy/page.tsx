@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 // Keep this page in step with what the code actually stores. If you add a
 // table, cookie, tracker or third-party service, update it and the date.
-const UPDATED = "December 8, 2026";
+const UPDATED = "December 9, 2026";
 const CONTACT_EMAIL = "dthakur5@uwo.ca";
 
 const link =
@@ -35,8 +35,9 @@ export default function PrivacyPage() {
             University, run by one Western student as an independent project.
             This page explains what we collect, why, and what you can do about
             it. The short version: we keep only what&rsquo;s needed to run your
-            account and show reviews, your reviews are shown anonymously, we
-            don&rsquo;t run ads or trackers, and we never sell your data.
+            account and show reviews, your reviews are shown under a random
+            username instead of your real name, we don&rsquo;t run ads or
+            trackers, and we never sell your data.
           </p>
         </section>
 
@@ -55,6 +56,15 @@ export default function PrivacyPage() {
               edited it. Reviews are linked to your account so you can edit or
               delete them, but they are shown to others without your name or
               email.
+            </li>
+            <li>
+              <strong>Your username and picture.</strong> We give every
+              account a random username (like &ldquo;SneakyAxolotl482&rdquo;)
+              and a matching animal photo. They&rsquo;re shown publicly on
+              your reviews, so anyone can see which reviews were written by
+              the same username. They&rsquo;re not based on your email or
+              anything about you, and you can swap them for new random ones
+              at any time on My reviews.
             </li>
             <li>
               <strong>Sign-in codes.</strong> When we email you a sign-in or

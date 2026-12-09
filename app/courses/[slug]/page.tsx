@@ -8,6 +8,8 @@ import { slugToCode } from "@/lib/slug";
 import { SITE_NAME } from "@/lib/site";
 import { getCurrentUser } from "@/lib/auth";
 import { getMyReviewForCourse } from "@/lib/reviews";
+import { getMyIdentity } from "@/lib/profile";
+import { Avatar } from "@/components/Avatar";
 import { ReviewList } from "@/components/ReviewList";
 import { ReviewForm } from "@/components/ReviewForm";
 import { AuthorReviewSection } from "@/components/AuthorReviewSection";
@@ -90,6 +92,7 @@ export default async function CoursePage({ params, searchParams }: Props) {
   const myReview = canReview
     ? await getMyReviewForCourse(course.id, user!.id)
     : null;
+  const me = myReview ? await getMyIdentity(user!.id) : null;
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12">
@@ -184,6 +187,8 @@ export default async function CoursePage({ params, searchParams }: Props) {
             courseSlug={slug}
             courseCode={course.code}
             startEditing={edit === "1"}
+            identity={me && <Avatar avatar={me.avatar} size={36} />}
+            postedAs={me?.username}
           />
         </section>
       )}

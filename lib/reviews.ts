@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { safeRead } from "@/lib/db-safe";
+import { identitiesFor, type Identity } from "@/lib/profile";
 
 /**
  * Who wrote a review is private. The public (anon/authenticated) database
@@ -9,6 +10,10 @@ import { safeRead } from "@/lib/db-safe";
  * never select it, and "my reviews" lookups go through the service-role client
  * with the user id the server got from the verified session. Never pass a user
  * id that came from the browser into these functions.
+ *
+ * Public reviews show the author's random username + animal picture
+ * (migration 0009). The server looks those up and passes on only the name and
+ * picture, never the user id.
  */
 const PUBLIC_COLUMNS =
   "id, course_id, liked, useful, difficulty, text, tags, created_at, updated_at";
@@ -32,20 +37,40 @@ export type ReviewSummary = {
   difficultyAvg: number | null;
 };
 
+/** A review as anyone can see it: no user id, just the author's public name. */
+export type PublicReview = Review & { author: Identity | null };
+
 export type MyReview = Review & {
   course: { code: string; title: string };
 };
 
-export async function listReviewsForCourse(courseId: string): Promise<Review[]> {
+export async function listReviewsForCourse(
+  courseId: string,
+): Promise<PublicReview[]> {
   return safeRead("listReviewsForCourse", [], async () => {
-    const supabase = await createClient();
-    const { data, error } = await supabase
+    // Service role so we can see user_id to look up names; it's dropped below
+    // and never leaves the server.
+    const admin = createAdminClient();
+    const { data, error } = await admin
       .from("reviews")
-      .select(PUBLIC_COLUMNS)
+      .select(`${PUBLIC_COLUMNS}, user_id`)
       .eq("course_id", courseId)
       .order("created_at", { ascending: false });
     if (error) throw new Error(`listReviewsForCourse: ${error.message}`);
-    return data ?? [];
+    const rows = data ?? [];
+    const names = await identitiesFor(rows.map((r) => r.user_id as string));
+    return rows.map((r) => ({
+      id: r.id,
+      course_id: r.course_id,
+      liked: r.liked,
+      useful: r.useful,
+      difficulty: r.difficulty,
+      text: r.text,
+      tags: Array.isArray(r.tags) ? r.tags : [],
+      created_at: r.created_at,
+      updated_at: r.updated_at,
+      author: names.get(r.user_id as string) ?? null,
+    }));
   });
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ReviewForm } from "./ReviewForm";
 import { ReviewActionsMenu } from "./ReviewActionsMenu";
 import { ReviewRatings } from "./ReviewRatings";
@@ -14,6 +14,10 @@ type Props = {
   courseCode: string;
   /** Open straight into edit mode (from "Edit" on My reviews). */
   startEditing?: boolean;
+  /** Your picture + username, rendered on the server. */
+  identity?: ReactNode;
+  /** Your username, shown under "Your review". */
+  postedAs?: string;
 };
 
 export function AuthorReviewSection({
@@ -22,6 +26,8 @@ export function AuthorReviewSection({
   courseSlug,
   courseCode,
   startEditing = false,
+  identity,
+  postedAs,
 }: Props) {
   const [editing, setEditing] = useState(startEditing);
 
@@ -53,9 +59,19 @@ export function AuthorReviewSection({
   return (
     <div className="rounded-lg border border-[#4F2683]/40 bg-[#4F2683]/5 p-4 dark:border-[#A78BFA]/40 dark:bg-[#A78BFA]/5">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-[#4F2683] dark:text-[#A78BFA]">
-          Your review
-        </h3>
+        <div className="flex min-w-0 items-center gap-3">
+          {identity}
+          <div className="min-w-0">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-[#4F2683] dark:text-[#A78BFA]">
+              Your review
+            </h3>
+            {postedAs && (
+              <p className="truncate text-xs text-zinc-600 dark:text-zinc-400">
+                Posted as <span className="font-semibold">{postedAs}</span>
+              </p>
+            )}
+          </div>
+        </div>
         <div className="flex items-center gap-1">
           <time
             className="text-xs text-zinc-500 dark:text-zinc-400"
