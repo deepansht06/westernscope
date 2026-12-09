@@ -40,8 +40,18 @@ export default function AboutPage() {
               reviews.
             </li>
             <li>
-              Reviews are shown anonymously. Your name and email are never
-              displayed alongside what you write.
+              Your reviews show a random username (like
+              &ldquo;SneakyAxolotl482&rdquo;) and a matching photo of a frog or
+              reptile, never your real name or email. You can roll a new one
+              anytime. The animal photos come from photographers on
+              iNaturalist and Wikimedia Commons (
+              <Link
+                href="/credits"
+                className="font-medium text-[#4F2683] hover:underline dark:text-[#A78BFA]"
+              >
+                photo credits
+              </Link>
+              ).
             </li>
             <li>
               You can edit or delete your reviews at any time from your{" "}
