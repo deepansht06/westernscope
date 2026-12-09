@@ -42,8 +42,9 @@ export default function AboutPage() {
             <li>
               Your reviews show a random username (like
               &ldquo;SneakyAxolotl482&rdquo;) and a matching photo of a frog or
-              reptile, never your real name or email. You can roll a new one
-              anytime. The animal photos come from photographers on
+              reptile, never your real name or email. It&rsquo;s picked at
+              random when you sign up. The animal photos come from
+              photographers on
               iNaturalist and Wikimedia Commons (
               <Link
                 href="/credits"

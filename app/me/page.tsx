@@ -7,7 +7,7 @@ import { listMyReviews } from "@/lib/reviews";
 import { getMyIdentity } from "@/lib/profile";
 import { avatarFor } from "@/lib/avatars";
 import { Avatar } from "@/components/Avatar";
-import { RerollButton } from "@/components/RerollButton";
+import { ClaimNameButton } from "@/components/ClaimNameButton";
 import { isDbDegraded } from "@/lib/db-safe";
 import { MyReviewCard } from "@/components/MyReviewCard";
 import { DataUnavailableBanner } from "@/components/DataUnavailableBanner";
@@ -35,16 +35,16 @@ export default async function MePage() {
       {!me && !degraded && (
         <section className="mb-10 flex flex-col gap-4 rounded-2xl border border-dashed border-zinc-300 p-6 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-700">
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            You don&apos;t have a username yet. Get a random one (and a
+            You don&apos;t have a username yet. Get your random one (and a
             matching animal picture) to show on your reviews.
           </p>
-          <RerollButton label="Get a name" />
+          <ClaimNameButton />
         </section>
       )}
 
       {me && (
-        <section className="mb-10 flex flex-col gap-5 rounded-2xl border border-zinc-200 bg-white p-6 sm:flex-row sm:items-center dark:border-zinc-800 dark:bg-zinc-950">
-          <div className="flex min-w-0 flex-1 items-center gap-5">
+        <section className="mb-10 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="flex min-w-0 items-center gap-5">
             <Avatar avatar={me.avatar} size={88} />
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-western-600 dark:text-western-300">
@@ -58,13 +58,6 @@ export default async function MePage() {
                 instead of your email.
               </p>
             </div>
-          </div>
-          <div className="sm:max-w-[13rem] sm:text-right">
-            <RerollButton />
-            <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-              New random name and picture. Your old name can&apos;t be brought
-              back.
-            </p>
           </div>
         </section>
       )}

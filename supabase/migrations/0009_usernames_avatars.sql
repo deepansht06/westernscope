@@ -6,8 +6,8 @@
 --
 -- Every user gets a random identity: an adjective + an animal + a number,
 -- e.g. "SneakyAxolotl482", and the photo of that animal as their avatar.
--- Users can re-roll it (the app calls assign_identity), but can't type their
--- own. Usernames are unique, ignoring case.
+-- It's assigned once at signup (existing users got one when this ran) and
+-- can't be changed or typed in. Usernames are unique, ignoring case.
 --
 -- The animals (avatar_animals, seeded at the bottom) MUST match
 -- lib/avatars.json and the pictures in public/avatars/.

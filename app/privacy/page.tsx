@@ -62,9 +62,8 @@ export default function PrivacyPage() {
               account a random username (like &ldquo;SneakyAxolotl482&rdquo;)
               and a matching animal photo. They&rsquo;re shown publicly on
               your reviews, so anyone can see which reviews were written by
-              the same username. They&rsquo;re not based on your email or
-              anything about you, and you can swap them for new random ones
-              at any time on My reviews.
+              the same username. They&rsquo;re picked at random when you sign
+              up, not based on your email or anything about you.
             </li>
             <li>
               <strong>Sign-in codes.</strong> When we email you a sign-in or

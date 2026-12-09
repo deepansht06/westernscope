@@ -6,10 +6,15 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { twoFactorOk } from "@/lib/twofa";
 import { rateLimit, tooManyAttempts } from "@/lib/rate-limit";
 
-export type RerollState = { error?: string };
+export type ClaimNameState = { error?: string };
 
-/** Swap the signed-in user's username + picture for a new random pair. */
-export async function rerollIdentity(): Promise<RerollState> {
+/*
+ * Usernames are given once, at signup (migration 0009's signup trigger), and
+ * can't be changed. This is only a safety net for an account that somehow
+ * has no name yet: it assigns one, and does nothing if the user already has
+ * a name.
+ */
+export async function claimIdentity(): Promise<ClaimNameState> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -20,16 +25,26 @@ export async function rerollIdentity(): Promise<RerollState> {
   }
 
   const wait = await rateLimit([
-    { name: "reroll-user", id: user.id, max: 40, windowS: 3600 },
+    { name: "claim-name-user", id: user.id, max: 10, windowS: 3600 },
   ]);
   if (wait) return { error: tooManyAttempts(wait) };
 
-  const { error } = await createAdminClient().rpc("assign_identity", {
-    p_user: user.id,
-  });
+  const admin = createAdminClient();
+  const { data: profile, error: readError } = await admin
+    .from("profiles")
+    .select("username")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (readError) {
+    console.error("[profile] claim read failed:", readError.message);
+    return { error: "Couldn't get you a name. Try again." };
+  }
+  if (profile?.username) return {}; // already named: names never change
+
+  const { error } = await admin.rpc("assign_identity", { p_user: user.id });
   if (error) {
-    console.error("[profile] reroll failed:", error.message);
-    return { error: "Couldn't get a new name. Try again." };
+    console.error("[profile] claim failed:", error.message);
+    return { error: "Couldn't get you a name. Try again." };
   }
 
   // The name shows in the header and on every review, so refresh everything.
