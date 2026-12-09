@@ -102,15 +102,15 @@ export default async function Home() {
 
 /**
  * Simple, static backdrop shared by the homepage header and hero: a soft
- * lavender wash plus a faint dot grid, both fading into the page background
- * toward the bottom. Purely decorative.
+ * lavender wash fading into the page background toward the bottom. Purely
+ * decorative.
  */
 function HeroBackdrop() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,#e6dff3_0%,#efecf6_45%,var(--color-canvas)_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(rgb(79_38_131/0.16)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black_0%,black_40%,transparent_90%)]" />
-    </div>
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#e6dff3_0%,#efecf6_45%,var(--color-canvas)_100%)]"
+    />
   );
 }
 
