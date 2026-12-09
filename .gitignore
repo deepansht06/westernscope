@@ -55,3 +55,6 @@ __pycache__/
 .venv/
 venv/
 scraper/*.html
+
+# private notes, roadmap and brand files: local only, never on GitHub
+/docs/

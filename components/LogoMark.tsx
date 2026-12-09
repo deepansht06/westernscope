@@ -1,6 +1,6 @@
 /**
  * The WesternScope mark: a scope crosshair on a Western purple tile.
- * Same drawing as app/icon.svg and docs/brand/logo.svg; change all together.
+ * Same drawing as app/icon.svg; change both together.
  */
 export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
