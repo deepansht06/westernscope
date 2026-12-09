@@ -1,0 +1,15 @@
+<!--
+  Supabase -> Authentication -> Emails -> Templates -> "Confirm signup"
+  Subject: {{ .Token }} is your WesternScope confirmation code
+  Paste the HTML below as the message body.
+  It shows a one-time code instead of a link: the user types it on the
+  screen that appears after signing up. Unlike a link, a code works on any
+  device and when the email lands in spam.
+-->
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:440px;margin:0 auto;padding:24px">
+  <p style="font-size:18px;font-weight:700;color:#4f2683;margin:0 0 16px">WesternScope</p>
+  <p style="font-size:15px;color:#27272a;margin:0 0 8px">Welcome! Your confirmation code is:</p>
+  <p style="font-size:34px;font-weight:800;letter-spacing:6px;color:#4f2683;margin:8px 0 16px">{{ .Token }}</p>
+  <p style="font-size:13px;color:#71717a;margin:0 0 8px">Enter it on WesternScope to finish creating your account. It expires in 1 hour.</p>
+  <p style="font-size:13px;color:#71717a;margin:0">If you didn't sign up for WesternScope, you can ignore this email.</p>
+</div>

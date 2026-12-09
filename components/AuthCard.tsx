@@ -7,15 +7,15 @@ import { signInWithPassword, signUpWithPassword } from "@/lib/actions/auth";
 import { createClient } from "@/lib/supabase/client";
 import { passwordProblem } from "@/lib/password";
 import { PasswordRules } from "@/components/PasswordRules";
+import { SignupCodeForm } from "@/components/SignupCodeForm";
 import { safePath } from "@/lib/safe-path";
 
 /**
  * Login / signup card (landing hero + /sign-in).
  *
- * Wired to Supabase email+password via server actions. Google OAuth (B4) and
- * the emailed-2FA step-up (B3) are not connected yet - the Google button shows
- * a "coming soon" note, and a successful password login currently goes straight
- * through (2FA will slot in at the signInWithPassword success path).
+ * Email + password via server actions, or Google. A new account is confirmed
+ * by typing the 6-digit code from the email (SignupCodeForm); logins from a
+ * new device then go through the emailed 2FA step on /verify.
  */
 type Mode = "login" | "signup";
 
@@ -31,7 +31,10 @@ export function AuthCard({ next = "/" }: { next?: string }) {
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [verifySentTo, setVerifySentTo] = useState<string | null>(null);
+  const [confirmFor, setConfirmFor] = useState<{
+    email: string;
+    justSent: boolean;
+  } | null>(null);
   const [pending, startTransition] = useTransition();
   const isSignup = mode === "signup";
 
@@ -81,12 +84,13 @@ export function AuthCard({ next = "/" }: { next?: string }) {
         ? await signUpWithPassword(email, password)
         : await signInWithPassword(email, password);
 
-      if (res.error) {
-        setError(res.error);
+      if (res.needsVerification) {
+        // New signup (code just sent), or logging in before confirming.
+        setConfirmFor({ email: email.trim(), justSent: isSignup });
         return;
       }
-      if (isSignup && res.needsVerification) {
-        setVerifySentTo(email.trim());
+      if (res.error) {
+        setError(res.error);
         return;
       }
       const safeNext = safePath(next);
@@ -101,32 +105,19 @@ export function AuthCard({ next = "/" }: { next?: string }) {
     });
   }
 
-  // "Check your inbox" panel after signup.
-  if (verifySentTo) {
+  // Enter the emailed code to confirm a new (or still unconfirmed) account.
+  if (confirmFor) {
     return (
-      <div className="w-full max-w-sm rounded-2xl border border-black/5 bg-white p-6 shadow-2xl shadow-black/25 dark:border-white/10 dark:bg-zinc-900">
-        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-western-100 text-western-700 dark:bg-western-950 dark:text-western-300">
-          ✓
-        </div>
-        <h2 className="mt-4 text-center text-lg font-semibold text-zinc-900 dark:text-zinc-50">
-          Confirm your email
-        </h2>
-        <p className="mt-2 text-center text-sm text-zinc-600 dark:text-zinc-400">
-          We sent a verification link to{" "}
-          <span className="font-medium text-zinc-800 dark:text-zinc-200">{verifySentTo}</span>.
-          Click it to activate your account, then come back and log in.
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setVerifySentTo(null);
-            switchMode("login");
-          }}
-          className="mt-5 w-full rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-800"
-        >
-          Back to log in
-        </button>
-      </div>
+      <SignupCodeForm
+        key={confirmFor.email}
+        email={confirmFor.email}
+        next={safeNext}
+        justSent={confirmFor.justSent}
+        onBack={() => {
+          setConfirmFor(null);
+          switchMode("login");
+        }}
+      />
     );
   }
 

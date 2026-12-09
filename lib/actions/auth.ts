@@ -86,8 +86,79 @@ export async function signUpWithPassword(
   }
 
   // With "Confirm email" enabled, a new signup has no session until the user
-  // clicks the verification link.
+  // types the emailed code (verifySignupCode) or clicks the link.
   if (!data.session) return { ok: true, needsVerification: true };
+  return { ok: true };
+}
+
+/**
+ * Step 2 of signup: check the code from the "Confirm signup" email. A correct
+ * code confirms the address and signs the user in. Typing it proves they
+ * control the inbox, so it also counts as the emailed 2FA step.
+ */
+export async function verifySignupCode(
+  email: string,
+  code: string,
+): Promise<AuthResult> {
+  const e = email.trim().toLowerCase();
+  const token = code.replace(/\D/g, "");
+  if (!EMAIL_RE.test(e)) return { error: "Enter a valid email address." };
+  if (token.length < 6 || token.length > 10) {
+    return { error: "Enter the code from the email." };
+  }
+
+  // Stops guessing signup codes.
+  const wait = await rateLimit([
+    { name: "signupcode-ip", id: await clientIp(), max: 20, windowS: 900 },
+    { name: "signupcode-email", id: e, max: 10, windowS: 900 },
+  ]);
+  if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.verifyOtp({
+    email: e,
+    token,
+    type: "email",
+  });
+  if (error || !data.session) {
+    return {
+      error: "That code is wrong or has expired. Check it or send a new one.",
+    };
+  }
+
+  const sid = sessionIdFromAccessToken(data.session.access_token);
+  if (data.user && sid) await setTwoFactorPassed(data.user.id, sid);
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/** Send a fresh "Confirm signup" email (new code) to an unconfirmed address. */
+export async function resendSignupCode(email: string): Promise<AuthResult> {
+  const e = email.trim().toLowerCase();
+  if (!EMAIL_RE.test(e)) return { error: "Enter a valid email address." };
+
+  // Same limits whether or not the address has an account.
+  const wait = await rateLimit([
+    { name: "signupresend-ip", id: await clientIp(), max: 5, windowS: 3600 },
+    { name: "signupresend-email", id: e, max: 3, windowS: 3600 },
+  ]);
+  if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
+
+  const supabase = await createClient();
+  const origin = await siteOrigin();
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email: e,
+    options: { emailRedirectTo: `${origin}/auth/callback?next=/` },
+  });
+  if (error) {
+    // Supabase's own per-address cooldown (about a minute).
+    if (error.status === 429 || /seconds|rate/i.test(error.message)) {
+      return { error: "Please wait a minute before asking for another code." };
+    }
+    console.error("[auth] resend signup code failed:", error.message);
+    return { error: "Couldn't send a new code. Try again shortly." };
+  }
   return { ok: true };
 }
 
@@ -228,7 +299,7 @@ export async function signInWithPassword(
     if (msg.includes("invalid login")) await recordHit(failedForEmail);
     if (msg.includes("not confirmed")) {
       return {
-        error: "Verify your email first - check your inbox for the link.",
+        error: "Confirm your email first with the code we sent you.",
         needsVerification: true,
       };
     }
