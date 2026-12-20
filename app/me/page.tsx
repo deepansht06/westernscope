@@ -45,13 +45,16 @@ export default async function MePage() {
 
       {me && (
         <section className="mb-10 rounded-lg border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950">
-          <div className="flex min-w-0 items-center gap-5">
+          {/* Picture above the name on phones, so the name gets the full width. */}
+          <div className="flex min-w-0 flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
             <Avatar avatar={me.avatar} size={88} />
             <div className="min-w-0">
               <p className="text-sm font-medium text-western-600 dark:text-western-300">
                 Your name on WesternScope
               </p>
-              <p className="mt-1 truncate text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+              {/* Wrap rather than truncate: on a phone a long name like
+                  "GlossySalamander123" was cut off with an ellipsis. */}
+              <p className="mt-1 text-xl font-bold tracking-tight wrap-anywhere text-zinc-900 sm:text-2xl dark:text-zinc-50">
                 {me.username}
               </p>
               <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
