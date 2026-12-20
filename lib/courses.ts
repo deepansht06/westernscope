@@ -90,18 +90,48 @@ function searchTerms(q: string | undefined): string[] {
   return q
     .toLowerCase()
     .replace(/[^\p{L}\p{N}/&'.-]+/gu, " ")
+    // "se3310" -> "se 3310", so a compact code still finds its parts.
+    .replace(/(\p{L})(\p{N})/gu, "$1 $2")
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 8);
 }
 
 /**
+ * A course-code search such as "se3310", "SE 3310" or "compsci1027a", as the
+ * LIKE prefix the stored code ("SE 3310A") starts with: "se 3310".
+ * Anchored at the start so "se 3310" does not also match "MSE 3310A".
+ */
+const CODE_QUERY = /^([\p{L}]+)\s*(\d{3,4})([a-z])?$/u;
+
+function codePrefix(q: string | undefined): string | null {
+  if (!q) return null;
+  const m = q.trim().toLowerCase().match(CODE_QUERY);
+  return m ? `${m[1]} ${m[2]}${m[3] ?? ""}` : null;
+}
+
+/**
  * One page of courses matching the filters, plus the total number of matches.
- * Every search term must appear in the code, title or description, so both
- * "data structures" and "compsci 1027" work. Throws on database errors.
+ * A course code ("se3310", "compsci 1027") matches the start of the code;
+ * anything else needs every term to appear in the code, title or description,
+ * so "data structures" works too. Throws on database errors.
  */
 export async function queryCourses(
   opts: SearchCoursesOptions,
+): Promise<CoursePage> {
+  const prefix = codePrefix(opts.q);
+  if (prefix) {
+    const page = await runCourseQuery(opts, prefix);
+    // "software 3310" is code-shaped but no subject is called that: fall
+    // back to the term search, which finds it by title.
+    if (page.total > 0) return page;
+  }
+  return runCourseQuery(opts, null);
+}
+
+async function runCourseQuery(
+  opts: SearchCoursesOptions,
+  codePrefixMatch: string | null,
 ): Promise<CoursePage> {
   const supabase = await createClient();
   const offset = Math.max(0, Math.floor(opts.offset ?? 0));
@@ -111,9 +141,14 @@ export async function queryCourses(
     .from("course_stats")
     .select(STATS_SELECT, { count: "exact" });
 
-  for (const term of searchTerms(opts.q)) {
-    const v = `"%${term}%"`;
-    query = query.or(`code.ilike.${v},title.ilike.${v},description.ilike.${v}`);
+  if (codePrefixMatch) {
+    // Only letters, digits and one space can reach here (see CODE_QUERY).
+    query = query.ilike("code", `${codePrefixMatch}%`);
+  } else {
+    for (const term of searchTerms(opts.q)) {
+      const v = `"%${term}%"`;
+      query = query.or(`code.ilike.${v},title.ilike.${v},description.ilike.${v}`);
+    }
   }
   // Year level = first digit of the course number, e.g. "COMPSCI 2210A".
   if (opts.yearLevel) query = query.ilike("code", `% ${opts.yearLevel}%`);
