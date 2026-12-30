@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -11,7 +12,6 @@ export const metadata: Metadata = {
 // Keep this page in step with what the code actually stores. If you add a
 // table, cookie, tracker or third-party service, update it and the date.
 const UPDATED = "December 9, 2026";
-const CONTACT_EMAIL = "dthakur5@uwo.ca";
 
 const link =
   "font-medium text-western-600 hover:underline dark:text-western-300";

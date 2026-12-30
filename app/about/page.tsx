@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -98,17 +99,7 @@ export default function AboutPage() {
           </h2>
           <p className="mt-2">
             WesternScope is not affiliated with, endorsed by, or sponsored by
-            Western University. It is an independent open-source project.
-            Source code lives on{" "}
-            <a
-              href="https://github.com/deepansht06/westernscope"
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium text-western-600 hover:underline dark:text-western-300"
-            >
-              GitHub
-            </a>
-            .
+            Western University. It is an independent student project.
           </p>
         </section>
 
@@ -127,10 +118,10 @@ export default function AboutPage() {
             </Link>{" "}
             or email{" "}
             <a
-              href="mailto:dthakur5@uwo.ca"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="font-medium text-western-600 hover:underline dark:text-western-300"
             >
-              dthakur5@uwo.ca
+              {CONTACT_EMAIL}
             </a>
             .
           </p>

@@ -23,14 +23,6 @@ export function Footer() {
           <Link href="/privacy" className="hover:text-white hover:underline underline-offset-4">
             Privacy
           </Link>
-          <a
-            href="https://github.com/deepansht06/westernscope"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-white hover:underline underline-offset-4"
-          >
-            GitHub
-          </a>
         </nav>
       </div>
     </footer>

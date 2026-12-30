@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -21,10 +22,10 @@ export default function ContactPage() {
       </p>
 
       {/* ---------------------------------------------------------- Methods */}
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      <div className="mt-8 max-w-md">
         <a
-          href="mailto:dthakur5@uwo.ca"
-          className="group rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-western-600 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-western-300"
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="group block rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-western-600 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-western-300"
         >
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-western-600/10 text-western-600 dark:bg-western-300/10 dark:text-western-300">
             <svg
@@ -49,43 +50,10 @@ export default function ContactPage() {
             Best for anything personal or time-sensitive.
           </p>
           <p className="mt-2 text-sm font-medium text-western-600 group-hover:underline dark:text-western-300">
-            dthakur5@uwo.ca
+            {CONTACT_EMAIL}
           </p>
         </a>
 
-        <a
-          href="https://github.com/deepansht06/westernscope/issues"
-          target="_blank"
-          rel="noreferrer"
-          className="group rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-western-600 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-western-300"
-        >
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-western-600/10 text-western-600 dark:bg-western-300/10 dark:text-western-300">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden
-            >
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 8v4" />
-              <path d="M12 16h.01" />
-            </svg>
-          </div>
-          <h2 className="mt-3 text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-            GitHub Issues
-          </h2>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-            Best for bugs and feature ideas you want tracked in the open.
-          </p>
-          <p className="mt-2 text-sm font-medium text-western-600 group-hover:underline dark:text-western-300">
-            Open an issue
-          </p>
-        </a>
       </div>
 
       {/* ----------------------------------------------------------- Details */}
