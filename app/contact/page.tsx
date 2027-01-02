@@ -16,9 +16,8 @@ export default function ContactPage() {
         Contact
       </h1>
       <p className="mt-3 text-base leading-7 text-zinc-600 dark:text-zinc-300">
-        Questions, bug reports, course requests or removals: WesternScope is
-        run by a Western student, and every message is read personally. The
-        fastest way to reach us is by email.
+        Questions, bug reports, course requests or removals: we read every
+        message. The fastest way to reach us is by email.
       </p>
 
       {/* ---------------------------------------------------------- Methods */}
@@ -97,8 +96,7 @@ export default function ContactPage() {
             Response time
           </h2>
           <p className="mt-2">
-            This is a student-run project, so replies usually land within a few
-            days. Thanks for your patience, and for helping make WesternScope
+            Replies usually land within a few days. Thanks for your patience, and for helping make WesternScope
             better for everyone.
           </p>
         </section>

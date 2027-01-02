@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 // Keep this page in step with what the code actually stores. If you add a
 // table, cookie, tracker or third-party service, update it and the date.
-const UPDATED = "December 9, 2026";
+const UPDATED = "January 2, 2027";
 
 const link =
   "font-medium text-western-600 hover:underline dark:text-western-300";
@@ -32,8 +32,7 @@ export default function PrivacyPage() {
         <section>
           <p>
             WesternScope (westernscope.com) is a course review site for Western
-            University, run by one Western student as an independent project.
-            This page explains what we collect, why, and what you can do about
+            University. This page explains what we collect, why, and what you can do about
             it. The short version: we keep only what&rsquo;s needed to run your
             account and show reviews, your reviews are shown under a random
             username instead of your real name, we don&rsquo;t run ads or

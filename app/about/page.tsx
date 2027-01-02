@@ -26,8 +26,7 @@ export default function AboutPage() {
             exists so Western University students can read honest, anonymous
             notes from other students before they enrol in a class: what the
             workload was actually like, whether the prof made it click, how much
-            the final mattered. It is built and maintained by a Western student
-            in their spare time.
+            the final mattered.
           </p>
         </section>
 
