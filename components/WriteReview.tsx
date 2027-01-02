@@ -1,0 +1,77 @@
+"use client";
+
+import Link from "next/link";
+import { useId, useState } from "react";
+import { ReviewForm } from "./ReviewForm";
+
+const buttonClass =
+  "inline-flex shrink-0 items-center rounded-lg px-4 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-western-600 focus-visible:ring-offset-2";
+const primaryClass = `${buttonClass} bg-western-600 text-white shadow-sm hover:bg-western-700`;
+
+/**
+ * The "Reviews" heading with a "Write a review" button that opens the form
+ * right below it, so nobody has to scroll past every review to add their own.
+ */
+export function WriteReview({
+  courseId,
+  courseSlug,
+  signedIn,
+  startOpen = false,
+}: {
+  courseId: string;
+  courseSlug: string;
+  signedIn: boolean;
+  /** Open right away (coming back from signing in to write one). */
+  startOpen?: boolean;
+}) {
+  const [open, setOpen] = useState(startOpen);
+  const panelId = useId();
+  const signInHref = `/sign-in?next=${encodeURIComponent(
+    `/courses/${courseSlug}?write=1#reviews`,
+  )}`;
+
+  return (
+    <>
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
+          Reviews
+        </h2>
+        {signedIn ? (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => setOpen((o) => !o)}
+            className={
+              open
+                ? `${buttonClass} border border-zinc-300 text-zinc-700 hover:bg-white dark:border-zinc-600 dark:text-zinc-200 dark:hover:bg-zinc-800`
+                : primaryClass
+            }
+          >
+            {open ? "Cancel" : "Write a review"}
+          </button>
+        ) : (
+          <Link href={signInHref} className={primaryClass}>
+            Write a review
+          </Link>
+        )}
+      </div>
+
+      {signedIn && (
+        // Hidden rather than removed, so closing it by accident keeps whatever
+        // was filled in.
+        <div
+          id={panelId}
+          hidden={!open}
+          className="mt-3 rounded-lg border border-western-600/40 bg-western-600/5 p-4 dark:border-western-300/40 dark:bg-western-300/5"
+        >
+          <ReviewForm
+            courseId={courseId}
+            courseSlug={courseSlug}
+            existing={null}
+          />
+        </div>
+      )}
+    </>
+  );
+}
