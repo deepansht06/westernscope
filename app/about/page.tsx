@@ -23,11 +23,11 @@ export default function AboutPage() {
           </h2>
           <p className="mt-2">
             WesternScope is a course review site for Western University. It
-            exists so Mustangs can read honest, anonymous notes from other
-            students before they enrol in a class: what the workload was
-            actually like, whether the prof made it click, how much the final
-            mattered. It is built and maintained by a Western student in their
-            spare time.
+            exists so Western University students can read honest, anonymous
+            notes from other students before they enrol in a class: what the
+            workload was actually like, whether the prof made it click, how much
+            the final mattered. It is built and maintained by a Western student
+            in their spare time.
           </p>
         </section>
 
