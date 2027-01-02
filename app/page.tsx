@@ -37,7 +37,7 @@ export default async function Home() {
         <HeroBackdrop />
         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-10 lg:grid-cols-[1.1fr_minmax(0,24rem)]">
           <div>
-            <p className="text-sm font-semibold text-western-600 dark:text-western-300">
+            <p className="text-base font-semibold text-western-600 sm:text-xl dark:text-western-300">
               Course reviews for Western University
             </p>
 
