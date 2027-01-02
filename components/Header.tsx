@@ -39,7 +39,7 @@ export function Header() {
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-6">
-          <nav className="hidden text-base font-medium text-zinc-600 sm:block">
+          <nav className="hidden text-base font-medium text-zinc-600 md:block">
             <Link href="/courses" className="hover:text-zinc-900">
               Courses
             </Link>
