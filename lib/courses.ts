@@ -231,18 +231,36 @@ export async function listCourseCodes(): Promise<string[]> {
   return codes;
 }
 
+const COURSE_SELECT =
+  "id, code, title, description, prereqs, antireqs, extra_info, campuses, faculty, credit_weight";
+
+/**
+ * The course with this code. "COMPSCI 1027A" also finds "COMPSCI 1027A/B"
+ * (they used to be two listings), so check `course.code` and redirect if it
+ * differs.
+ */
 export async function getCourseByCode(code: string): Promise<Course | null> {
   return safeRead("getCourseByCode", null, async () => {
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("courses")
-      .select(
-        "id, code, title, description, prereqs, antireqs, extra_info, campuses, faculty, credit_weight",
-      )
+      .select(COURSE_SELECT)
       .eq("code", code)
       .maybeSingle();
     if (error) throw new Error(`getCourseByCode: ${error.message}`);
-    return data;
+    if (data) return data;
+
+    if (!/^[A-Z]+ \d{4}[A-Z]$/.test(code)) return null;
+    const combined = await supabase
+      .from("courses")
+      .select(COURSE_SELECT)
+      .like("code", `${code}/%`)
+      .limit(1)
+      .maybeSingle();
+    if (combined.error) {
+      throw new Error(`getCourseByCode: ${combined.error.message}`);
+    }
+    return combined.data;
   });
 }
 

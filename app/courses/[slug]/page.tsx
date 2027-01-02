@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getCourseByCode } from "@/lib/courses";
 import { isDbDegraded } from "@/lib/db-safe";
 import { DataUnavailableBanner } from "@/components/DataUnavailableBanner";
-import { slugToCode } from "@/lib/slug";
+import { codeToSlug, slugToCode } from "@/lib/slug";
 import { SITE_NAME } from "@/lib/site";
 import { getCurrentUser } from "@/lib/auth";
 import { getMyReviewForCourse } from "@/lib/reviews";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description =
     course.description?.slice(0, 160) ??
     `Read student reviews for ${course.code} (${course.title}) at Western University on ${SITE_NAME}.`;
-  const url = `/courses/${slug}`;
+  const url = `/courses/${codeToSlug(course.code)}`;
 
   return {
     title,
@@ -86,6 +86,13 @@ export default async function CoursePage({ params, searchParams }: Props) {
       );
     }
     notFound();
+  }
+
+  // Old "1027A" links go to the combined "1027A/B" listing.
+  if (course.code !== code) {
+    permanentRedirect(
+      `/courses/${codeToSlug(course.code)}${edit === "1" ? "?edit=1" : ""}`,
+    );
   }
 
   const user = await getCurrentUser();

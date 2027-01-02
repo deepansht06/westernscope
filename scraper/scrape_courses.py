@@ -24,6 +24,8 @@ import requests
 from bs4 import BeautifulSoup, Tag
 from dotenv import load_dotenv
 
+from course_codes import fetch_existing_codes, use_existing_codes
+
 BASE = "https://www.westerncalendar.uwo.ca"
 SUBJECTS_URL = f"{BASE}/Courses.cfm?SelectedCalendar=Live&ArchiveID="
 SUBJECT_URL = f"{BASE}/Courses.cfm?Subject={{code}}&SelectedCalendar=Live&ArchiveID="
@@ -188,7 +190,9 @@ def upsert_to_supabase(courses: list[Course]) -> None:
         "Prefer": "resolution=merge-duplicates,return=minimal",
     }
 
-    rows = [asdict(c) for c in courses]
+    rows = use_existing_codes(
+        [asdict(c) for c in courses], fetch_existing_codes(url, key)
+    )
     BATCH = 500
     for start in range(0, len(rows), BATCH):
         chunk = rows[start:start + BATCH]

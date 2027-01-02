@@ -31,6 +31,8 @@ import openpyxl
 import requests
 from dotenv import load_dotenv
 
+from course_codes import fetch_existing_codes, use_existing_codes
+
 # Column order in the "courses(2)" sheet of the registrar export.
 COL_SUBJECT = 2       # COURSE CODE SUBJECT     e.g. "COMPSCI"
 COL_CATALOG = 3       # COURSE CODE CATALOG NUMBER  e.g. "1027A"
@@ -150,7 +152,9 @@ def upsert_to_supabase(courses: list[Course]) -> None:
         "Prefer": "resolution=merge-duplicates,return=minimal",
     }
 
-    rows = [asdict(c) for c in courses]
+    rows = use_existing_codes(
+        [asdict(c) for c in courses], fetch_existing_codes(url, key)
+    )
     BATCH = 500
     for start in range(0, len(rows), BATCH):
         chunk = rows[start:start + BATCH]
