@@ -3,17 +3,24 @@ import {
   summarizeReviews,
   summarizeTags,
 } from "@/lib/reviews";
+import { votesForReviews } from "@/lib/votes";
 import { formatReviewDate } from "@/lib/dates";
 import { tagLabel } from "@/lib/tags";
 import { ReviewRatings } from "@/components/ReviewRatings";
 import { Avatar } from "@/components/Avatar";
+import { ReviewVoteButtons } from "@/components/ReviewVoteButtons";
 import { ReportReviewButton } from "@/components/ReportReviewButton";
 
 export async function ReviewList({
   courseId,
+  courseSlug,
+  viewerId,
   excludeReviewId,
 }: {
   courseId: string;
+  courseSlug: string;
+  /** The signed-in user's id from the verified session, or null. */
+  viewerId: string | null;
   /** The viewer's own review, shown separately with edit controls. */
   excludeReviewId?: string;
 }) {
@@ -34,6 +41,10 @@ export async function ReviewList({
   const visible = excludeReviewId
     ? reviews.filter((r) => r.id !== excludeReviewId)
     : reviews;
+  const votes = await votesForReviews(
+    visible.map((r) => r.id),
+    viewerId,
+  );
 
   return (
     <div className="space-y-4">
@@ -116,6 +127,15 @@ export async function ReviewList({
                   </span>
                 ))}
               </div>
+            )}
+            {votes && (
+              <ReviewVoteButtons
+                reviewId={r.id}
+                votes={votes.get(r.id)!}
+                signInHref={
+                  viewerId ? undefined : `/sign-in?next=/courses/${courseSlug}`
+                }
+              />
             )}
           </li>
         ))}

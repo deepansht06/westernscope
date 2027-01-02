@@ -4,9 +4,11 @@ import { useState, type ReactNode } from "react";
 import { ReviewForm } from "./ReviewForm";
 import { ReviewActionsMenu } from "./ReviewActionsMenu";
 import { ReviewRatings } from "./ReviewRatings";
+import { ReviewVoteButtons } from "./ReviewVoteButtons";
 import { formatReviewDate } from "@/lib/dates";
 import { tagLabel } from "@/lib/tags";
 import type { Review } from "@/lib/reviews";
+import type { ReviewVotes } from "@/lib/votes";
 
 type Props = {
   review: Review;
@@ -19,6 +21,8 @@ type Props = {
   identity?: ReactNode;
   /** Your username, shown under "Your review". */
   postedAs?: string;
+  /** How others voted on it; left out if votes can't be read. */
+  votes?: ReviewVotes;
 };
 
 export function AuthorReviewSection({
@@ -29,6 +33,7 @@ export function AuthorReviewSection({
   startEditing = false,
   identity,
   postedAs,
+  votes,
 }: Props) {
   const [editing, setEditing] = useState(startEditing);
 
@@ -114,6 +119,10 @@ export function AuthorReviewSection({
             </span>
           ))}
         </div>
+      )}
+
+      {votes && (
+        <ReviewVoteButtons reviewId={review.id} votes={votes} readOnly />
       )}
     </div>
   );

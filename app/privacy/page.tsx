@@ -76,6 +76,12 @@ export default function PrivacyPage() {
               and when it was last used, so we can skip the code next time.
             </li>
             <li>
+              <strong>Likes and dislikes.</strong> If you like or dislike a
+              review, we save your vote with your account so it counts once and
+              you can change it. Other people see only the totals, never who
+              voted.
+            </li>
+            <li>
               <strong>Reports.</strong> If you flag a review, we&rsquo;re emailed
               that review, the reason you picked and anything you add. You
               don&rsquo;t need an account, and we don&rsquo;t record who sent
