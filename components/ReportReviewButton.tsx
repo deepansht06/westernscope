@@ -50,7 +50,11 @@ export function ReportReviewButton({ reviewId }: { reviewId: string }) {
         onCancel={(e) => {
           if (pending) e.preventDefault();
         }}
-        className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-2xl border border-zinc-200 bg-white p-6 text-left shadow-2xl backdrop:bg-black/40 dark:border-zinc-700 dark:bg-zinc-900"
+        className={`m-auto rounded-2xl border border-zinc-200 bg-white text-left shadow-2xl backdrop:bg-black/40 dark:border-zinc-700 dark:bg-zinc-900 ${
+          sent
+            ? "w-fit max-w-[calc(100vw-2rem)] p-5"
+            : "w-[min(26rem,calc(100vw-2rem))] p-6"
+        }`}
       >
         {sent ? (
           <div role="status">
@@ -60,11 +64,10 @@ export function ReportReviewButton({ reviewId }: { reviewId: string }) {
             >
               Thanks for the report
             </h2>
-            <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
-              We&apos;ll read the review and take it down if it shouldn&apos;t
-              be here.
+            <p className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+              We&apos;ll read it and take it down if needed.
             </p>
-            <div className="mt-6 flex justify-end">
+            <div className="mt-4 flex justify-end">
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
