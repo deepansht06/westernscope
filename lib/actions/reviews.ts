@@ -95,7 +95,7 @@ export async function submitReview(
   if (hasBlockedLanguage(text)) {
     return {
       error:
-        "Slurs and strong swearing aren't allowed. Take that part out and post it again.",
+        "Slurs, strong swearing and sexual content aren't allowed. Take that part out and post it again.",
     };
   }
 

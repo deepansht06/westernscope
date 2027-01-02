@@ -1,13 +1,15 @@
 import "server-only";
 
 /**
- * Blocks slurs, strong swearing and "kill yourself" in reviews, including the
- * usual ways around a filter: n1gga, f*ck, s h i t, fuuuck.
+ * Blocks slurs, strong swearing, crude sexual words and "kill yourself" in
+ * reviews, including the usual ways around a filter: n1gga, f*ck, s h i t,
+ * fuuuck.
  *
  * Patterns match whole words with known endings, never loose substrings.
  * Names like Ishita, Harshit and Scunthorpe, and words like Nigeria, snigger
  * and retardant, have to pass. Mild words ("sucks", "crap", "damn", "hell",
- * "ass") are allowed on purpose: a blunt review is still a useful one.
+ * "ass") are allowed on purpose: a blunt review is still a useful one. So are
+ * the words courses themselves use ("sexuality", "pornography", "penis").
  */
 
 /** Each letter may repeat ("shiiit"), and an optional one stays optional. */
@@ -41,6 +43,16 @@ const BLOCKED: RegExp[] = [
   "assholes?",
   "(?:dickhead|dicks|cocksucker|blowjob|twat|whore|slut|slutty|puss(?:y|ies))s?",
   "(?:is|was|being|such) a dick",
+  // Crude sexual words
+  "porn(?:o|os|hub|star|stars|s)?",
+  "pr0n",
+  "(?:xvideos|xhamster|onlyfans|hentai|milfs?|dildos?|boobs?|boobies|titt(?:y|ies)|tits|horny|jizz|cumshots?|gooning)",
+  "(?:blow|hand|rim) ?jobs?",
+  "(?:jerk|jack|wank)(?:s|ed|ing)? off",
+  "(?:send|show) (?:me )?(?:your |ur )?nudes",
+  "(?:my|your|ur|his|big|small|tiny) (?:dick|cock|penis)",
+  "(?:suck|lick|eat|kiss) (?:my|these|deez) (?:balls|nuts|ass)",
+  "deez nut[sz]",
   // Telling someone to harm themselves
   "kys",
   "kill (?:your|ur) ?self",
@@ -54,7 +66,7 @@ const BLOCKED: RegExp[] = [
 
 /** Words people half-hide with asterisks: each * stands for one letter. */
 const OFTEN_MASKED =
-  "fuck fucks fucked fucker fucking shit shitty bitch bitches cunt nigga niggas nigger niggers faggot retard retarded asshole".split(
+  "fuck fucks fucked fucker fucking shit shitty bitch bitches cunt nigga niggas nigger niggers faggot retard retarded asshole porn".split(
     " ",
   );
 
