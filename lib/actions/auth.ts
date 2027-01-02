@@ -1,10 +1,11 @@
 "use server";
 
-import { headers } from "next/headers";
+import { randomBytes } from "crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { SITE_URL } from "@/lib/site";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { sendCodeEmail } from "@/lib/email";
 import { passwordProblem } from "@/lib/password";
 import {
   clientIp,
@@ -36,19 +37,28 @@ export type AuthResult = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const SEND_FAILED =
+  "We couldn't send the email just now. Please try again in a few minutes.";
+
 /**
- * Origin for links in emails. Production always uses the real domain: request
- * headers (Origin / Host) can be spoofed, so they're only trusted in dev,
- * where the site runs on localhost.
+ * Supabase makes and checks signup and reset codes, but we email them
+ * ourselves (lib/email.ts). generateLink returns the code without sending.
  */
-async function siteOrigin(): Promise<string> {
-  if (process.env.NODE_ENV === "production") return SITE_URL;
-  const h = await headers();
-  const origin = h.get("origin");
-  if (origin) return origin;
-  const host = h.get("host");
-  if (host) return `http://${host}`;
-  return SITE_URL;
+async function emailSignupCode(email: string, code: string): Promise<boolean> {
+  try {
+    await sendCodeEmail({
+      to: email,
+      code,
+      subject: `${code} is your WesternScope confirmation code`,
+      intro: "Welcome! Your confirmation code is:",
+      footer:
+        "Enter it on WesternScope to finish creating your account. If you didn't sign up for WesternScope, you can ignore this email.",
+    });
+    return true;
+  } catch (err) {
+    console.error("[auth] sending signup code failed:", err);
+    return false;
+  }
 }
 
 export async function signUpWithPassword(
@@ -63,32 +73,37 @@ export async function signUpWithPassword(
   // Each signup can send an email, so cap them per visitor.
   const wait = await rateLimit([
     { name: "signup-ip", id: await clientIp(), max: 5, windowS: 3600 },
+    { name: "signup-email", id: e, max: 5, windowS: 3600 },
   ]);
   if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
 
-  const supabase = await createClient();
-  const origin = await siteOrigin();
-  const { data, error } = await supabase.auth.signUp({
+  // Creates the unconfirmed account. If one is already waiting for its code,
+  // this keeps that account (and its password) and makes a new code.
+  const { data, error } = await createAdminClient().auth.admin.generateLink({
+    type: "signup",
     email: e,
     password,
-    options: { emailRedirectTo: `${origin}/auth/callback?next=/` },
   });
-  if (error) return { error: error.message };
-
-  // Supabase obfuscates "already registered" to prevent enumeration: for an
-  // existing address it returns a user with an EMPTY identities array and no
-  // session. We surface that as a clear "already exists" message (a deliberate,
-  // user-requested tradeoff over strict anti-enumeration).
-  if (data.user && (data.user.identities?.length ?? 0) === 0) {
-    return {
-      error: "An account with this email already exists. Log in instead.",
-    };
+  if (error) {
+    // Saying so is a deliberate, user-requested tradeoff over strict
+    // anti-enumeration.
+    if (error.code === "email_exists") {
+      return {
+        error: "An account with this email already exists. Log in instead.",
+      };
+    }
+    console.error("[auth] signup failed:", error.code, error.message);
+    if (error.code === "weak_password" || error.code === "email_address_invalid") {
+      return { error: error.message };
+    }
+    return { error: "Couldn't create your account. Please try again shortly." };
   }
 
-  // With "Confirm email" enabled, a new signup has no session until the user
-  // types the emailed code (verifySignupCode) or clicks the link.
-  if (!data.session) return { ok: true, needsVerification: true };
-  return { ok: true };
+  if (!(await emailSignupCode(e, data.properties.email_otp))) {
+    return { error: SEND_FAILED };
+  }
+  // No session until the user types the emailed code (verifySignupCode).
+  return { ok: true, needsVerification: true };
 }
 
 /**
@@ -144,20 +159,34 @@ export async function resendSignupCode(email: string): Promise<AuthResult> {
   ]);
   if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
 
-  const supabase = await createClient();
-  const origin = await siteOrigin();
-  const { error } = await supabase.auth.resend({
+  // Only an existing, unconfirmed account gets a code. Anything else answers
+  // the same way without sending, so this reveals nothing.
+  const admin = createAdminClient();
+  const { data: profile, error: lookupError } = await admin
+    .from("profiles")
+    .select("id")
+    .eq("email", e)
+    .limit(1)
+    .maybeSingle();
+  if (lookupError) {
+    console.error("[auth] resend lookup failed:", lookupError.message);
+    return { error: SEND_FAILED };
+  }
+  if (!profile) return { ok: true };
+
+  const { data, error } = await admin.auth.admin.generateLink({
     type: "signup",
     email: e,
-    options: { emailRedirectTo: `${origin}/auth/callback?next=/` },
+    // Required by the API but ignored: the account exists and keeps its own.
+    password: randomBytes(24).toString("base64url") + "aA1!",
   });
   if (error) {
-    // Supabase's own per-address cooldown (about a minute).
-    if (error.status === 429 || /seconds|rate/i.test(error.message)) {
-      return { error: "Please wait a minute before asking for another code." };
-    }
+    if (error.code === "email_exists") return { ok: true };
     console.error("[auth] resend signup code failed:", error.message);
-    return { error: "Couldn't send a new code. Try again shortly." };
+    return { error: SEND_FAILED };
+  }
+  if (!(await emailSignupCode(e, data.properties.email_otp))) {
+    return { error: SEND_FAILED };
   }
   return { ok: true };
 }
@@ -174,16 +203,32 @@ export async function requestPasswordReset(email: string): Promise<AuthResult> {
   ]);
   if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
 
-  const supabase = await createClient();
-  const origin = await siteOrigin();
-  // The "Reset Password" email template shows a one-time code ({{ .Token }}),
-  // which the user types into /forgot-password. A code still works when the
-  // email lands in spam (Gmail disables links there) or is opened on another
-  // device. redirectTo is kept so any older link-style emails still work.
-  await supabase.auth.resetPasswordForEmail(e, {
-    redirectTo: `${origin}/auth/callback?next=/reset-password`,
+  // A code rather than a link: it still works when the email lands in spam
+  // (Gmail disables links there) or is opened on another device.
+  const { data, error } = await createAdminClient().auth.admin.generateLink({
+    type: "recovery",
+    email: e,
   });
-  // Always report success - never reveal whether the address is registered.
+  if (error) {
+    // Never reveal that the address isn't registered.
+    if (error.code === "user_not_found") return { ok: true };
+    console.error("[auth] reset code failed:", error.code, error.message);
+    return { error: SEND_FAILED };
+  }
+  const code = data.properties.email_otp;
+  try {
+    await sendCodeEmail({
+      to: e,
+      code,
+      subject: `${code} is your WesternScope password reset code`,
+      intro: "Your password reset code is:",
+      footer:
+        "Enter it on WesternScope to choose a new password. If you didn't ask for this, you can ignore this email.",
+    });
+  } catch (err) {
+    console.error("[auth] sending reset code failed:", err);
+    return { error: SEND_FAILED };
+  }
   return { ok: true };
 }
 

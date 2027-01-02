@@ -1,0 +1,41 @@
+import "server-only";
+
+/**
+ * Every code WesternScope emails (signup, login, password reset) goes through
+ * here, so there is one sender to set up: RESEND_API_KEY. Supabase's own
+ * mailer is not used; it has separate SMTP settings in the dashboard.
+ */
+export async function sendCodeEmail(opts: {
+  to: string;
+  code: string;
+  subject: string;
+  intro: string;
+  footer: string;
+}): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) throw new Error("RESEND_API_KEY is not set");
+
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      // westernscope.com is verified in Resend (DNS in Cloudflare).
+      from: "WesternScope <noreply@westernscope.com>",
+      to: [opts.to],
+      subject: opts.subject,
+      html: `
+        <div style="font-family:Arial,Helvetica,sans-serif;max-width:440px;margin:0 auto;padding:24px">
+          <p style="font-size:18px;font-weight:700;color:#4f2683;margin:0 0 16px">WesternScope</p>
+          <p style="font-size:15px;color:#27272a;margin:0 0 8px">${opts.intro}</p>
+          <p style="font-size:34px;font-weight:800;letter-spacing:6px;color:#4f2683;margin:8px 0 16px">${opts.code}</p>
+          <p style="font-size:13px;color:#71717a;margin:0">${opts.footer}</p>
+        </div>`,
+    }),
+  });
+  if (!res.ok) {
+    throw new Error(`Resend send failed (${res.status}): ${await res.text()}`);
+  }
+}

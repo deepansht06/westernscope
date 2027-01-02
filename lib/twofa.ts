@@ -9,6 +9,7 @@ import {
 import { cookies, headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { sendCodeEmail } from "@/lib/email";
 
 /**
  * Emailed two-factor auth with "remember this device".
@@ -117,38 +118,6 @@ function deviceLabel(ua: string | null): string {
 }
 
 // --------------------------------------------------------------------------
-// email
-// --------------------------------------------------------------------------
-async function sendCodeEmail(email: string, code: string): Promise<void> {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) throw new Error("RESEND_API_KEY is not set");
-
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      // westernscope.com is verified in Resend (DNS in Cloudflare).
-      from: "WesternScope <noreply@westernscope.com>",
-      to: [email],
-      subject: `${code} is your WesternScope verification code`,
-      html: `
-        <div style="font-family:Arial,Helvetica,sans-serif;max-width:440px;margin:0 auto;padding:24px">
-          <p style="font-size:18px;font-weight:700;color:#4f2683;margin:0 0 16px">WesternScope</p>
-          <p style="font-size:15px;color:#27272a;margin:0 0 8px">Your verification code is:</p>
-          <p style="font-size:34px;font-weight:800;letter-spacing:6px;color:#4f2683;margin:8px 0 16px">${code}</p>
-          <p style="font-size:13px;color:#71717a;margin:0">It expires in ${CODE_TTL_MIN} minutes. If you didn't try to sign in, you can ignore this email.</p>
-        </div>`,
-    }),
-  });
-  if (!res.ok) {
-    throw new Error(`Resend send failed (${res.status}): ${await res.text()}`);
-  }
-}
-
-// --------------------------------------------------------------------------
 // OTP lifecycle
 // --------------------------------------------------------------------------
 /** Minimum gap between two emailed codes for the same user. */
@@ -203,7 +172,13 @@ export async function issueLoginCode(
   });
   if (error) throw new Error(`issueLoginCode: ${error.message}`);
 
-  await sendCodeEmail(email, code);
+  await sendCodeEmail({
+    to: email,
+    code,
+    subject: `${code} is your WesternScope verification code`,
+    intro: "Your verification code is:",
+    footer: `It expires in ${CODE_TTL_MIN} minutes. If you didn't try to sign in, you can ignore this email.`,
+  });
   return { sent: true };
 }
 
