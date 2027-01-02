@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { SearchInput } from "@/components/SearchInput";
 import { AuthCard } from "@/components/AuthCard";
+import { Avatar } from "@/components/Avatar";
 import { countCourses } from "@/lib/courses";
 import { countReviews } from "@/lib/reviews";
 import { getCurrentUser } from "@/lib/auth";
+import { getMyIdentity, type Identity } from "@/lib/profile";
 import { isDbDegraded } from "@/lib/db-safe";
 import { DataUnavailableBanner } from "@/components/DataUnavailableBanner";
 
@@ -13,6 +15,8 @@ export default async function Home() {
     countReviews(),
     getCurrentUser(),
   ]);
+
+  const me = user ? await getMyIdentity(user.id) : null;
 
   const degraded = isDbDegraded();
 
@@ -92,7 +96,7 @@ export default async function Home() {
           </div>
 
           <div className="lg:justify-self-end">
-            {user ? <HeroUserPanel email={user.email} /> : <AuthCard />}
+            {user ? <HeroUserPanel me={me} /> : <AuthCard />}
           </div>
         </div>
       </section>
@@ -114,16 +118,18 @@ function HeroBackdrop() {
   );
 }
 
-function HeroUserPanel({ email }: { email: string | undefined }) {
+function HeroUserPanel({ me }: { me: Identity | null }) {
   return (
     <div className="w-full rounded-2xl border border-black/5 bg-white p-8 shadow-2xl shadow-black/20 sm:w-96">
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-western-600 text-2xl font-bold text-white">
-        {(email?.[0] ?? "?").toUpperCase()}
-      </div>
+      <Avatar avatar={me?.avatar} size={64} />
       <p className="mt-5 text-3xl font-bold tracking-tight text-zinc-900">
         Welcome back 👋
       </p>
-      <p className="mt-1.5 truncate text-base text-zinc-500">{email}</p>
+      {me && (
+        <p className="mt-1.5 break-words text-base font-medium text-zinc-600">
+          {me.username}
+        </p>
+      )}
       <p className="mt-5 text-base leading-relaxed text-zinc-600">
         Took a course this term? Your review helps the next student pick
         theirs.
