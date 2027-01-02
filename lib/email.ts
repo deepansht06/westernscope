@@ -1,5 +1,8 @@
 import "server-only";
 
+/** Waits before retrying a send that hit Resend's per-second limit. */
+const RETRY_DELAYS_MS = [700, 1500];
+
 /**
  * Every code WesternScope emails (signup, login, password reset) goes through
  * here, so there is one sender to set up: RESEND_API_KEY. Supabase's own
@@ -15,7 +18,7 @@ export async function sendCodeEmail(opts: {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new Error("RESEND_API_KEY is not set");
 
-  const res = await fetch("https://api.resend.com/emails", {
+  const request = {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -34,8 +37,20 @@ export async function sendCodeEmail(opts: {
           <p style="font-size:13px;color:#71717a;margin:0">${opts.footer}</p>
         </div>`,
     }),
-  });
-  if (!res.ok) {
-    throw new Error(`Resend send failed (${res.status}): ${await res.text()}`);
+  };
+
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch("https://api.resend.com/emails", request);
+    if (res.ok) return;
+    const body = await res.text();
+    // A burst of signups can pass the per-second limit, which clears almost
+    // at once. Resend also answers 429 when the daily or monthly quota is
+    // used up; retrying can't fix that.
+    const burst = res.status === 429 && body.includes("rate_limit_exceeded");
+    if (!burst || attempt >= RETRY_DELAYS_MS.length) {
+      throw new Error(`Resend send failed (${res.status}): ${body}`);
+    }
+    const jitter = Math.random() * 500;
+    await new Promise((r) => setTimeout(r, RETRY_DELAYS_MS[attempt] + jitter));
   }
 }
