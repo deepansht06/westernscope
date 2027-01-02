@@ -60,5 +60,4 @@ scraper/*.html
 /docs/
 
 # written by `next dev` for AI coding tools; keep it out of the repo
-/AGENTS.md
-/CLAUDE.md
+/[AC]*.md
