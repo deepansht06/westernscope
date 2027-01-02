@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { twoFactorOk } from "@/lib/twofa";
 import { isReviewTag } from "@/lib/tags";
+import { isReviewTooLong, MAX_REVIEW_WORDS } from "@/lib/review-text";
 import { rateLimit, tooManyAttempts } from "@/lib/rate-limit";
 
 /*
@@ -60,7 +61,10 @@ export async function submitReview(
   if (wait) return { error: tooManyAttempts(wait) };
 
   const rawText = formData.get("text");
-  const text = (typeof rawText === "string" ? rawText : "").trim();
+  // Browsers submit line breaks as \r\n; store and count them as one character.
+  const text = (typeof rawText === "string" ? rawText : "")
+    .replace(/\r\n/g, "\n")
+    .trim();
   const liked = parseRating(formData.get("liked"));
   const useful = parseRating(formData.get("useful"));
   const difficulty = parseRating(formData.get("difficulty"));
@@ -82,8 +86,10 @@ export async function submitReview(
   ) {
     return { error: "Add at least a rating, a tag, or some text." };
   }
-  if (text.length > 2000) {
-    return { error: "Review is too long (max 2000 characters)." };
+  if (isReviewTooLong(text)) {
+    return {
+      error: `Review is too long. Keep it to ${MAX_REVIEW_WORDS} words or less.`,
+    };
   }
 
   const { error } = await createAdminClient().from("reviews").upsert(

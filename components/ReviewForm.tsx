@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useState } from "react";
 import { submitReview, type ReviewFormState } from "@/lib/actions/reviews";
 import { REVIEW_TAGS } from "@/lib/tags";
+import { isReviewTooLong, reviewLengthNote } from "@/lib/review-text";
 
 type Existing = {
   text: string | null;
@@ -30,6 +31,11 @@ export function ReviewForm({ courseId, courseSlug, existing, onSaved }: Props) {
     ReviewFormState | undefined,
     FormData
   >(submitReview, undefined);
+
+  // Held in state (not defaultValue) so a failed save never clears the text.
+  const [text, setText] = useState(existing?.text ?? "");
+  const tooLong = isReviewTooLong(text);
+  const lengthNote = reviewLengthNote(text);
 
   useEffect(() => {
     if (state?.ok && onSaved) onSaved();
@@ -79,21 +85,33 @@ export function ReviewForm({ courseId, courseSlug, existing, onSaved }: Props) {
         <textarea
           id="review-text"
           name="text"
-          rows={5}
-          maxLength={2000}
-          defaultValue={existing?.text ?? ""}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          aria-invalid={tooLong}
+          aria-describedby="review-text-help"
           placeholder="What did you think? Workload, profs, what helped you do well…"
-          className="block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-western-600 focus:outline-none focus:ring-1 focus:ring-western-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500"
+          className="block h-32 w-full resize-none overflow-y-auto rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-western-600 focus:outline-none focus:ring-1 focus:ring-western-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500"
         />
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-          Reviews are shown anonymously. Your name and email are never displayed.
-        </p>
+        <div className="mt-1 flex items-start justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+          <p id="review-text-help">
+            Reviews are shown anonymously. Your name and email are never
+            displayed.
+          </p>
+          <p
+            aria-live="polite"
+            className={`shrink-0 tabular-nums ${
+              tooLong ? "font-semibold text-red-600 dark:text-red-400" : ""
+            }`}
+          >
+            {lengthNote}
+          </p>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          disabled={pending}
+          disabled={pending || tooLong}
           className="inline-flex items-center rounded-lg bg-western-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-western-700 disabled:opacity-50"
         >
           {pending ? "Saving…" : existing ? "Update review" : "Post review"}
