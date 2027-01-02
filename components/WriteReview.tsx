@@ -5,8 +5,8 @@ import { useId, useState } from "react";
 import { ReviewForm } from "./ReviewForm";
 
 const buttonClass =
-  "inline-flex shrink-0 items-center rounded-lg px-4 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-western-600 focus-visible:ring-offset-2";
-const primaryClass = `${buttonClass} bg-western-600 text-white shadow-sm hover:bg-western-700`;
+  "inline-flex h-12 shrink-0 items-center gap-2 rounded-xl px-6 text-base font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-western-600 focus-visible:ring-offset-2";
+const primaryClass = `${buttonClass} bg-western-600 text-white shadow-md hover:bg-western-700`;
 
 /**
  * The "Reviews" heading with a "Write a review" button that opens the form
@@ -48,10 +48,18 @@ export function WriteReview({
                 : primaryClass
             }
           >
-            {open ? "Cancel" : "Write a review"}
+            {open ? (
+              "Cancel"
+            ) : (
+              <>
+                <PencilIcon />
+                Write a review
+              </>
+            )}
           </button>
         ) : (
           <Link href={signInHref} className={primaryClass}>
+            <PencilIcon />
             Write a review
           </Link>
         )}
@@ -73,5 +81,23 @@ export function WriteReview({
         </div>
       )}
     </>
+  );
+}
+
+function PencilIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-5 w-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </svg>
   );
 }
