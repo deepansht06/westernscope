@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import { safeRead } from "@/lib/db-safe";
+import { subjectForAbbreviation, subjectForCode } from "@/lib/subjects";
 
 export type Course = {
   id: string;
@@ -98,40 +99,55 @@ function searchTerms(q: string | undefined): string[] {
 }
 
 /**
- * A course-code search such as "se3310", "SE 3310" or "compsci1027a", as the
- * LIKE prefix the stored code ("SE 3310A") starts with: "se 3310".
- * Anchored at the start so "se 3310" does not also match "MSE 3310A".
+ * A course-code search: "se3310", "CS 1027", "compsci1027a", "1027A/B" with a
+ * subject, or a spelled-out one ("computer science 1027").
  */
-const CODE_QUERY = /^([\p{L}]+)\s*(\d{3,4})([a-z])?$/u;
+const CODE_QUERY = /^(\p{L}+(?:\s+\p{L}+)?)\s*(\d{3,4})([a-z])?(?:\/[a-z])?$/u;
 
-function codePrefix(q: string | undefined): string | null {
-  if (!q) return null;
-  const m = q.trim().toLowerCase().match(CODE_QUERY);
-  return m ? `${m[1]} ${m[2]}${m[3] ?? ""}` : null;
+/**
+ * The LIKE prefixes to try for a code search, best first. Stored codes look
+ * like "SE 3310A" or "COMPSCI 1027A/B". Anchored at the start so "se 3310"
+ * does not also match "MSE 3310A". The last one drops the term letter, so
+ * "cs 1027b" still finds COMPSCI 1027A/B.
+ */
+function codePrefixes(q: string | undefined): string[] {
+  const m = q?.trim().toLowerCase().match(CODE_QUERY);
+  if (!m) return [];
+  const base = `${subjectForCode(m[1])} ${m[2]}`;
+  return m[3] ? [`${base}${m[3]}`, base] : [base];
 }
 
 /**
  * One page of courses matching the filters, plus the total number of matches.
- * A course code ("se3310", "compsci 1027") matches the start of the code;
- * anything else needs every term to appear in the code, title or description,
- * so "data structures" works too. Throws on database errors.
+ * A course code ("se3310", "cs 1027") matches the start of the code; anything
+ * else needs every term to appear in the code, title or description, so "data
+ * structures" works too, and "cs" means COMPSCI courses. Throws on database
+ * errors.
  */
 export async function queryCourses(
   opts: SearchCoursesOptions,
 ): Promise<CoursePage> {
-  const prefix = codePrefix(opts.q);
-  if (prefix) {
-    const page = await runCourseQuery(opts, prefix);
-    // "software 3310" is code-shaped but no subject is called that: fall
-    // back to the term search, which finds it by title.
+  for (const prefix of codePrefixes(opts.q)) {
+    const page = await runCourseQuery(opts, { prefix });
     if (page.total > 0) return page;
   }
-  return runCourseQuery(opts, null);
+  // "software 3310" is code-shaped but no subject is called that: fall back
+  // to the term search, which finds it by title.
+  const terms = searchTerms(opts.q);
+  if (terms.some(subjectForAbbreviation)) {
+    const page = await runCourseQuery(opts, { terms, abbreviations: true });
+    if (page.total > 0) return page;
+  }
+  return runCourseQuery(opts, { terms });
 }
+
+type CourseMatch =
+  | { prefix: string }
+  | { terms: string[]; abbreviations?: boolean };
 
 async function runCourseQuery(
   opts: SearchCoursesOptions,
-  codePrefixMatch: string | null,
+  match: CourseMatch,
 ): Promise<CoursePage> {
   const supabase = await createClient();
   const offset = Math.max(0, Math.floor(opts.offset ?? 0));
@@ -141,11 +157,16 @@ async function runCourseQuery(
     .from("course_stats")
     .select(STATS_SELECT, { count: "exact" });
 
-  if (codePrefixMatch) {
-    // Only letters, digits and one space can reach here (see CODE_QUERY).
-    query = query.ilike("code", `${codePrefixMatch}%`);
+  if ("prefix" in match) {
+    // Only letters, digits and spaces can reach here (see CODE_QUERY).
+    query = query.ilike("code", `${match.prefix}%`);
   } else {
-    for (const term of searchTerms(opts.q)) {
+    for (const term of match.terms) {
+      const subject = match.abbreviations ? subjectForAbbreviation(term) : null;
+      if (subject) {
+        query = query.ilike("code", `${subject} %`);
+        continue;
+      }
       const v = `"%${term}%"`;
       query = query.or(`code.ilike.${v},title.ilike.${v},description.ilike.${v}`);
     }
