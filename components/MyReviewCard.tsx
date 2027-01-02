@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { codeToSlug } from "@/lib/slug";
 import type { MyReview } from "@/lib/reviews";
+import { formatReviewDate } from "@/lib/dates";
 import { tagLabel } from "@/lib/tags";
 import { ReviewRatings } from "@/components/ReviewRatings";
 import { ReviewActionsMenu } from "@/components/ReviewActionsMenu";
@@ -20,14 +21,14 @@ export function MyReviewCard({ review }: { review: MyReview }) {
           >
             {review.course.title}
           </Link>
-        </div>
-        <div className="flex shrink-0 items-center gap-1">
           <time
-            className="text-xs text-zinc-500 dark:text-zinc-400"
+            className="mt-0.5 block text-xs text-zinc-500 dark:text-zinc-400"
             dateTime={review.created_at}
           >
-            {new Date(review.created_at).toLocaleDateString("en-CA")}
+            {formatReviewDate(review.created_at)}
           </time>
+        </div>
+        <div className="shrink-0">
           <ReviewActionsMenu
             courseId={review.course_id}
             courseSlug={slug}

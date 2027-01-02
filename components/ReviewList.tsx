@@ -3,6 +3,7 @@ import {
   summarizeReviews,
   summarizeTags,
 } from "@/lib/reviews";
+import { formatReviewDate } from "@/lib/dates";
 import { tagLabel } from "@/lib/tags";
 import { ReviewRatings } from "@/components/ReviewRatings";
 import { Avatar } from "@/components/Avatar";
@@ -86,7 +87,7 @@ export async function ReviewList({
                   className="text-xs text-zinc-500 dark:text-zinc-400"
                   dateTime={r.created_at}
                 >
-                  {new Date(r.created_at).toLocaleDateString("en-CA")}
+                  {formatReviewDate(r.created_at)}
                 </time>
               </div>
             </div>

@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { ReviewForm } from "./ReviewForm";
 import { ReviewActionsMenu } from "./ReviewActionsMenu";
 import { ReviewRatings } from "./ReviewRatings";
+import { formatReviewDate } from "@/lib/dates";
 import { tagLabel } from "@/lib/tags";
 import type { Review } from "@/lib/reviews";
 
@@ -70,15 +71,15 @@ export function AuthorReviewSection({
                 Posted as <span className="font-semibold">{postedAs}</span>
               </p>
             )}
+            <time
+              className="mt-0.5 block text-xs text-zinc-500 dark:text-zinc-400"
+              dateTime={review.updated_at}
+            >
+              {formatReviewDate(review.updated_at)}
+            </time>
           </div>
         </div>
-        <div className="flex items-center gap-1">
-          <time
-            className="text-xs text-zinc-500 dark:text-zinc-400"
-            dateTime={review.updated_at}
-          >
-            {new Date(review.updated_at).toLocaleDateString("en-CA")}
-          </time>
+        <div className="shrink-0">
           <ReviewActionsMenu
             courseId={courseId}
             courseSlug={courseSlug}
