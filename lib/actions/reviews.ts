@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { twoFactorOk } from "@/lib/twofa";
 import { isReviewTag } from "@/lib/tags";
+import { hasBlockedLanguage } from "@/lib/language-filter";
 import { isReviewTooLong, MAX_REVIEW_WORDS } from "@/lib/review-text";
 import { rateLimit, tooManyAttempts } from "@/lib/rate-limit";
 
@@ -89,6 +90,12 @@ export async function submitReview(
   if (isReviewTooLong(text)) {
     return {
       error: `Review is too long. Keep it to ${MAX_REVIEW_WORDS} words or less.`,
+    };
+  }
+  if (hasBlockedLanguage(text)) {
+    return {
+      error:
+        "Slurs and strong swearing aren't allowed. Take that part out and post it again.",
     };
   }
 
