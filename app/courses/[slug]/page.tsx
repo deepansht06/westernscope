@@ -195,7 +195,7 @@ export default async function CoursePage({ params, searchParams }: Props) {
       <section id="reviews" className="mt-12 scroll-mt-36 sm:scroll-mt-24">
         {myReview ? (
           <>
-            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
               Reviews
             </h2>
             <div id="your-review" className="mt-3 scroll-mt-36 sm:scroll-mt-24">

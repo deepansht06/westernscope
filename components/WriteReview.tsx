@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 import { ReviewForm } from "./ReviewForm";
 
 const buttonClass =
-  "inline-flex h-12 shrink-0 items-center gap-2 rounded-xl px-6 text-base font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-western-600 focus-visible:ring-offset-2";
+  "inline-flex h-12 shrink-0 items-center gap-2 rounded-xl px-4 sm:px-6 text-base font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-western-600 focus-visible:ring-offset-2";
 const primaryClass = `${buttonClass} bg-western-600 text-white shadow-md hover:bg-western-700`;
 
 /**
@@ -32,8 +32,8 @@ export function WriteReview({
 
   return (
     <>
-      <div className="flex items-center justify-between gap-4">
-        <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
           Reviews
         </h2>
         {signedIn ? (
