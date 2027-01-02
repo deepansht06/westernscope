@@ -35,6 +35,12 @@ export type AuthResult = {
   retryInS?: number;
 };
 
+/*
+ * The "-ip" limits below are deliberately loose: many students can share one
+ * address on campus or residence Wi-Fi. The tight limits are per email and
+ * per account, which is what stops password and code guessing.
+ */
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const SEND_FAILED =
@@ -72,7 +78,7 @@ export async function signUpWithPassword(
 
   // Each signup can send an email, so cap them per visitor.
   const wait = await rateLimit([
-    { name: "signup-ip", id: await clientIp(), max: 5, windowS: 3600 },
+    { name: "signup-ip", id: await clientIp(), max: 30, windowS: 3600 },
     { name: "signup-email", id: e, max: 5, windowS: 3600 },
   ]);
   if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
@@ -124,7 +130,7 @@ export async function verifySignupCode(
 
   // Stops guessing signup codes.
   const wait = await rateLimit([
-    { name: "signupcode-ip", id: await clientIp(), max: 20, windowS: 900 },
+    { name: "signupcode-ip", id: await clientIp(), max: 100, windowS: 900 },
     { name: "signupcode-email", id: e, max: 10, windowS: 900 },
   ]);
   if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
@@ -154,7 +160,7 @@ export async function resendSignupCode(email: string): Promise<AuthResult> {
 
   // Same limits whether or not the address has an account.
   const wait = await rateLimit([
-    { name: "signupresend-ip", id: await clientIp(), max: 5, windowS: 3600 },
+    { name: "signupresend-ip", id: await clientIp(), max: 20, windowS: 3600 },
     { name: "signupresend-email", id: e, max: 3, windowS: 3600 },
   ]);
   if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
@@ -198,7 +204,7 @@ export async function requestPasswordReset(email: string): Promise<AuthResult> {
   // Same limits whether or not the address has an account, so this reveals
   // nothing about who's registered.
   const wait = await rateLimit([
-    { name: "reset-ip", id: await clientIp(), max: 5, windowS: 3600 },
+    { name: "reset-ip", id: await clientIp(), max: 20, windowS: 3600 },
     { name: "reset-email", id: e, max: 3, windowS: 3600 },
   ]);
   if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
@@ -250,7 +256,7 @@ export async function verifyResetCode(
 
   // Stops guessing reset codes.
   const wait = await rateLimit([
-    { name: "resetcode-ip", id: await clientIp(), max: 20, windowS: 900 },
+    { name: "resetcode-ip", id: await clientIp(), max: 100, windowS: 900 },
     { name: "resetcode-email", id: e, max: 10, windowS: 900 },
   ]);
   if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
@@ -329,7 +335,7 @@ export async function signInWithPassword(
     windowS: 900,
   };
   const wait = await rateLimit([
-    { name: "login-ip", id: await clientIp(), max: 30, windowS: 900 },
+    { name: "login-ip", id: await clientIp(), max: 150, windowS: 900 },
     { ...failedForEmail, peek: true },
   ]);
   if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
@@ -387,7 +393,7 @@ export async function verifyTwoFactor(
   // Each code also locks after 5 wrong tries (lib/twofa.ts); this caps
   // guessing across codes and accounts from one visitor.
   const wait = await rateLimit([
-    { name: "2fa-ip", id: await clientIp(), max: 30, windowS: 900 },
+    { name: "2fa-ip", id: await clientIp(), max: 100, windowS: 900 },
   ]);
   if (wait) return { error: tooManyAttempts(wait), retryInS: wait };
 
