@@ -87,7 +87,8 @@ export default function ContactPage() {
               My reviews
             </Link>{" "}
             page. If you believe a review is abusive, false, or shares private
-            information, email us and we will review it promptly.
+            information, use the flag on that review or email us, and we will look
+            into it promptly.
           </p>
         </section>
 

@@ -7,6 +7,7 @@ import { formatReviewDate } from "@/lib/dates";
 import { tagLabel } from "@/lib/tags";
 import { ReviewRatings } from "@/components/ReviewRatings";
 import { Avatar } from "@/components/Avatar";
+import { ReportReviewButton } from "@/components/ReportReviewButton";
 
 export async function ReviewList({
   courseId,
@@ -90,6 +91,7 @@ export async function ReviewList({
                   {formatReviewDate(r.created_at)}
                 </time>
               </div>
+              <ReportReviewButton reviewId={r.id} />
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
               <ReviewRatings

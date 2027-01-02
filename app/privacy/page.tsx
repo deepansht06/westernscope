@@ -76,6 +76,12 @@ export default function PrivacyPage() {
               and when it was last used, so we can skip the code next time.
             </li>
             <li>
+              <strong>Reports.</strong> If you flag a review, we&rsquo;re emailed
+              that review, the reason you picked and anything you add. You
+              don&rsquo;t need an account, and we don&rsquo;t record who sent
+              it.
+            </li>
+            <li>
               <strong>Basic server logs.</strong> Our hosting providers keep
               short-lived technical logs (such as IP address and browser type)
               to keep the site running and secure.
@@ -99,6 +105,7 @@ export default function PrivacyPage() {
             <li>To create your account and sign you in securely.</li>
             <li>To email you sign-in and password reset codes.</li>
             <li>To show your reviews and let you edit or delete them.</li>
+            <li>To look into reviews people report.</li>
             <li>To prevent spam, abuse and duplicate reviews.</li>
           </ul>
           <p className="mt-2">
