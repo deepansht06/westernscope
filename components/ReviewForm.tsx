@@ -55,6 +55,7 @@ export function ReviewForm({ courseId, courseSlug, existing, onSaved }: Props) {
             low={s.low}
             high={s.high}
             defaultValue={existing?.[s.name] ?? null}
+            showMissing={state?.missingRatings === true}
           />
         ))}
       </div>
@@ -117,7 +118,7 @@ export function ReviewForm({ courseId, courseSlug, existing, onSaved }: Props) {
           {pending ? "Saving…" : existing ? "Update review" : "Post review"}
         </button>
         {state?.error && (
-          <span className="text-sm text-red-600 dark:text-red-400">
+          <span role="alert" className="text-sm text-red-600 dark:text-red-400">
             {state.error}
           </span>
         )}
@@ -131,30 +132,39 @@ export function ReviewForm({ courseId, courseSlug, existing, onSaved }: Props) {
   );
 }
 
-/** 1-5 rating: five rounded, selectable rectangles. Click again to clear. */
+/** Required 1-5 rating: five rounded, selectable rectangles. */
 function Scale({
   name,
   label,
   low,
   high,
   defaultValue,
+  showMissing,
 }: {
   name: string;
   label: string;
   low: string;
   high: string;
   defaultValue: number | null;
+  /** Mark this rating if it's still empty after trying to post. */
+  showMissing: boolean;
 }) {
   const [value, setValue] = useState<number | null>(defaultValue);
+  const missing = showMissing && value === null;
 
   return (
     <fieldset>
       <legend className="mb-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
         {label}
+        {missing && (
+          <span className="ml-2 text-xs font-semibold text-red-600 dark:text-red-400">
+            Pick one
+          </span>
+        )}
       </legend>
-      {/* The value the server reads; empty string = skipped. */}
+      {/* The value the server reads; empty string = not picked yet. */}
       <input type="hidden" name={name} value={value ?? ""} />
-      <div className="flex gap-1.5" role="radiogroup" aria-label={label}>
+      <div className="flex gap-1.5" role="radiogroup" aria-label={label} aria-required>
         {[1, 2, 3, 4, 5].map((n) => {
           const active = value === n;
           return (
@@ -164,12 +174,15 @@ function Scale({
               role="radio"
               aria-checked={active}
               aria-label={`${label} ${n} of 5`}
-              onClick={() => setValue((v) => (v === n ? null : n))}
+              onClick={() => setValue(n)}
               className={
                 "flex h-10 flex-1 items-center justify-center rounded-lg border text-sm font-semibold transition-colors " +
                 (active
                   ? "border-western-600 bg-western-600 text-white shadow-sm"
-                  : "border-zinc-300 bg-white text-zinc-600 hover:border-western-400 hover:text-western-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-western-400")
+                  : "bg-white text-zinc-600 hover:border-western-400 hover:text-western-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-western-400 " +
+                    (missing
+                      ? "border-red-400 dark:border-red-500"
+                      : "border-zinc-300 dark:border-zinc-700"))
               }
             >
               {n}

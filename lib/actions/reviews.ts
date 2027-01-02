@@ -25,6 +25,8 @@ const SLUG_RE = /^[A-Za-z0-9_-]{1,60}$/; // see lib/slug.ts
 export type ReviewFormState = {
   ok?: boolean;
   error?: string;
+  /** Set when a required rating was skipped, so the form can point at it. */
+  missingRatings?: boolean;
 };
 
 function parseRating(v: FormDataEntryValue | null): number | null {
@@ -78,14 +80,13 @@ export async function submitReview(
     ),
   );
 
-  if (
-    !text &&
-    liked === null &&
-    useful === null &&
-    difficulty === null &&
-    tags.length === 0
-  ) {
-    return { error: "Add at least a rating, a tag, or some text." };
+  // Ratings are required so every review adds to the course's averages. Tags
+  // and text stay optional.
+  if (liked === null || useful === null || difficulty === null) {
+    return {
+      error: "Pick a number for all three ratings first.",
+      missingRatings: true,
+    };
   }
   if (isReviewTooLong(text)) {
     return {
