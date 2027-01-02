@@ -123,7 +123,7 @@ function HeroUserPanel({ me }: { me: Identity | null }) {
     <div className="w-full rounded-2xl border border-black/5 bg-white p-8 shadow-2xl shadow-black/20 sm:w-96">
       <Avatar avatar={me?.avatar} size={64} />
       <p className="mt-5 text-3xl font-bold tracking-tight text-zinc-900">
-        Welcome back 👋
+        Welcome back
       </p>
       {me && (
         <p className="mt-1.5 break-words text-base font-medium text-zinc-600">
