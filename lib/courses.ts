@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import { safeRead } from "@/lib/db-safe";
@@ -264,13 +265,20 @@ export async function getCourseByCode(code: string): Promise<Course | null> {
   });
 }
 
-export async function countCourses(): Promise<number> {
-  return safeRead("countCourses", 0, async () => {
-    const supabase = await createClient();
-    const { count, error } = await supabase
+// The homepage totals are the same for everyone, so visits share one cached
+// copy instead of each running a count. Errors throw and are never cached.
+const cachedCourseCount = unstable_cache(
+  async () => {
+    const { count, error } = await createPublicClient()
       .from("courses")
       .select("id", { count: "exact", head: true });
     if (error) throw new Error(`countCourses: ${error.message}`);
     return count ?? 0;
-  });
+  },
+  ["course-count"],
+  { revalidate: 3600 },
+);
+
+export async function countCourses(): Promise<number> {
+  return safeRead("countCourses", 0, cachedCourseCount);
 }

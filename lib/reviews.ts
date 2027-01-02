@@ -1,5 +1,6 @@
 import "server-only";
-import { createClient } from "@/lib/supabase/server";
+import { unstable_cache } from "next/cache";
+import { createPublicClient } from "@/lib/supabase/public";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { safeRead } from "@/lib/db-safe";
 import { identitiesFor, type Identity } from "@/lib/profile";
@@ -122,15 +123,21 @@ export async function listMyReviews(userId: string): Promise<MyReview[]> {
   });
 }
 
-export async function countReviews(): Promise<number> {
-  return safeRead("countReviews", 0, async () => {
-    const supabase = await createClient();
-    const { count, error } = await supabase
+// Shared by every homepage visit; at most a minute behind.
+const cachedReviewCount = unstable_cache(
+  async () => {
+    const { count, error } = await createPublicClient()
       .from("reviews")
       .select("id", { count: "exact", head: true });
     if (error) throw new Error(`countReviews: ${error.message}`);
     return count ?? 0;
-  });
+  },
+  ["review-count"],
+  { revalidate: 60 },
+);
+
+export async function countReviews(): Promise<number> {
+  return safeRead("countReviews", 0, cachedReviewCount);
 }
 
 export type TagCount = { tag: string; count: number };
