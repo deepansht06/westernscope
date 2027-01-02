@@ -21,11 +21,7 @@ export default async function ResetPasswordPage() {
       {user ? (
         <>
           <p className="mt-2 text-center text-sm text-zinc-600 dark:text-zinc-400">
-            Choose a new password for{" "}
-            <span className="font-medium text-zinc-800 dark:text-zinc-200">
-              {user.email}
-            </span>
-            .
+            Choose a new password for your account.
           </p>
           <div className="mt-6 w-full">
             <ResetPasswordForm />

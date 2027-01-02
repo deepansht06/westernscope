@@ -26,11 +26,8 @@ export default async function VerifyPage({ searchParams }: Props) {
         Verify it&apos;s you
       </h1>
       <p className="mt-2 max-w-sm text-center text-sm text-zinc-600 dark:text-zinc-400">
-        We emailed a 6-digit code to{" "}
-        <span className="font-medium text-zinc-800 dark:text-zinc-200">
-          {user.email}
-        </span>
-        . Enter it below to finish signing in.
+        We sent a 6-digit code to your email. Enter it below to finish signing
+        in.
       </p>
       <div className="mt-6 w-full">
         <VerifyForm next={dest} />
