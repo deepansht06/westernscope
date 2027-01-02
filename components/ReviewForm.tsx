@@ -185,6 +185,11 @@ function Scale({
   );
 }
 
+/**
+ * A tag the reviewer can switch on. Like Scale, it keeps its own state and a
+ * hidden input instead of a real checkbox: React resets checkboxes after every
+ * submit, which lost the chosen tags whenever a review was rejected.
+ */
 function TagChip({
   value,
   label,
@@ -194,18 +199,25 @@ function TagChip({
   label: string;
   defaultChecked: boolean;
 }) {
+  const [checked, setChecked] = useState(defaultChecked);
+
   return (
-    <label className="cursor-pointer">
-      <input
-        type="checkbox"
-        name="tags"
-        value={value}
-        defaultChecked={defaultChecked}
-        className="peer sr-only"
-      />
-      <span className="inline-block rounded-full border border-zinc-300 px-3 py-1 text-xs font-medium text-zinc-700 hover:border-zinc-400 peer-checked:border-western-600 peer-checked:bg-western-600 peer-checked:text-white dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-600 dark:peer-checked:border-western-400 dark:peer-checked:bg-western-500 dark:peer-checked:text-white">
+    <>
+      {checked && <input type="hidden" name="tags" value={value} />}
+      <button
+        type="button"
+        role="checkbox"
+        aria-checked={checked}
+        onClick={() => setChecked((c) => !c)}
+        className={
+          "rounded-full border px-3 py-1 text-xs font-medium " +
+          (checked
+            ? "border-western-600 bg-western-600 text-white dark:border-western-400 dark:bg-western-500"
+            : "border-zinc-300 text-zinc-700 hover:border-zinc-400 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-600")
+        }
+      >
         {label}
-      </span>
-    </label>
+      </button>
+    </>
   );
 }
