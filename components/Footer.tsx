@@ -4,15 +4,10 @@ export function Footer() {
   return (
     <footer className="bg-western-800 text-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-          <Link href="/" className="text-xl font-bold tracking-tight">
-            <span className="text-western-200">Western</span>
-            <span className="text-white">Scope</span>
-          </Link>
-          <p className="text-xs text-western-200">
-            Independent student project. Not affiliated with Western University.
-          </p>
-        </div>
+        <Link href="/" className="text-3xl font-bold tracking-tight">
+          <span className="text-western-200">Western</span>
+          <span className="text-white">Scope</span>
+        </Link>
         <nav className="flex items-center gap-6 text-base font-medium text-western-100">
           <Link href="/about" className="hover:text-white hover:underline underline-offset-4">
             About
